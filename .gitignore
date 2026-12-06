@@ -1,0 +1,24 @@
+# Build trees
+build/
+out/
+cmake-build-*/
+compile_commands.json
+.cache/
+
+# Fuzzer and profiling artifacts
+crash-*
+leak-*
+oom-*
+timeout-*
+*.profraw
+*.profdata
+perf.data*
+callgrind.out.*
+massif.out.*
+core
+core.*
+
+# Editors
+.vscode/
+.idea/
+*.swp
