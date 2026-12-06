@@ -40,6 +40,9 @@ Do the drill listed for a milestone *before* you start that milestone's coding.
   `setarch -R` on recent kernels. Fixing your toolchain is part of the job too.
 - Don't open the `<details>` hints until you've spent at least 30 minutes on your own.
 - Several drills hide **more than one** defect. The reviewer will ask about all of them.
+- `.answer-key.b64` is the reviewer's grading key. Decoding it before your RCA is reviewed throws
+  the drill away.
+- To submit, commit `drills/NN-name/RCA.md` (and your fix) and ask: **"Review drill NN"**.
 
 ## RCA template (`RCA.md`)
 

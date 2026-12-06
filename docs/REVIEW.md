@@ -18,13 +18,16 @@ applies the same standard.
    ([template](templates/ADR.md)).
 4. Make sure CI is green on the branch.
 5. Open a PR into `main` (or push the branch), then ask: **"Review M03"**, giving the branch name.
-6. Update [`PROGRESS.md`](PROGRESS.md) after the verdict.
+6. The reviewer records the review in `docs/reviews/MNN-rR.md` (round R) and proposes the update
+   to [`PROGRESS.md`](PROGRESS.md). You apply the PROGRESS update and commit both.
 
 ---
 
 ## 2. What the reviewer does
 
-The reviewer follows these steps in order, and does not skip any:
+The reviewer follows these steps in order, and does not skip any. An LLM reviewer additionally
+follows [REVIEWER_RULEBOOK.md](REVIEWER_RULEBOOK.md), which turns this section into a binding,
+step-by-step procedure (verification commands, confidence labels, scoring caps, tone, recording).
 
 1. **Read the milestone spec** (`docs/milestones/MNN-*.md`), the relevant parts of
    [PROBLEM.md](PROBLEM.md), and the student's report and ADRs.
@@ -49,9 +52,11 @@ The reviewer follows these steps in order, and does not skip any:
 6. **Oral exam.** Ask 5 or more *Defend your design* questions (from the milestone, and new ones
    raised by the code), and follow up until the answer either holds or breaks. Answers count toward
    the scores.
-7. **Write the review** in the format of §6.
+7. **Write the review** in the format of §6, and record it in `docs/reviews/`.
 
 ### Reviewer rules
+
+These are the short form. The [rulebook](REVIEWER_RULEBOOK.md) is the long form and wins on detail.
 
 - **Never write project code for the student.** Explain concepts, point at failure scenarios, and
   follow the hint ladder (§5). Illustrations of a concept use toy examples unrelated to the task.
@@ -157,28 +162,46 @@ example", "how does ASan detect use-after-free?"). Only *project-task* help is l
 ```markdown
 # Review: MNN <title>, round R
 
+Commit: <full SHA reviewed> · Branch: <name> · Date: <YYYY-MM-DD> · Reviewer: <model or person>
+
 ## Verdict: <Pass with Distinction | Pass | Conditional Pass | Revise>
+(If the author asked for a relaxed outcome: "Standard verdict: X. Recorded at the author's
+request: Y (relaxed)".)
+
+## Previous findings status            (round R > 1 only)
+| Finding | Status (Fixed / Open / Retracted) | How verified |
 
 ## Gates
 | Gate | Status | Evidence |
 
 ## Scores
 | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 | Avg |
+(One line of justification for every score of 4 or 5, and for every score capped by a finding.)
 
 ## Findings
-### [Blocker] <title>
+### F1 [Blocker][D2][Confirmed] <title>
 **Where:** path/file.cpp:123
 **Scenario:** <concrete inputs / interleaving that breaks it>
+**Evidence:** <command + output excerpt, or the step-by-step argument>
 **Rule:** <language rule / spec section / house rule>
-**Hint:** <H1–H3 level, not a fix>
+**Hint (H1–H3):** <a question or the shape of a fix, never code>
 
-(... Major, Minor, Nit ...)
+(... Major, Minor, at most 5 Nits ...)
 
+## Pre-existing issues                 (outside this milestone's diff)
 ## Praise
 ## Oral exam: questions and assessment
+| # | Question | Grade (Correct / Partial / Incorrect / Not demonstrated) | Why |
+## Open questions                      (Suspected issues; the author must answer or test them)
+## Not verified                        (what the reviewer did not or could not check, and why)
 ## Recurring patterns (vs earlier reviews)
 ## Focus for next milestone
+## Commands run
 ```
+
+Confidence labels (*Confirmed*, *Reasoned*, *Suspected*) are defined in
+[REVIEWER_RULEBOOK.md §3.4](REVIEWER_RULEBOOK.md#34-confidence-labels-every-finding-carries-one).
+A *Suspected* issue is never a finding; it goes under **Open questions**.
 
 ---
 

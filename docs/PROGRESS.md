@@ -1,6 +1,7 @@
 # Progress
 
-Update this after every review. Scores are D1–D10 from [REVIEW.md](REVIEW.md) (`-` = n/a).
+Update this after every review; the reviewer proposes the changes and the full review is in
+[`reviews/`](reviews/). Scores are D1–D10 from [REVIEW.md](REVIEW.md) (`-` = n/a).
 
 ## Milestones
 

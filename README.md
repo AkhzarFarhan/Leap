@@ -22,7 +22,9 @@ linking, error handling and measurement. The domain is also a step up: NR rather
 3. Do the drills for M00 ([01](drills/01-retx-ghosts/), [03](drills/03-release-hang/)), then
    start [**M00**](docs/milestones/M00-toolchain.md).
 4. When a milestone is done, fill in its report ([template](docs/templates/MILESTONE_REPORT.md))
-   and ask: **"Review M00"**.
+   and ask: **"Review M00"**. An AI reviewer follows
+   [**docs/REVIEWER_RULEBOOK.md**](docs/REVIEWER_RULEBOOK.md), which [AGENTS.md](AGENTS.md) and
+   [CLAUDE.md](CLAUDE.md) load automatically, so every session judges by the same standard.
 
 ## The journey
 
@@ -84,6 +86,9 @@ verified to reproduce with GCC 13 / Clang 18 on Linux.
 
 - **You write all project code.** The reviewer explains concepts freely, gives project hints only
   through the [hint ladder](docs/REVIEW.md#5-hint-ladder), and never writes solutions.
+- **Honest reviews.** Reviewers follow the [rulebook](docs/REVIEWER_RULEBOOK.md): every finding is
+  reproduced or argued step by step, scores are capped by the findings, and nothing is softened. If
+  you ask for a relaxed verdict, both verdicts are recorded.
 - **House rules** ([PROBLEM.md §6](docs/PROBLEM.md#6-engineering-constraints-house-rules)): C++20,
   no third-party libraries beyond test and benchmark frameworks, `-Werror`, sanitizers in CI from
   day one, no raw owning pointers, every non-`seq_cst` memory order justified, and *numbers or it
@@ -94,16 +99,20 @@ verified to reproduce with GCC 13 / Clang 18 on Linux.
 ## Repository layout
 
 ```
+AGENTS.md             standing rules for AI agents in this repo (CLAUDE.md imports it)
 docs/
   PROBLEM.md          the specification (story, domain model, FR/NFR, wire formats, trace rules)
   REVIEW.md           review protocol, rubric, verdicts, hint ladder
+  REVIEWER_RULEBOOK.md  binding procedure for AI reviewers: verification, judging, recording
   PROGRESS.md         your scoreboard; update after each review
   milestones/         M00..M12, one file each
   templates/          milestone report and ADR templates
   reports/            your milestone reports (MNN.md)
+  reviews/            the reviews of your work (MNN-rR.md, drill-NN-rR.md)
   adr/                your architecture decision records
 configs/              load profiles (tiny, ci, reference, stress) and the config key reference
 drills/               debugging drills with READMEs; your RCAs go next to them
+                      (.answer-key.b64 is for reviewers; don't decode it before your RCA)
 (your code)           CMakeLists.txt, include/, src/, tests/, bench/, fuzz/, tools/, plugins/ (from M00)
 ```
 
