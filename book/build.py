@@ -210,13 +210,18 @@ def main():
         present = [k for k in keys if (SRC / f"{k}.md").exists()]
         if present:
             toc.append(("part", pid, roman, ptitle, []))
-            parts_html.append(f'<section class="part" id="{pid}"><div class="pnum">Part {roman}</div>'
-                              f'<h1 class="ptitle"><span class="title">{ptitle}</span></h1><p class="pblurb">{blurb}</p></section>')
+        # The part title is a banner at the top of its first chapter's opening page.
+        banner = (f'<div class="pbanner" id="{pid}"><span class="pnum">Part {roman}</span>'
+                  f'<span class="ptitle">{ptitle}</span><span class="pblurb">{blurb}</span></div>') if present else ""
         for key in keys:
             ch += 1
             if key in present:
                 written += 1
-                parts_html.append(chapter(ch, key, quizzes, toc))
+                html = chapter(ch, key, quizzes, toc)
+                if banner:
+                    html = html.replace('<header class="opener">', banner + '<header class="opener">', 1)
+                    banner = ""
+                parts_html.append(html)
             else:
                 missing.append(ch)
     answers = answers_html(quizzes)

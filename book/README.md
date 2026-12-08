@@ -6,7 +6,7 @@ concurrency, the memory model, caches, low latency, debugging tools, idioms, Lin
 and architecture. Every chapter has diagrams and ends with five quick questions, answered at the back.
 
 18 chapters in six parts, 48 diagrams, 90 quick checks with answers, cheat sheets and a
-further-reading list: about 150 pages in A5, or about 105 in A4. Every complete code example is
+further-reading list: about 145 pages in A5, or about 100 in A4. Every complete code example is
 compiled and run with GCC and Clang under AddressSanitizer and UndefinedBehaviorSanitizer.
 
 ## Reading and printing

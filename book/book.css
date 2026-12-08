@@ -190,6 +190,10 @@ h1.plain { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22pt
 .part .pblurb { font-size: 1.15rem; line-height: 1.45; color: #333; max-width: 95mm; text-align: left; }
 
 .chapter { page: chapter; break-before: page; }
+.pbanner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6em; margin-bottom: 5mm; padding: 2.5mm 0 2.5mm; border-top: 1pt solid #e4002b; border-bottom: .5pt solid #cfcfca; font-family: 'Archivo', sans-serif; }
+.pbanner .pnum { font-weight: 800; font-size: 10pt; color: #e4002b; }
+.pbanner .ptitle { font-weight: 800; font-size: 12pt; color: #111; }
+.pbanner .pblurb { flex-basis: 100%; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: .9rem; color: #555; margin-top: .8mm; }
 .opener { border-top: 3pt solid #1b1b1b; padding-top: 3mm; margin-bottom: 4mm; }
 .cnum { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 40pt; line-height: .9; letter-spacing: -.04em; color: #e4002b; }
 .opener h1 { margin: 3mm 0 0; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21pt; line-height: 1.06; letter-spacing: -.02em; hyphens: none; }
