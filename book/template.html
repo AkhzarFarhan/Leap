@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The C++ Leap</title>
+<meta name="claude:search" content="A printable book on modern C++, laid out as real pages with a cover, contents with page numbers, chapter openers, running heads and numbered figures. Eighteen chapters go from compilation and memory to move semantics, templates, concurrency, caches, low latency, debugging tools, idioms, Linux systems programming and architecture, each ending with quick questions answered at the back. Read it page by page on screen or print it as an A5 or A4 book.">
+<style data-pagedjs-ignore>
+%%FONTS%%
+</style>
+<style>
+%%BOOKCSS%%
+</style>
+<style media="screen">
+:root{color-scheme:light dark;--desk:light-dark(#cfcfcb,#161616);--barbg:light-dark(#ffffff,#0e0e0e);--barink:light-dark(#141414,#f2f2f2);--line:light-dark(#d6d6d2,#2c2c2c);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html,body{background:var(--desk)}
+body{margin:0;overflow-x:clip;font-family:'Archivo',system-ui,sans-serif}
+.screen-only{display:block}
+#bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(16px,3vw);background:var(--barbg);color:var(--barink);border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+#bar .name{font-weight:800;font-size:17px;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+#bar .name i{font-style:normal;color:var(--red)}
+#bar button,#bar input,#bar summary{font:600 14px/1 'Archivo',system-ui,sans-serif;color:var(--barink);background:transparent;border:1px solid var(--line);border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer}
+#bar button[aria-pressed=true]{background:var(--barink);color:var(--barbg);border-color:var(--barink)}
+#bar button:focus-visible,#bar input:focus-visible,#bar summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#bar .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#bar input{width:5.2em;cursor:text;font-size:16px;padding:0 8px}
+#status{font-variant-numeric:tabular-nums;white-space:nowrap;color:light-dark(#555,#aaa)}
+#help{position:relative}
+#help summary{list-style:none;display:flex;align-items:center}
+#help summary::-webkit-details-marker{display:none}
+#help .panel{position:absolute;right:0;top:44px;width:min(360px,calc(100vw - 32px));background:var(--barbg);color:var(--barink);border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:14px;line-height:1.45;font-weight:400}
+#help .panel ol{margin:6px 0 0;padding-left:20px}
+#help .panel p{margin:0 0 6px}
+#help .warn{color:var(--red);font-weight:600}
+#out{padding:24px 0 40px}
+.pagedjs_pages{zoom:var(--z,1);margin:0 auto}
+.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 4px 14px rgba(0,0,0,.12)}
+body.spread .pagedjs_pages{display:flex;flex-wrap:wrap;width:calc(var(--pagedjs-width) * 2 + 2px);justify-content:flex-start}
+body.spread .pagedjs_page{margin:0 0 22px}
+body.spread .pagedjs_first_page{margin-left:calc(var(--pagedjs-width) + 2px)}
+body.spread .pagedjs_right_page{margin-left:2px}
+#wait{max-width:560px;margin:48px auto;padding:0 16px;color:var(--barink);font-size:16px;line-height:1.5}
+#wait b{font-size:22px;display:block;margin-bottom:6px}
+@media (prefers-reduced-motion:no-preference){.pagedjs_page{animation:land .25s ease-out}@keyframes land{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media (max-width:600px){#bar{gap:8px 10px}#bar .name{font-size:16px;width:100%}}
+</style>
+</head>
+<body>
+<div id="bar" class="screen-only">
+  <div class="name">The C<i>++</i> Leap</div>
+  <span id="status">Typesetting…</span>
+  <div class="grp" role="group" aria-label="Page size">
+    <button id="sz-a5" type="button" aria-pressed="true">A5 book</button>
+    <button id="sz-a4" type="button" aria-pressed="false">A4</button>
+  </div>
+  <form class="grp" id="jump"><label for="pg" class="vh">Go to page</label><input id="pg" type="number" min="1" inputmode="numeric" placeholder="Page"><button type="submit">Go</button></form>
+  <details id="help"><summary>How to print</summary><div class="panel">
+    <p id="framed" class="warn" hidden>Printing doesn't work inside Claude's viewer. Save this page as an HTML file, open it in Chrome or Edge on a computer, then follow these steps.</p>
+    <ol>
+      <li>Wait until the bar shows the page count (typesetting takes a few seconds).</li>
+      <li>Press Ctrl+P (⌘P on a Mac).</li>
+      <li>Paper size: <b id="papr">A5</b>. To print A5 pages on A4 sheets, choose “Pages per sheet: 2”, or Save as PDF and print it as a booklet.</li>
+      <li>Margins: Default. Scale: 100%. Turn on “Background graphics” and turn off “Headers and footers”.</li>
+    </ol>
+    <p style="margin-top:8px">Page numbers in the contents are computed in your browser, so they always match the printed pages.</p>
+  </div></details>
+</div>
+<div id="wait" class="screen-only"><b>Typesetting the book…</b>Laying out the pages, the contents and the page numbers. This takes a few seconds; pages appear as they are set.</div>
+
+<template id="src">
+%%COVER%%
+%%TOC%%
+%%PREFACE%%
+%%BODY%%
+%%BACK%%
+</template>
+
+<div id="out"></div>
+
+<script>
+{
+  const a4 = location.hash === '#a4';
+  window.__a4 = a4;
+  window.PagedConfig = {
+    auto: true,
+    content: document.getElementById('src').content,
+    renderTo: document.getElementById('out'),
+    before: async () => {
+      if (a4) {
+        const s = document.createElement('style');
+        s.textContent = document.getElementById('a4css').textContent;
+        document.head.appendChild(s);
+      }
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+    },
+    after: (flow) => { window.__bookDone && window.__bookDone(flow); }
+  };
+}
+</script>
+<script type="text/plain" id="a4css">
+@page { size: A4; margin: 22mm 21mm 24mm 21mm; }
+@page :right { margin-left: 25mm; margin-right: 19mm; }
+@page :left { margin-left: 19mm; margin-right: 25mm; }
+@page cover { margin: 0; }
+html { font-size: 11.6pt; }
+.cover { width: 210mm; height: 297mm; }
+</script>
+<script>
+%%PAGED%%
+</script>
+<script>
+{
+  const status = document.getElementById('status');
+  const wait = document.getElementById('wait');
+  const a4 = window.__a4;
+  let n = 0;
+  if (window.Paged) {
+    class Progress extends window.Paged.Handler {
+      afterPageLayout() { n += 1; status.textContent = 'Typesetting… page ' + n; if (wait) wait.hidden = true; }
+    }
+    window.Paged.registerHandlers(Progress);
+  } else {
+    status.textContent = 'Typesetting engine failed to load';
+  }
+
+  document.getElementById('sz-a5').setAttribute('aria-pressed', String(!a4));
+  document.getElementById('sz-a4').setAttribute('aria-pressed', String(a4));
+  document.getElementById('papr').textContent = a4 ? 'A4' : 'A5';
+  const setSize = (want) => {
+    if (want === a4) return;
+    try { history.replaceState(null, '', want ? '#a4' : location.pathname + location.search); } catch (e) { location.hash = want ? 'a4' : ''; }
+    location.reload();
+  };
+  document.getElementById('sz-a5').addEventListener('click', () => setSize(false));
+  document.getElementById('sz-a4').addEventListener('click', () => setSize(true));
+
+  let framed = false;
+  try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  document.getElementById('framed').hidden = !framed;
+
+  const fit = () => {
+    const first = document.querySelector('.pagedjs_page');
+    if (!first) return;
+    const pw = first.offsetWidth;
+    const avail = document.documentElement.clientWidth - 24;
+    const spread = avail >= pw * 2 + 8;
+    document.body.classList.toggle('spread', spread);
+    const z = spread ? 1 : Math.min(1, avail / pw);
+    document.documentElement.style.setProperty('--z', z.toFixed(4));
+  };
+
+  document.getElementById('jump').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = parseInt(document.getElementById('pg').value, 10);
+    const p = document.querySelectorAll('.pagedjs_page')[v - 1];
+    if (p) p.scrollIntoView({ block: 'start' });
+  });
+
+  const roman = (n) => {
+    const t = [[1000,'m'],[900,'cm'],[500,'d'],[400,'cd'],[100,'c'],[90,'xc'],[50,'l'],[40,'xl'],[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']];
+    let s = '';
+    for (const [v, r] of t) while (n >= v) { s += r; n -= v; }
+    return s;
+  };
+  // Front matter is numbered i, ii, ...; Part I starts again at 1. Paged.js's own
+  // counter-reset is unreliable in current Chrome, so the numbers are set here.
+  const number = () => {
+    const pages = [...document.querySelectorAll('.pagedjs_page')];
+    const start = document.getElementById('partI');
+    const k = start ? pages.indexOf(start.closest('.pagedjs_page')) : 0;
+    const label = (i) => (i >= k ? String(i - k + 1) : roman(i + 1));
+    const rules = [];
+    if (k > 0) rules.push('.pagedjs_page[data-page-number="' + (k + 1) + '"]{counter-set:page 1}');
+    document.querySelectorAll('.toc a[href^="#"], .pref a[href^="#"]').forEach((a) => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      const pg = el && el.closest('.pagedjs_page');
+      if (!pg) return;
+      const i = pages.indexOf(pg);
+      rules.push('a[href="#' + id + '"]::after{content:"' + label(i) + '" !important}');
+    });
+    const st = document.createElement('style');
+    st.textContent = rules.join('\n');
+    document.head.appendChild(st);
+  };
+
+  window.__bookDone = (flow) => {
+    number();
+    const total = document.querySelectorAll('.pagedjs_page').length;
+    status.textContent = total + ' pages · ' + (a4 ? 'A4' : 'A5');
+    document.getElementById('pg').max = String(total);
+    document.body.dataset.done = '1';
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(document.documentElement);
+  };
+}
+</script>
+</body>
+</html>
