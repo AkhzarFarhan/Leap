@@ -52,8 +52,8 @@ body.spread .pagedjs_right_page{margin-left:2px}
   <div class="name">The C<i>++</i> Leap</div>
   <span id="status">Typesetting…</span>
   <div class="grp" role="group" aria-label="Page size">
-    <button id="sz-a5" type="button" aria-pressed="true">A5 book</button>
-    <button id="sz-a4" type="button" aria-pressed="false">A4</button>
+    <button id="sz-a4" type="button" aria-pressed="true">A4</button>
+    <button id="sz-a5" type="button" aria-pressed="false">A5 book</button>
   </div>
   <form class="grp" id="jump"><label for="pg" class="vh">Go to page</label><input id="pg" type="number" min="1" inputmode="numeric" placeholder="Page"><button type="submit">Go</button></form>
   <details id="help"><summary>How to print</summary><div class="panel">
@@ -61,7 +61,7 @@ body.spread .pagedjs_right_page{margin-left:2px}
     <ol>
       <li>Wait until the bar shows the page count (typesetting takes a few seconds).</li>
       <li>Press Ctrl+P (⌘P on a Mac).</li>
-      <li>Paper size: <b id="papr">A5</b>. To print A5 pages on A4 sheets, choose “Pages per sheet: 2”, or Save as PDF and print it as a booklet.</li>
+      <li>Paper size: <b id="papr">A4</b>. To print A5 pages on A4 sheets, choose “Pages per sheet: 2”, or Save as PDF and print it as a booklet.</li>
       <li>Margins: Default. Scale: 100%. Turn on “Background graphics” and turn off “Headers and footers”.</li>
     </ol>
     <p style="margin-top:8px">Page numbers in the contents are computed in your browser, so they always match the printed pages.</p>
@@ -81,7 +81,7 @@ body.spread .pagedjs_right_page{margin-left:2px}
 
 <script>
 {
-  const a4 = location.hash === '#a4';
+  const a4 = location.hash !== '#a5';   // A4 is the default; #a5 selects the A5 book
   window.__a4 = a4;
   window.PagedConfig = {
     auto: true,
@@ -133,7 +133,7 @@ figure svg { max-width: 140mm; }
   document.getElementById('papr').textContent = a4 ? 'A4' : 'A5';
   const setSize = (want) => {
     if (want === a4) return;
-    try { history.replaceState(null, '', want ? '#a4' : location.pathname + location.search); } catch (e) { location.hash = want ? 'a4' : ''; }
+    try { history.replaceState(null, '', want ? location.pathname + location.search : '#a5'); } catch (e) { location.hash = want ? '' : 'a5'; }
     location.reload();
   };
   document.getElementById('sz-a5').addEventListener('click', () => setSize(false));

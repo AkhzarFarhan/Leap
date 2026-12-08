@@ -1,9 +1,9 @@
-// Usage: node render.js [a4] [shots=1,2,5] [pdf]
+// Usage: node render.js [a4|a5] [shots=1,2,5] [pdf]   (A4 is the default)
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
   const args = process.argv.slice(2);
-  const a4 = args.includes('a4');
+  const a4 = !args.includes('a5');
   const shotArg = args.find(a => a.startsWith('shots='));
   const shots = shotArg ? shotArg.slice(6).split(',').map(Number) : [];
   const browser = await chromium.launch();
@@ -11,7 +11,7 @@ const path = require('path');
   const errs = [];
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text()); });
   page.on('pageerror', e => errs.push('pageerror: ' + e.message));
-  const url = 'file://' + path.resolve(__dirname, 'the-cpp-leap.html') + (a4 ? '#a4' : '');
+  const url = 'file://' + path.resolve(__dirname, 'the-cpp-leap.html') + (a4 ? '' : '#a5');
   const t0 = Date.now();
   await page.goto(url);
   await page.waitForSelector('body[data-done="1"]', { timeout: 180000 });
