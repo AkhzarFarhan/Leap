@@ -7,17 +7,17 @@
 
 @page {
   size: A5;
-  margin: 17mm 14mm 19mm 14mm;
+  margin: 13mm 12mm 14mm 12mm;
 }
 @page :right {
-  margin-left: 17mm; margin-right: 12mm;
-  @top-right { content: string(sec); font-family: 'Archivo', sans-serif; font-size: 7.2pt; color: #6b6b6b; vertical-align: bottom; padding-bottom: 4mm; }
-  @bottom-right { content: counter(page); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 8pt; color: #1b1b1b; vertical-align: top; padding-top: 5mm; }
+  margin-left: 14mm; margin-right: 10mm;
+  @top-right { content: string(sec); font-family: 'Archivo', sans-serif; font-size: 7.2pt; color: #6b6b6b; vertical-align: bottom; padding-bottom: 2.5mm; }
+  @bottom-right { content: counter(page); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 8pt; color: #1b1b1b; vertical-align: top; padding-top: 3mm; }
 }
 @page :left {
-  margin-left: 12mm; margin-right: 17mm;
-  @top-left { content: string(chap); font-family: 'Archivo', sans-serif; font-size: 7.2pt; color: #6b6b6b; vertical-align: bottom; padding-bottom: 4mm; }
-  @bottom-left { content: counter(page); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 8pt; color: #1b1b1b; vertical-align: top; padding-top: 5mm; }
+  margin-left: 10mm; margin-right: 14mm;
+  @top-left { content: string(chap); font-family: 'Archivo', sans-serif; font-size: 7.2pt; color: #6b6b6b; vertical-align: bottom; padding-bottom: 2.5mm; }
+  @bottom-left { content: counter(page); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 8pt; color: #1b1b1b; vertical-align: top; padding-top: 3mm; }
 }
 @page :blank {
   @top-left { content: none; } @top-right { content: none; }
@@ -50,28 +50,28 @@
 .screen-only { display: none; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-html { font-size: 9.7pt; }
+html { font-size: 9.3pt; }
 body {
   font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   color: #161616;
-  line-height: 1.47;
+  line-height: 1.38;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 .pagedjs_page_content { hyphens: auto; }
-p { margin: 0 0 .6em; text-align: justify; text-wrap: pretty; orphans: 2; widows: 2; }
+p { margin: 0 0 .45em; text-align: justify; text-wrap: pretty; orphans: 2; widows: 2; }
 a { color: inherit; text-decoration: none; }
 em { font-style: italic; }
 strong { font-weight: 600; }
-ul, ol { margin: .2em 0 .75em; padding-left: 1.3em; }
-li { margin: 0 0 .25em; }
+ul, ol { margin: .15em 0 .5em; padding-left: 1.3em; }
+li { margin: 0 0 .15em; }
 li > p { margin-bottom: .25em; }
 li::marker { color: #e4002b; font-family: 'Archivo', sans-serif; font-weight: 700; }
 
 /* ---------- headings ---------- */
 h2, h3, h4 { font-family: 'Archivo', sans-serif; color: #111; break-after: avoid; text-align: left; hyphens: none; }
-h2 { font-weight: 700; font-size: 1.28rem; line-height: 1.15; letter-spacing: -.01em; margin: 1.5em 0 .5em; }
+h2 { font-weight: 700; font-size: 1.28rem; line-height: 1.15; letter-spacing: -.01em; margin: 1.05em 0 .35em; }
 h2 .sn { color: #e4002b; margin-right: .3em; font-variant-numeric: tabular-nums; }
-h3 { font-weight: 700; font-size: 1.02rem; margin: 1.15em 0 .3em; }
+h3 { font-weight: 700; font-size: 1.02rem; margin: .85em 0 .25em; }
 h2 + p, h3 + p { margin-top: 0; }
 
 /* ---------- code ---------- */
@@ -80,8 +80,8 @@ p code, li code, td code, figcaption code, .box code, h2 code, h3 code {
   font-size: .84em; background: #f1f1ee; padding: .02em .22em; border-radius: 2px; hyphens: none; overflow-wrap: anywhere;
 }
 h2 code, h3 code { background: none; padding: 0; font-size: .92em; }
-.hl { background: #f5f5f2; margin: .55em 0 .9em; padding: .6em .8em; border-radius: 2px; break-inside: avoid; }
-.hl pre { margin: 0; font-size: .78rem; line-height: 1.43; white-space: pre-wrap; overflow-wrap: anywhere; color: #1a1a1a; }
+.hl { background: #f5f5f2; margin: .4em 0 .6em; padding: .45em .65em; border-radius: 2px; break-inside: avoid; }
+.hl pre { margin: 0; font-size: .76rem; line-height: 1.33; white-space: pre-wrap; overflow-wrap: anywhere; color: #1a1a1a; }
 .hl .c, .hl .c1, .hl .cm, .hl .cs { color: #6e6e6e; font-style: italic; }
 .hl .cp, .hl .cpf { color: #8a3b00; }
 .hl .k, .hl .kd, .hl .kn, .hl .kr, .hl .ow { color: #0b47a1; font-weight: 700; }
@@ -96,9 +96,9 @@ h2 code, h3 code { background: none; padding: 0; font-size: .92em; }
 .hl.out { background: #fff; border: .6pt solid #cfcfca; }
 
 /* ---------- figures ---------- */
-figure { margin: 1em 0 1.1em; break-inside: avoid; }
+figure { margin: .6em 0 .7em; break-inside: avoid; }
 figure svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
-figcaption { font-family: 'Archivo', sans-serif; font-size: .8rem; line-height: 1.38; color: #3a3a3a; margin-top: .55em; text-align: left; hyphens: none; }
+figcaption { font-family: 'Archivo', sans-serif; font-size: .8rem; line-height: 1.38; color: #3a3a3a; margin-top: .35em; text-align: left; hyphens: none; }
 figcaption b { color: #e4002b; font-weight: 700; margin-right: .25em; }
 svg text { font-family: 'Archivo', sans-serif; font-size: 11px; fill: #1b1b1b; }
 svg .m { font-family: 'JetBrains Mono', monospace; font-size: 10px; }
@@ -125,7 +125,7 @@ svg .fk { fill: #1b1b1b; stroke: none; }
 svg .fg { fill: #d9d9d4; stroke: none; }
 
 /* ---------- boxes ---------- */
-.box { margin: 1em 0; padding: .55em .85em .35em; border-top: 1.6pt solid #1b1b1b; border-bottom: .5pt solid #1b1b1b; background: #fafaf8; break-inside: avoid; font-size: .93rem; line-height: 1.42; }
+.box { margin: .7em 0; padding: .4em .7em .25em; border-top: 1.6pt solid #1b1b1b; border-bottom: .5pt solid #1b1b1b; background: #fafaf8; break-inside: avoid; font-size: .93rem; line-height: 1.36; }
 .box::before { display: block; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: .86rem; margin-bottom: .25em; color: #111; }
 .box p { text-align: left; }
 .box.field { border-top-color: #e4002b; }
@@ -137,9 +137,9 @@ svg .fg { fill: #d9d9d4; stroke: none; }
 .box .hl { background: #efefeb; }
 
 /* ---------- tables ---------- */
-table { border-collapse: collapse; width: 100%; margin: .6em 0 1em; font-size: .84rem; line-height: 1.35; break-inside: avoid; }
-th { font-family: 'Archivo', sans-serif; font-weight: 700; text-align: left; border-bottom: 1pt solid #1b1b1b; padding: .3em .45em .3em 0; vertical-align: bottom; hyphens: none; }
-td { border-bottom: .4pt solid #cfcfca; padding: .3em .45em .3em 0; vertical-align: top; text-align: left; }
+table { border-collapse: collapse; width: 100%; margin: .4em 0 .7em; font-size: .84rem; line-height: 1.35; break-inside: avoid; }
+th { font-family: 'Archivo', sans-serif; font-weight: 700; text-align: left; border-bottom: 1pt solid #1b1b1b; padding: .22em .45em .22em 0; vertical-align: bottom; hyphens: none; }
+td { border-bottom: .4pt solid #cfcfca; padding: .22em .45em .22em 0; vertical-align: top; text-align: left; }
 tr:last-child td { border-bottom: 1pt solid #1b1b1b; }
 
 /* ---------- cover and title page ---------- */
@@ -156,7 +156,7 @@ tr:last-child td { border-bottom: 1pt solid #1b1b1b; }
 .toc { page: front; break-before: right; }
 h1.plain { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22pt; letter-spacing: -.02em; line-height: 1.05; margin: 0 0 7mm; padding-top: 6mm; border-top: 3pt solid #1b1b1b; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
-.toc li { margin: 0; }
+.toc li { margin: 0; break-inside: avoid; }
 .toc a { display: flex; align-items: baseline; gap: .45em; }
 .toc .n { flex: none; min-width: 2em; font-family: 'Archivo', sans-serif; font-variant-numeric: tabular-nums; }
 .toc .t { flex: 0 1 auto; }
@@ -174,24 +174,24 @@ h1.plain { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22pt
 .toc .tf { margin-top: .75em; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: .98rem; }
 
 /* ---------- preface, back matter ---------- */
-.front { page: front; break-before: right; }
-.back { page: backm; break-before: right; }
-.answers { break-before: right; }
-.answers .ah { font-size: 1.05rem; margin: 1.2em 0 .4em; padding-top: .35em; border-top: 1pt solid #1b1b1b; }
+.front { page: front; break-before: page; }
+.back { page: backm; break-before: page; }
+.answers { break-before: page; }
+.answers .ah { font-size: 1.05rem; margin: .8em 0 .3em; padding-top: .35em; border-top: 1pt solid #1b1b1b; }
 .answers ol { list-style: none; padding: 0; margin: 0; }
-.answers li { position: relative; padding-left: 2.6em; margin-bottom: .45em; font-size: .92rem; line-height: 1.42; }
+.answers li { position: relative; padding-left: 2.6em; margin-bottom: .3em; font-size: .9rem; line-height: 1.36; }
 .answers li p { text-align: left; margin-bottom: .3em; }
 .answers .qn, .quiz .qn { position: absolute; left: 0; top: 0; font-family: 'Archivo', sans-serif; font-weight: 700; color: #e4002b; font-variant-numeric: tabular-nums; }
 
 /* ---------- parts and chapters ---------- */
-.part { page: part; break-before: right; padding-top: 30mm; }
+.part { page: part; break-before: page; padding-top: 30mm; }
 .part .pnum { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 15pt; color: #e4002b; border-top: 3pt solid #1b1b1b; padding-top: 5mm; }
 .part h1 { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 30pt; line-height: 1.02; letter-spacing: -.03em; margin: 4mm 0 6mm; }
 .part .pblurb { font-size: 1.15rem; line-height: 1.45; color: #333; max-width: 95mm; text-align: left; }
 
-.chapter { page: chapter; break-before: right; }
-.opener { border-top: 3pt solid #1b1b1b; padding-top: 4mm; margin-bottom: 7mm; }
-.cnum { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 54pt; line-height: .9; letter-spacing: -.04em; color: #e4002b; }
+.chapter { page: chapter; break-before: page; }
+.opener { border-top: 3pt solid #1b1b1b; padding-top: 3mm; margin-bottom: 4mm; }
+.cnum { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 40pt; line-height: .9; letter-spacing: -.04em; color: #e4002b; }
 .opener h1 { margin: 3mm 0 0; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21pt; line-height: 1.06; letter-spacing: -.02em; hyphens: none; }
 .opener .kick { display: block; font-weight: 500; font-size: 8.5pt; letter-spacing: 0; color: #6b6b6b; margin-bottom: 1.5mm; }
 .opener .title { display: block; }
@@ -199,12 +199,12 @@ h1.plain { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22pt
    so each string gets a single rule with a selector list. */
 .chapter .opener h1 .title, h1.plain .title { string-set: chap content(text); }
 .chapter .opener h1 .title, h2 .st, h1.plain .title { string-set: sec content(text); }
-.lede { font-size: 1.08rem; line-height: 1.45; color: #2b2b2b; text-align: left; margin-bottom: 1em; }
+.lede { font-size: 1.05rem; line-height: 1.4; color: #2b2b2b; text-align: left; margin-bottom: .7em; }
 
-.quiz { margin-top: 1.8em; border-top: 1.6pt solid #1b1b1b; padding-top: .45em; }
+.quiz { margin-top: 1.2em; border-top: 1.6pt solid #1b1b1b; padding-top: .45em; }
 .quiz h3 { font-size: 1.15rem; margin: 0 0 .55em; }
 .quiz ol { list-style: none; margin: 0; padding: 0; }
-.quiz li { position: relative; padding-left: 2.6em; margin-bottom: .5em; break-inside: avoid; }
+.quiz li { position: relative; padding-left: 2.6em; margin-bottom: .35em; break-inside: avoid; }
 .quiz li p { text-align: left; margin-bottom: .2em; }
 .pref { font-family: 'Archivo', sans-serif; font-size: .82rem; color: #555; margin-top: .6em; }
 .pref a::after { content: target-counter(attr(href), page); color: #111; font-weight: 700; }
