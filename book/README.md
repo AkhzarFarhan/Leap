@@ -5,8 +5,9 @@ and pointers, memory, ownership, move semantics, exceptions, classes, templates,
 concurrency, the memory model, caches, low latency, debugging tools, idioms, Linux systems programming
 and architecture. Every chapter has diagrams and ends with five quick questions, answered at the back.
 
-**Status: draft.** Chapters 1–8 (Parts I and II, and the first chapter of Part III) are written.
-Chapters 9–18 are in progress.
+18 chapters in six parts, 48 diagrams, 90 quick checks with answers, cheat sheets and a
+further-reading list: about 200 pages in A5, or about 150 in A4. Every complete code example is
+compiled and run with GCC and Clang under AddressSanitizer and UndefinedBehaviorSanitizer.
 
 ## Reading and printing
 

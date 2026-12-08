@@ -43,6 +43,9 @@
 @page chapter:first {
   @top-left { content: none; } @top-right { content: none; }
 }
+@page backm:first {
+  @top-left { content: none; } @top-right { content: none; }
+}
 
 .screen-only { display: none; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -172,7 +175,7 @@ h1.plain { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22pt
 
 /* ---------- preface, back matter ---------- */
 .front { page: front; break-before: right; }
-.back { break-before: right; }
+.back { page: backm; break-before: right; }
 .answers { break-before: right; }
 .answers .ah { font-size: 1.05rem; margin: 1.2em 0 .4em; padding-top: .35em; border-top: 1pt solid #1b1b1b; }
 .answers ol { list-style: none; padding: 0; margin: 0; }
@@ -192,9 +195,10 @@ h1.plain { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22pt
 .opener h1 { margin: 3mm 0 0; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21pt; line-height: 1.06; letter-spacing: -.02em; hyphens: none; }
 .opener .kick { display: block; font-weight: 500; font-size: 8.5pt; letter-spacing: 0; color: #6b6b6b; margin-bottom: 1.5mm; }
 .opener .title { display: block; }
-.chapter .opener h1 .title { string-set: chap content(text); }
-h2 .st { string-set: sec content(text); }
-h1.plain .title { string-set: chap content(text), sec content(text); }
+/* Paged.js keeps ONE selector per string name (a later rule replaces an earlier one),
+   so each string gets a single rule with a selector list. */
+.chapter .opener h1 .title, h1.plain .title { string-set: chap content(text); }
+.chapter .opener h1 .title, h2 .st, h1.plain .title { string-set: sec content(text); }
 .lede { font-size: 1.08rem; line-height: 1.45; color: #2b2b2b; text-align: left; margin-bottom: 1em; }
 
 .quiz { margin-top: 1.8em; border-top: 1.6pt solid #1b1b1b; padding-top: .45em; }
