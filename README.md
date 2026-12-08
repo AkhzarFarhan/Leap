@@ -3,7 +3,7 @@
 *Ready for a big Leap.*
 
 > **New: [The C++ Leap](book/README.md)**, a printable book that teaches the same C++ and systems
-> topics by reading rather than by building. Download `book/the-cpp-leap.html` and open it in Chrome or Edge.
+> topics by reading rather than by building. Read and print it at https://akhzarfarhan.github.io/Pages/cpp-leap/ in Chrome or Edge.
 
 **LEAP** (*Low-latency Engine for Air-interface Packet scheduling*) is a training program
 disguised as a product. You will build a **5G NR gNB MAC downlink scheduler with Carrier

@@ -11,8 +11,8 @@ compiled and run with GCC and Clang under AddressSanitizer and UndefinedBehavior
 
 ## Reading and printing
 
-1. Download [`the-cpp-leap.html`](the-cpp-leap.html) (on GitHub: open it, then **Download raw file**).
-   It is one self-contained file: fonts and the typesetting engine are embedded, so it works offline.
+1. Open https://akhzarfarhan.github.io/Pages/cpp-leap/ (the built book lives in the AkhzarFarhan/Pages repository, `cpp-leap/index.html`).
+   It is one self-contained file: fonts and the typesetting engine are embedded, so a saved copy works offline.
 2. Open it in Chrome or Edge on a computer. The browser lays out the pages, the contents and the
    page numbers; this takes a few seconds, and the bar at the top shows the page count when it is done.
 3. Choose **A5 book** (default) or **A4** in the bar.
@@ -33,7 +33,7 @@ questions in `<quiz>` blocks. `build.py` turns them into the single HTML file.
 ```bash
 ./fetch-vendor.sh                 # Paged.js and the three fonts, via npm
 pip install markdown pygments
-python3 build.py                  # writes the-cpp-leap.html
+python3 build.py                  # writes the-cpp-leap.html (not committed here; published to Pages)
 python3 check.py                  # compiles and runs every complete code example (GCC and Clang, with sanitizers)
 node render.js                    # optional: typesets in headless Chromium and reports overflowing elements
 ```
