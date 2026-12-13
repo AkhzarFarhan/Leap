@@ -1,0 +1,2007 @@
+{
+ "topic": "t08",
+ "name": "Classes and Object-Oriented Design",
+ "description": "Construction order, virtual dispatch, slicing, operators",
+ "questions": [
+  {
+   "id": "t08-001",
+   "stem": "Sequence: constructing Derived (Base, members A,B declared, body). Order is:",
+   "options": [
+    "Cross-TU globals: unspecified",
+    "Base ctor, members in declaration order, body",
+    "Exact reverse (destruction)",
+    "Declaration order (init-list spelling irrelevant)"
+   ],
+   "correct": 1,
+   "explanation": "Bases first, then members declaration-order, then body.",
+   "whyWrong": [
+    "TU order != intra-class order.",
+    "Reverse-completion order is guaranteed.",
+    "-Wreorder exists because order is specified."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-002",
+   "stem": "Sequence: init list spells b,a; declarations a,b. Order is:",
+   "options": [
+    "Declaration order (init-list spelling irrelevant)",
+    "Base ctor, members in declaration order, body",
+    "Exact reverse (destruction)",
+    "Cross-TU globals: unspecified"
+   ],
+   "correct": 0,
+   "explanation": "Member order is declaration order always; list order is cosmetic.",
+   "whyWrong": [
+    "List order does not govern.",
+    "Reverse-completion order is guaranteed.",
+    "TU order != intra-class order."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-003",
+   "stem": "Sequence: destroying Derived after construction. Order is:",
+   "options": [
+    "Declaration order (init-list spelling irrelevant)",
+    "Exact reverse (destruction)",
+    "Cross-TU globals: unspecified",
+    "Base ctor, members in declaration order, body"
+   ],
+   "correct": 1,
+   "explanation": "Destruction mirrors construction exactly in reverse.",
+   "whyWrong": [
+    "-Wreorder exists because order is specified.",
+    "TU order != intra-class order.",
+    "List order does not govern."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-004",
+   "stem": "Sequence: globals g1 in a.cpp, g2 in b.cpp dynamic init. Order is:",
+   "options": [
+    "Base ctor, members in declaration order, body",
+    "Cross-TU globals: unspecified",
+    "Declaration order (init-list spelling irrelevant)",
+    "Exact reverse (destruction)"
+   ],
+   "correct": 1,
+   "explanation": "Only cross-TU dynamic global order is unspecified; intra-class never is.",
+   "whyWrong": [
+    "List order does not govern.",
+    "-Wreorder exists because order is specified.",
+    "Reverse-completion order is guaranteed."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-005",
+   "stem": "Sequence: second Derived construction (same sequence). Order is:",
+   "options": [
+    "Exact reverse (destruction)",
+    "Base ctor, members in declaration order, body",
+    "Cross-TU globals: unspecified",
+    "Declaration order (init-list spelling irrelevant)"
+   ],
+   "correct": 1,
+   "explanation": "Bases first, then members declaration-order, then body.",
+   "whyWrong": [
+    "Reverse-completion order is guaranteed.",
+    "TU order != intra-class order.",
+    "-Wreorder exists because order is specified."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-006",
+   "stem": "Sequence: init list c,b,a; declarations a,b,c. Order is:",
+   "options": [
+    "Base ctor, members in declaration order, body",
+    "Exact reverse (destruction)",
+    "Cross-TU globals: unspecified",
+    "Declaration order (init-list spelling irrelevant)"
+   ],
+   "correct": 3,
+   "explanation": "Member order is declaration order always; list order is cosmetic.",
+   "whyWrong": [
+    "List order does not govern.",
+    "Reverse-completion order is guaranteed.",
+    "TU order != intra-class order."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-007",
+   "stem": "Sequence: Derived destruction sequence. Order is:",
+   "options": [
+    "Base ctor, members in declaration order, body",
+    "Cross-TU globals: unspecified",
+    "Exact reverse (destruction)",
+    "Declaration order (init-list spelling irrelevant)"
+   ],
+   "correct": 2,
+   "explanation": "Destruction mirrors construction exactly in reverse.",
+   "whyWrong": [
+    "List order does not govern.",
+    "TU order != intra-class order.",
+    "-Wreorder exists because order is specified."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-008",
+   "stem": "Sequence: static objects across TUs at startup. Order is:",
+   "options": [
+    "Declaration order (init-list spelling irrelevant)",
+    "Cross-TU globals: unspecified",
+    "Exact reverse (destruction)",
+    "Base ctor, members in declaration order, body"
+   ],
+   "correct": 1,
+   "explanation": "Only cross-TU dynamic global order is unspecified; intra-class never is.",
+   "whyWrong": [
+    "-Wreorder exists because order is specified.",
+    "Reverse-completion order is guaranteed.",
+    "List order does not govern."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-009",
+   "stem": "Sequence: Base-with-members before Derived members. Order is:",
+   "options": [
+    "Cross-TU globals: unspecified",
+    "Base ctor, members in declaration order, body",
+    "Declaration order (init-list spelling irrelevant)",
+    "Exact reverse (destruction)"
+   ],
+   "correct": 1,
+   "explanation": "Bases first, then members declaration-order, then body.",
+   "whyWrong": [
+    "TU order != intra-class order.",
+    "-Wreorder exists because order is specified.",
+    "Reverse-completion order is guaranteed."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-010",
+   "stem": "Sequence: list a,b matching declarations. Order is:",
+   "options": [
+    "Exact reverse (destruction)",
+    "Cross-TU globals: unspecified",
+    "Declaration order (init-list spelling irrelevant)",
+    "Base ctor, members in declaration order, body"
+   ],
+   "correct": 2,
+   "explanation": "Member order is declaration order always; list order is cosmetic.",
+   "whyWrong": [
+    "Reverse-completion order is guaranteed.",
+    "TU order != intra-class order.",
+    "List order does not govern."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-011",
+   "stem": "Sequence: member destruction reverse declaration. Order is:",
+   "options": [
+    "Exact reverse (destruction)",
+    "Declaration order (init-list spelling irrelevant)",
+    "Base ctor, members in declaration order, body",
+    "Cross-TU globals: unspecified"
+   ],
+   "correct": 0,
+   "explanation": "Destruction mirrors construction exactly in reverse.",
+   "whyWrong": [
+    "-Wreorder exists because order is specified.",
+    "List order does not govern.",
+    "TU order != intra-class order."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-012",
+   "stem": "Sequence: namespace-scope objects startup order across files. Order is:",
+   "options": [
+    "Exact reverse (destruction)",
+    "Cross-TU globals: unspecified",
+    "Declaration order (init-list spelling irrelevant)",
+    "Base ctor, members in declaration order, body"
+   ],
+   "correct": 1,
+   "explanation": "Only cross-TU dynamic global order is unspecified; intra-class never is.",
+   "whyWrong": [
+    "Reverse-completion order is guaranteed.",
+    "-Wreorder exists because order is specified.",
+    "List order does not govern."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-013",
+   "stem": "Dispatch: Base* p pointed at Derived; calling non-virtual member through p. Resolution is:",
+   "options": [
+    "Dynamic type (virtual)",
+    "Current class under construction",
+    "Static type (non-virtual)",
+    "Ill-formed (abstract instantiation)"
+   ],
+   "correct": 2,
+   "explanation": "Non-virtuals bind by static type.",
+   "whyWrong": [
+    "Dynamic type governs virtuals.",
+    "Under-construction class governs ctor/dtor virtuals.",
+    "override turns mismatches into errors."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-014",
+   "stem": "Dispatch: Base* p pointed at Derived; calling virtual member through p. Resolution is:",
+   "options": [
+    "Dynamic type (virtual)",
+    "Current class under construction",
+    "Static type (non-virtual)",
+    "Ill-formed (abstract instantiation)"
+   ],
+   "correct": 0,
+   "explanation": "Virtuals dispatch on dynamic type.",
+   "whyWrong": [
+    "Under-construction class governs ctor/dtor virtuals.",
+    "Static type governs non-virtuals.",
+    "override turns mismatches into errors."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-015",
+   "stem": "Dispatch: virtual call on *this inside Base constructor. Resolution is:",
+   "options": [
+    "Static type (non-virtual)",
+    "Current class under construction",
+    "Ill-formed (abstract instantiation)",
+    "Dynamic type (virtual)"
+   ],
+   "correct": 1,
+   "explanation": "Ctor/dtor virtuals resolve to the class currently being constructed/destroyed.",
+   "whyWrong": [
+    "Static type governs non-virtuals.",
+    "override turns mismatches into errors.",
+    "Dynamic type governs virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-016",
+   "stem": "Dispatch: direct instantiation of abstract Base value. Resolution is:",
+   "options": [
+    "Static type (non-virtual)",
+    "Ill-formed (abstract instantiation)",
+    "Current class under construction",
+    "Dynamic type (virtual)"
+   ],
+   "correct": 1,
+   "explanation": "Abstract instantiation is ill-formed.",
+   "whyWrong": [
+    "Static type governs non-virtuals.",
+    "Under-construction class governs ctor/dtor virtuals.",
+    "Dynamic type governs virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-017",
+   "stem": "Dispatch: Derived object value; calling its non-virtual member. Resolution is:",
+   "options": [
+    "Current class under construction",
+    "Dynamic type (virtual)",
+    "Static type (non-virtual)",
+    "Ill-formed (abstract instantiation)"
+   ],
+   "correct": 2,
+   "explanation": "Non-virtuals bind by static type.",
+   "whyWrong": [
+    "Under-construction class governs ctor/dtor virtuals.",
+    "Dynamic type governs virtuals.",
+    "override turns mismatches into errors."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-018",
+   "stem": "Dispatch: Base& reference to Derived; calling virtual member. Resolution is:",
+   "options": [
+    "Ill-formed (abstract instantiation)",
+    "Current class under construction",
+    "Static type (non-virtual)",
+    "Dynamic type (virtual)"
+   ],
+   "correct": 3,
+   "explanation": "Virtuals dispatch on dynamic type.",
+   "whyWrong": [
+    "override turns mismatches into errors.",
+    "Under-construction class governs ctor/dtor virtuals.",
+    "Static type governs non-virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-019",
+   "stem": "Dispatch: virtual call on *this inside Derived destructor (Derived still current). Resolution is:",
+   "options": [
+    "Current class under construction",
+    "Static type (non-virtual)",
+    "Dynamic type (virtual)",
+    "Ill-formed (abstract instantiation)"
+   ],
+   "correct": 0,
+   "explanation": "Ctor/dtor virtuals resolve to the class currently being constructed/destroyed.",
+   "whyWrong": [
+    "Static type governs non-virtuals.",
+    "Dynamic type governs virtuals.",
+    "override turns mismatches into errors."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-020",
+   "stem": "Dispatch: slicing-copy Base value = derived (abstract base - ill-formed). Resolution is:",
+   "options": [
+    "Current class under construction",
+    "Dynamic type (virtual)",
+    "Static type (non-virtual)",
+    "Ill-formed (abstract instantiation)"
+   ],
+   "correct": 3,
+   "explanation": "Abstract instantiation is ill-formed.",
+   "whyWrong": [
+    "Under-construction class governs ctor/dtor virtuals.",
+    "Dynamic type governs virtuals.",
+    "Static type governs non-virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-021",
+   "stem": "Call: Base* p to Derived; p->virtual_fn(). Binding is:",
+   "options": [
+    "Ill-formed (abstract/mismatch)",
+    "Virtual dispatch (dynamic)",
+    "Hidden (Base version runs - signature mismatch)",
+    "Static binding (compile-time)"
+   ],
+   "correct": 1,
+   "explanation": "Virtuals dispatch on the dynamic type.",
+   "whyWrong": [
+    "override/final catch mismatches at compile time.",
+    "Hiding is silent without override.",
+    "Static type governs non-virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-022",
+   "stem": "Call: Base* p to Derived; p->nonvirtual_fn(). Binding is:",
+   "options": [
+    "Static binding (compile-time)",
+    "Virtual dispatch (dynamic)",
+    "Ill-formed (abstract/mismatch)",
+    "Hidden (Base version runs - signature mismatch)"
+   ],
+   "correct": 0,
+   "explanation": "Non-virtuals bind by static type.",
+   "whyWrong": [
+    "Dynamic type governs virtuals.",
+    "override/final catch mismatches at compile time.",
+    "Hiding is silent without override."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-023",
+   "stem": "Call: Derived declares vf(int) vs Base vf(long), called via Base*. Binding is:",
+   "options": [
+    "Hidden (Base version runs - signature mismatch)",
+    "Ill-formed (abstract/mismatch)",
+    "Virtual dispatch (dynamic)",
+    "Static binding (compile-time)"
+   ],
+   "correct": 0,
+   "explanation": "Signature mismatch without override hides the base virtual.",
+   "whyWrong": [
+    "override/final catch mismatches at compile time.",
+    "Dynamic type governs virtuals.",
+    "Static type governs non-virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-024",
+   "stem": "Call: abstract Base instantiated directly. Binding is:",
+   "options": [
+    "Ill-formed (abstract/mismatch)",
+    "Hidden (Base version runs - signature mismatch)",
+    "Virtual dispatch (dynamic)",
+    "Static binding (compile-time)"
+   ],
+   "correct": 0,
+   "explanation": "Abstract instantiation, or override keyword with mismatched signature, is ill-formed.",
+   "whyWrong": [
+    "Hiding is silent without override.",
+    "Dynamic type governs virtuals.",
+    "Static type governs non-virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-025",
+   "stem": "Call: Base& r to Derived; r.virtual_fn(). Binding is:",
+   "options": [
+    "Hidden (Base version runs - signature mismatch)",
+    "Static binding (compile-time)",
+    "Ill-formed (abstract/mismatch)",
+    "Virtual dispatch (dynamic)"
+   ],
+   "correct": 3,
+   "explanation": "Virtuals dispatch on the dynamic type.",
+   "whyWrong": [
+    "Hiding is silent without override.",
+    "Static type governs non-virtuals.",
+    "override/final catch mismatches at compile time."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-026",
+   "stem": "Call: Derived d; d.nonvirtual_fn(). Binding is:",
+   "options": [
+    "Virtual dispatch (dynamic)",
+    "Static binding (compile-time)",
+    "Ill-formed (abstract/mismatch)",
+    "Hidden (Base version runs - signature mismatch)"
+   ],
+   "correct": 1,
+   "explanation": "Non-virtuals bind by static type.",
+   "whyWrong": [
+    "Dynamic type governs virtuals.",
+    "override/final catch mismatches at compile time.",
+    "Hiding is silent without override."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-027",
+   "stem": "Call: Derived vf (wrong signature, no override) called via Base* - Base runs. Binding is:",
+   "options": [
+    "Virtual dispatch (dynamic)",
+    "Hidden (Base version runs - signature mismatch)",
+    "Ill-formed (abstract/mismatch)",
+    "Static binding (compile-time)"
+   ],
+   "correct": 1,
+   "explanation": "Signature mismatch without override hides the base virtual.",
+   "whyWrong": [
+    "Dynamic type governs virtuals.",
+    "override/final catch mismatches at compile time.",
+    "Static type governs non-virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-028",
+   "stem": "Call: override keyword on mismatched signature - compile error. Binding is:",
+   "options": [
+    "Static binding (compile-time)",
+    "Hidden (Base version runs - signature mismatch)",
+    "Ill-formed (abstract/mismatch)",
+    "Virtual dispatch (dynamic)"
+   ],
+   "correct": 2,
+   "explanation": "Abstract instantiation, or override keyword with mismatched signature, is ill-formed.",
+   "whyWrong": [
+    "Static type governs non-virtuals.",
+    "Hiding is silent without override.",
+    "Dynamic type governs virtuals."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-029",
+   "stem": "Smart use: Square : Rectangle (substitutability trap: LSP violation via inherited setters). Verdict is:",
+   "options": [
+    "Inherit (true subtype, substitutable)",
+    "Compose member (reuse without coupling)",
+    "Violation (fragile base coupling)",
+    "Interface + composition (polymorphism via abstraction)"
+   ],
+   "correct": 0,
+   "explanation": "True Is-a hierarchies with behavioral contracts inherit cleanly.",
+   "whyWrong": [
+    "Composition decouples lifetimes.",
+    "Fragile-base changes cascade to heirs.",
+    "Interfaces give polymorphism without chains."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-030",
+   "stem": "Smart use: Engine member inside Car (has-a). Verdict is:",
+   "options": [
+    "Violation (fragile base coupling)",
+    "Compose member (reuse without coupling)",
+    "Inherit (true subtype, substitutable)",
+    "Interface + composition (polymorphism via abstraction)"
+   ],
+   "correct": 1,
+   "explanation": "Has-a reuse composes members: no construction coupling, no slicing, no fragile base.",
+   "whyWrong": [
+    "Fragile-base changes cascade to heirs.",
+    "Inheritance is for substitution, not code reuse.",
+    "Interfaces give polymorphism without chains."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-031",
+   "stem": "Smart use: Serializable interface implemented by composed writer member. Verdict is:",
+   "options": [
+    "Interface + composition (polymorphism via abstraction)",
+    "Inherit (true subtype, substitutable)",
+    "Violation (fragile base coupling)",
+    "Compose member (reuse without coupling)"
+   ],
+   "correct": 0,
+   "explanation": "Abstract interfaces + member composition get polymorphism without inheritance chains.",
+   "whyWrong": [
+    "Inheritance is for substitution, not code reuse.",
+    "Fragile-base changes cascade to heirs.",
+    "Composition decouples lifetimes."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-032",
+   "stem": "Smart use: inheriting std::vector to add a method (fragile public inheritance). Verdict is:",
+   "options": [
+    "Compose member (reuse without coupling)",
+    "Inherit (true subtype, substitutable)",
+    "Interface + composition (polymorphism via abstraction)",
+    "Violation (fragile base coupling)"
+   ],
+   "correct": 3,
+   "explanation": "Inheriting implementation/details (not behavior) creates fragile-base coupling that breaks under base changes.",
+   "whyWrong": [
+    "Composition decouples lifetimes.",
+    "Inheritance is for substitution, not code reuse.",
+    "Interfaces give polymorphism without chains."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-033",
+   "stem": "Smart use: Shape hierarchy with area() contract (true subtype). Verdict is:",
+   "options": [
+    "Violation (fragile base coupling)",
+    "Inherit (true subtype, substitutable)",
+    "Interface + composition (polymorphism via abstraction)",
+    "Compose member (reuse without coupling)"
+   ],
+   "correct": 1,
+   "explanation": "True Is-a hierarchies with behavioral contracts inherit cleanly.",
+   "whyWrong": [
+    "Fragile-base changes cascade to heirs.",
+    "Interfaces give polymorphism without chains.",
+    "Composition decouples lifetimes."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-034",
+   "stem": "Smart use: Logger member inside Service (has-a). Verdict is:",
+   "options": [
+    "Interface + composition (polymorphism via abstraction)",
+    "Inherit (true subtype, substitutable)",
+    "Compose member (reuse without coupling)",
+    "Violation (fragile base coupling)"
+   ],
+   "correct": 2,
+   "explanation": "Has-a reuse composes members: no construction coupling, no slicing, no fragile base.",
+   "whyWrong": [
+    "Interfaces give polymorphism without chains.",
+    "Inheritance is for substitution, not code reuse.",
+    "Fragile-base changes cascade to heirs."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-035",
+   "stem": "Smart use: Plugin interface + composed strategy member. Verdict is:",
+   "options": [
+    "Inherit (true subtype, substitutable)",
+    "Compose member (reuse without coupling)",
+    "Interface + composition (polymorphism via abstraction)",
+    "Violation (fragile base coupling)"
+   ],
+   "correct": 2,
+   "explanation": "Abstract interfaces + member composition get polymorphism without inheritance chains.",
+   "whyWrong": [
+    "Inheritance is for substitution, not code reuse.",
+    "Composition decouples lifetimes.",
+    "Fragile-base changes cascade to heirs."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-036",
+   "stem": "Smart use: inheriting exception type for behavior (subtype: correct). Verdict is:",
+   "options": [
+    "Interface + composition (polymorphism via abstraction)",
+    "Compose member (reuse without coupling)",
+    "Violation (fragile base coupling)",
+    "Inherit (true subtype, substitutable)"
+   ],
+   "correct": 2,
+   "explanation": "Inheriting implementation/details (not behavior) creates fragile-base coupling that breaks under base changes.",
+   "whyWrong": [
+    "Interfaces give polymorphism without chains.",
+    "Composition decouples lifetimes.",
+    "Inheritance is for substitution, not code reuse."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-037",
+   "stem": "Smart use: Order composed of LineItems (has-a). Verdict is:",
+   "options": [
+    "Inherit (true subtype, substitutable)",
+    "Interface + composition (polymorphism via abstraction)",
+    "Compose member (reuse without coupling)",
+    "Violation (fragile base coupling)"
+   ],
+   "correct": 0,
+   "explanation": "True Is-a hierarchies with behavioral contracts inherit cleanly.",
+   "whyWrong": [
+    "Interfaces give polymorphism without chains.",
+    "Composition decouples lifetimes.",
+    "Fragile-base changes cascade to heirs."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-038",
+   "stem": "Smart use: Printable interface, composed formatter. Verdict is:",
+   "options": [
+    "Violation (fragile base coupling)",
+    "Compose member (reuse without coupling)",
+    "Inherit (true subtype, substitutable)",
+    "Interface + composition (polymorphism via abstraction)"
+   ],
+   "correct": 1,
+   "explanation": "Has-a reuse composes members: no construction coupling, no slicing, no fragile base.",
+   "whyWrong": [
+    "Fragile-base changes cascade to heirs.",
+    "Inheritance is for substitution, not code reuse.",
+    "Interfaces give polymorphism without chains."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-039",
+   "stem": "Smart use: Container inheriting string for substring reuse (coupling). Verdict is:",
+   "options": [
+    "Violation (fragile base coupling)",
+    "Inherit (true subtype, substitutable)",
+    "Interface + composition (polymorphism via abstraction)",
+    "Compose member (reuse without coupling)"
+   ],
+   "correct": 2,
+   "explanation": "Abstract interfaces + member composition get polymorphism without inheritance chains.",
+   "whyWrong": [
+    "Fragile-base changes cascade to heirs.",
+    "Inheritance is for substitution, not code reuse.",
+    "Composition decouples lifetimes."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-040",
+   "stem": "Smart use: Bird : Animal with fly() virtual leaking into flightless derived (contract smell). Verdict is:",
+   "options": [
+    "Compose member (reuse without coupling)",
+    "Violation (fragile base coupling)",
+    "Inherit (true subtype, substitutable)",
+    "Interface + composition (polymorphism via abstraction)"
+   ],
+   "correct": 1,
+   "explanation": "Inheriting implementation/details (not behavior) creates fragile-base coupling that breaks under base changes.",
+   "whyWrong": [
+    "Composition decouples lifetimes.",
+    "Inheritance is for substitution, not code reuse.",
+    "Interfaces give polymorphism without chains."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-041",
+   "stem": "Special member: class with unique_ptr+string members, nothing declared. Verdict is:",
+   "options": [
+    "Rule of 0 (declare nothing - RAII members)",
+    "Rule of 5 coherent (full set)",
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 3 coherent (copy trio)"
+   ],
+   "correct": 0,
+   "explanation": "RAII members own everything; defaults are correct - declare nothing.",
+   "whyWrong": [
+    "Fives must agree.",
+    "Partials compile and misbehave.",
+    "Trios must agree."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-042",
+   "stem": "Special member: class owning raw buffer with hand copy trio + dtor. Verdict is:",
+   "options": [
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 0 (declare nothing - RAII members)",
+    "Rule of 5 coherent (full set)",
+    "Rule of 3 coherent (copy trio)"
+   ],
+   "correct": 3,
+   "explanation": "Hand-written copy ctor+assign+dtor agree on deep-copy ownership.",
+   "whyWrong": [
+    "Partials compile and misbehave.",
+    "Composition collapses the rules.",
+    "Fives must agree."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-043",
+   "stem": "Special member: class owning raw buffer with coherent copy+move sets + dtor. Verdict is:",
+   "options": [
+    "Rule of 5 coherent (full set)",
+    "Rule of 0 (declare nothing - RAII members)",
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 3 coherent (copy trio)"
+   ],
+   "correct": 0,
+   "explanation": "Copies plus moves agree: steals in moves, copies in copies, dtor releases once.",
+   "whyWrong": [
+    "Composition collapses the rules.",
+    "Partials compile and misbehave.",
+    "Trios must agree."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-044",
+   "stem": "Special member: class with user dtor but implicit shallow copies of raw pointer. Verdict is:",
+   "options": [
+    "Rule of 5 coherent (full set)",
+    "Rule of 0 (declare nothing - RAII members)",
+    "Rule of 3 coherent (copy trio)",
+    "Partial/violation (leak/double-own risk)"
+   ],
+   "correct": 3,
+   "explanation": "Partial sets (dtor without copies, defaulted shallow moves over raw owners) leak or double-own.",
+   "whyWrong": [
+    "Fives must agree.",
+    "Composition collapses the rules.",
+    "Trios must agree."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-045",
+   "stem": "Special member: class with vector member only. Verdict is:",
+   "options": [
+    "Rule of 3 coherent (copy trio)",
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 0 (declare nothing - RAII members)",
+    "Rule of 5 coherent (full set)"
+   ],
+   "correct": 2,
+   "explanation": "RAII members own everything; defaults are correct - declare nothing.",
+   "whyWrong": [
+    "Trios must agree.",
+    "Partials compile and misbehave.",
+    "Fives must agree."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-046",
+   "stem": "Special member: class owning FILE* with copy trio but defaulted (shallow) moves. Verdict is:",
+   "options": [
+    "Rule of 0 (declare nothing - RAII members)",
+    "Rule of 3 coherent (copy trio)",
+    "Rule of 5 coherent (full set)",
+    "Partial/violation (leak/double-own risk)"
+   ],
+   "correct": 1,
+   "explanation": "Hand-written copy ctor+assign+dtor agree on deep-copy ownership.",
+   "whyWrong": [
+    "Composition collapses the rules.",
+    "Fives must agree.",
+    "Partials compile and misbehave."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-047",
+   "stem": "Special member: move-only class (copy deleted, moves coherent). Verdict is:",
+   "options": [
+    "Rule of 3 coherent (copy trio)",
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 5 coherent (full set)",
+    "Rule of 0 (declare nothing - RAII members)"
+   ],
+   "correct": 2,
+   "explanation": "Copies plus moves agree: steals in moves, copies in copies, dtor releases once.",
+   "whyWrong": [
+    "Trios must agree.",
+    "Partials compile and misbehave.",
+    "Composition collapses the rules."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-048",
+   "stem": "Special member: class declaring move-assign only (asymmetric suppression). Verdict is:",
+   "options": [
+    "Rule of 0 (declare nothing - RAII members)",
+    "Rule of 5 coherent (full set)",
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 3 coherent (copy trio)"
+   ],
+   "correct": 2,
+   "explanation": "Partial sets (dtor without copies, defaulted shallow moves over raw owners) leak or double-own.",
+   "whyWrong": [
+    "Composition collapses the rules.",
+    "Fives must agree.",
+    "Trios must agree."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-049",
+   "stem": "Special member: wrapper over unique_ptr member (Rule 0). Verdict is:",
+   "options": [
+    "Rule of 5 coherent (full set)",
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 0 (declare nothing - RAII members)",
+    "Rule of 3 coherent (copy trio)"
+   ],
+   "correct": 2,
+   "explanation": "RAII members own everything; defaults are correct - declare nothing.",
+   "whyWrong": [
+    "Fives must agree.",
+    "Partials compile and misbehave.",
+    "Trios must agree."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-050",
+   "stem": "Special member: copy-assign alone without copy-ctor coherence. Verdict is:",
+   "options": [
+    "Rule of 5 coherent (full set)",
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 0 (declare nothing - RAII members)",
+    "Rule of 3 coherent (copy trio)"
+   ],
+   "correct": 3,
+   "explanation": "Hand-written copy ctor+assign+dtor agree on deep-copy ownership.",
+   "whyWrong": [
+    "Fives must agree.",
+    "Partials compile and misbehave.",
+    "Composition collapses the rules."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-051",
+   "stem": "Special member: full hand-written Rule-of-5 over raw buffer. Verdict is:",
+   "options": [
+    "Partial/violation (leak/double-own risk)",
+    "Rule of 5 coherent (full set)",
+    "Rule of 3 coherent (copy trio)",
+    "Rule of 0 (declare nothing - RAII members)"
+   ],
+   "correct": 1,
+   "explanation": "Copies plus moves agree: steals in moves, copies in copies, dtor releases once.",
+   "whyWrong": [
+    "Partials compile and misbehave.",
+    "Trios must agree.",
+    "Composition collapses the rules."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-052",
+   "stem": "Special member: dtor + copy-ctor but no copy-assign declared. Verdict is:",
+   "options": [
+    "Rule of 5 coherent (full set)",
+    "Rule of 3 coherent (copy trio)",
+    "Rule of 0 (declare nothing - RAII members)",
+    "Partial/violation (leak/double-own risk)"
+   ],
+   "correct": 3,
+   "explanation": "Partial sets (dtor without copies, defaulted shallow moves over raw owners) leak or double-own.",
+   "whyWrong": [
+    "Fives must agree.",
+    "Trios must agree.",
+    "Composition collapses the rules."
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-053",
+   "stem": "Member initialization order: declaration order or list order?",
+   "options": [
+    "Unspecified",
+    "Reverse declaration",
+    "Initializer-list order",
+    "Declaration order ALWAYS (list order is cosmetic; -Wreorder warns)"
+   ],
+   "correct": 3,
+   "explanation": "Bases initialize first (in base-declaration order), then members in declaration order, then body - regardless of list spelling. Member dependencies must respect declaration order.",
+   "whyWrong": [
+    "Fully specified",
+    "Not reverse",
+    "List order does not govern"
+   ],
+   "difficulty": "easy",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-054",
+   "stem": "Construction/destruction order for Base + members + Derived?",
+   "options": [
+    "Base ctor, members in declaration order, Derived body; destruction is the exact reverse",
+    "Members, then Base, then Derived",
+    "Derived body first",
+    "Unspecified"
+   ],
+   "correct": 0,
+   "explanation": "C++ guarantees: vbases, bases, members, derived body - reverse on destruction. Base subobject exists before derived members initialize (virtual calls in ctor see Base).",
+   "whyWrong": [
+    "Base-first is specified",
+    "Reverse on destruction",
+    "Body runs last of construction"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-055",
+   "stem": "Virtual call in constructor/destructor dispatches to?",
+   "options": [
+    "The class CURRENTLY being constructed/destroyed (Base version during Base ctor) - derived overrides not yet/any longer active",
+    "UB always",
+    "Pure virtual always (link error)",
+    "Most-derived override always"
+   ],
+   "correct": 0,
+   "explanation": "Dynamic type during construction is the class under construction: virtuals resolve statically to that class - a deliberate safety rule (and trap).",
+   "whyWrong": [
+    "Defined resolution to current class",
+    "Pure virtuals are skipped/UB if called",
+    "No derived dispatch in Base ctor"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-056",
+   "stem": "Object slicing: Base b = derived; (by value)?",
+   "options": [
+    "Full derived state preserved",
+    "Compile error",
+    "UB",
+    "Only Base subobject copied - derived members/behavior lost"
+   ],
+   "correct": 3,
+   "explanation": "Slicing strikes anywhere a Derived copies into a Base VALUE (assignment, by-value params/returns, by-value catch). Polymorphism requires refs/pointers.",
+   "whyWrong": [
+    "Slice on Base value copy",
+    "No virtual preservation in values",
+    "Legal-but-lossy"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-057",
+   "stem": "override / final purpose and failure mode without them?",
+   "options": [
+    "Cosmetic documentation only",
+    "override checks the signature against the base virtual (compile error on mismatch); final forbids further overriding - both catch silent hiding bugs",
+    "Runtime dispatch requirements",
+    "Always required by language"
+   ],
+   "correct": 1,
+   "explanation": "Misspelled overrides silently HIDE instead of override without override - missing virtual dispatch with no diagnostic. override/final turn that into compile errors.",
+   "whyWrong": [
+    "Compile-time signature check",
+    "Silent hiding is the bug",
+    "Virtuals work without them (riskily)"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-058",
+   "stem": "Abstract class instantiation (pure virtuals present)?",
+   "options": [
+    "Slicing allows it",
+    "Instantiates with null vtable",
+    "Cannot instantiate (compile error); can hold pointers/refs to derived concrete objects",
+    "Instantiates, pure calls abort"
+   ],
+   "correct": 2,
+   "explanation": "Abstract = interface/mixin-by-contract: objects exist only as derived concrete instances behind Base*/&.",
+   "whyWrong": [
+    "Pure virtual call via valid object may UB",
+    "Compile-time abstractness",
+    "No null-vtable objects"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-059",
+   "stem": "Diamond inheritance without virtual inheritance: problem?",
+   "options": [
+    "Single shared Base automatically",
+    "Virtual dispatch fixes ambiguity alone",
+    "Compile-error always (diamonds banned)",
+    "Two Base subobjects (ambiguous member access) + duplicated state"
+   ],
+   "correct": 3,
+   "explanation": "Non-virtual diamond duplicates the shared base per path; virtual inheritance shares one subobject (with its initialization rules).",
+   "whyWrong": [
+    "Duplication is the default",
+    "Virtual inheritance is required for sharing",
+    "Diamonds are legal (careful design)"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-060",
+   "stem": "explicit on converting constructors / single-arg ops?",
+   "options": [
+    "Cosmetic",
+    "Only for copy ctors",
+    "Requires explicit keyword at call sites",
+    "Prevents implicit conversions (copy-init contexts) while allowing direct-init - catches accidental conversions and overload ambiguity"
+   ],
+   "correct": 3,
+   "explanation": "explicit converts constructors to opt-in conversions: Widget w = 5 fails, Widget w(5) succeeds - overload sets stay sane.",
+   "whyWrong": [
+    "Conversion control is the point",
+    "Applies to any single-arg conversion ctor",
+    "Call-site spelling unchanged"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-061",
+   "stem": "const-correctness trap: non-const overload hiding const overload calls?",
+   "options": [
+    "Identical selection",
+    "Calling a const method on a const object selects const overload; non-const object prefers non-const - dropping const in members breaks const-call compatibility",
+    "const object calls non-const (UB)",
+    "Overload ambiguity always"
+   ],
+   "correct": 1,
+   "explanation": "Overload resolution includes cv-qualification: const objects cannot call non-const members (compile error) - const-correct APIs need const and non-const pairs where mutation differs.",
+   "whyWrong": [
+    "cv-aware selection",
+    "non-const callable on const is ill-formed",
+    "Pairs disambiguate"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-062",
+   "stem": "Operator overloading traps: operator+ returning by value non-member idiom?",
+   "options": [
+    "Non-member returning by value preserves symmetry/chaining and avoids mutating lhs pitfalls; member operator+ tempts non-const this surprises",
+    "Member always preferred",
+    "Operators must be members",
+    "Return by ref to enable chaining"
+   ],
+   "correct": 0,
+   "explanation": "Free functions taking const T& returning T by value: symmetric operands, chainable, no hidden this mutations.",
+   "whyWrong": [
+    "Symmetry is the point",
+    "By-ref returns dangle/mutate wrongly",
+    "Members cannot convert lhs"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-063",
+   "stem": "operator= returning by value vs by reference?",
+   "options": [
+    "Unspecified return",
+    "Void is the standard form",
+    "By value is safer always",
+    "By reference (Type&): chaining and idiomatic; by-value breaks a=b=c expressions and copies"
+   ],
+   "correct": 3,
+   "explanation": "Assignment returns *this by reference (copy and move alike) - expressions compose.",
+   "whyWrong": [
+    "By-value adds spurious move",
+    "Void breaks chaining",
+    "Reference return is contract"
+   ],
+   "difficulty": "easy",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-064",
+   "stem": "friend functions/declarations: access vs encapsulation?",
+   "options": [
+    "Friends inherit members",
+    "Friends gain derived access universally",
+    "Trusted non-members with access to privates - declare narrowly (hidden friends for ADL); overuse erodes encapsulation",
+    "Friend = public member"
+   ],
+   "correct": 2,
+   "explanation": "Friendship is per-declaration (class/function), non-transitive, non-inherited: grant minimally, prefer hidden-friend ADL definitions.",
+   "whyWrong": [
+    "Non-member access only",
+    "Narrow grants",
+    "No inheritance of friendship"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-065",
+   "stem": "Static member functions: no this - can they call virtual dispatch?",
+   "options": [
+    "No implicit this, no virtual dispatch (no object) - call via class name; can access statics + explicit object argument",
+    "Dispatch via most-derived",
+    "Virtual always",
+    "Have hidden this"
+   ],
+   "correct": 0,
+   "explanation": "Static members are namespace-like functions scoped to the class: no this, no virtuals, no const-this semantics.",
+   "whyWrong": [
+    "No this exists",
+    "Statics cannot be virtual",
+    "Explicit receivers can be added but dispatch needs an object"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-066",
+   "stem": "this pointer in const method type?",
+   "options": [
+    "No this in const methods",
+    "const T&",
+    "T* always",
+    "const T* (this is const-qualified): members read as const in const methods; mutable members exempt"
+   ],
+   "correct": 3,
+   "explanation": "cv-qualification of *this propagates to member access - const-correctness enforces read-only views; mutable opts out deliberately.",
+   "whyWrong": [
+    "Methods exist and are callable",
+    "mutable escapes const",
+    "this: const T* in const"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-067",
+   "stem": "Deleted functions (=delete) uses beyond copy/move?",
+   "options": [
+    "Runtime traits only",
+    "Ban dangerous overloads (nullptr vs bool ambiguity, pointer/integral conversions, defaulted undesirable conversions) at compile time",
+    "Only for copy ops",
+    "Cosmetic"
+   ],
+   "correct": 1,
+   "explanation": "=delete turns silent wrong overloads (e.g. f(nullptr) picking bool) into compile errors - API hardening.",
+   "whyWrong": [
+    "Beyond copy/move",
+    "Compile-time ban",
+    "Diagnostics improve"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-068",
+   "stem": "Defaulted special members on first declaration: friend hidden?",
+   "options": [
+    "First-declaration defaulting is ill-formed",
+    "Only for trivial types",
+    "=default on first declaration keeps semantics (including noexcept specs); re-declaring defaulted later changes properties subtly (const noexcept differences)",
+    "Identical always"
+   ],
+   "correct": 2,
+   "explanation": "=default must be compatible: first-declaration defaulting preserves triviality/noexcept inference that later redeclaration can lose in edges (const members etc.).",
+   "whyWrong": [
+    "Legal and meaningful",
+    "Triviality sensitive",
+    "First-declaration matters"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-069",
+   "stem": "Virtual call in Base constructor dispatches to?",
+   "options": [
+    "Base version (class currently under construction) - derived overrides inactive",
+    "UB always",
+    "Pure virtual stub (link error guaranteed)",
+    "Most-derived override"
+   ],
+   "correct": 0,
+   "explanation": "During construction/destruction the dynamic type is the class under construction: virtuals resolve there - legal and specified (trap if you expect derived behavior).",
+   "whyWrong": [
+    "Pure-virtual call in ctor would UB, plain virtuals resolve to Base",
+    "Defined resolution, not UB",
+    "Derived not yet alive"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-070",
+   "stem": "Two-phase init pattern purpose?",
+   "options": [
+    "Separate construction (Base-safe) from virtual initialization: ctor stores params, init() dispatches virtually after construction completes",
+    "Enables polymorphic ctors",
+    "Replaces destructors",
+    "Cosmetic ordering"
+   ],
+   "correct": 0,
+   "explanation": "Factories/two-phase init exist because virtuals in ctors cannot reach derived behavior - defer polymorphic setup to init() post-construction (or via factory).",
+   "whyWrong": [
+    "Ctors cannot be virtual",
+    "Dtors still needed",
+    "Post-construction dispatch works"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-071",
+   "stem": "NVI idiom: public non-virtual wraps private virtual because?",
+   "options": [
+    "Private hooks cannot override",
+    "Virtual public everything is idiomatic",
+    "NVI prohibits extension points",
+    "Invariants/locking/logging guaranteed in ONE place (the public wrapper); customization via private virtual hooks - unbreakable contracts across overrides"
+   ],
+   "correct": 3,
+   "explanation": "NVI centralizes cross-cutting guarantees that scattered public virtuals cannot enforce - the Sutter idiom for robust hierarchies.",
+   "whyWrong": [
+    "Hooks are private-virtual",
+    "Contract centralization",
+    "Extension via hooks"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-072",
+   "stem": "Slicing in pass-by-value + catch-by-value + assignment: common thread?",
+   "options": [
+    "Only assignments slice",
+    "Slicing is UB",
+    "Any Base VALUE copy keeps only the Base subobject (derived state lost)",
+    "Only by-value catch slices"
+   ],
+   "correct": 2,
+   "explanation": "Slicing is defined lossy copying into Base values everywhere values copy; polymorphism lives in references/pointers.",
+   "whyWrong": [
+    "Slicing is defined",
+    "Not UB - just lossy",
+    "Applies to all Base value copies"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-073",
+   "stem": "Covariant returns: Base* clone() overridden returning Derived*?",
+   "options": [
+    "Requires templates",
+    "Legal (covariant return for pointers/refs to related classes)",
+    "Ill-formed always",
+    "Runtime-checked only"
+   ],
+   "correct": 1,
+   "explanation": "Covariant returns are the single legal signature relaxation for virtuals returning related class pointers/references.",
+   "whyWrong": [
+    "Related classes only",
+    "Legal and checked",
+    "Compile-time"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-074",
+   "stem": "Diamond without virtual inheritance failure mode?",
+   "options": [
+    "Duplicate Base subobjects: ambiguous access, doubled state",
+    "Virtual dispatch fixes state duplication",
+    "Shared single Base",
+    "Automatic compile error"
+   ],
+   "correct": 0,
+   "explanation": "Non-virtual diamond = two Base objects; virtual inheritance shares one (most-derived initializes it).",
+   "whyWrong": [
+    "Sharing needs virtual base",
+    "Duplication by default",
+    "Diamonds legal"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-075",
+   "stem": "Most-derived initializes virtual bases: intermediate inits ignored?",
+   "options": [
+    "Each level initializes",
+    "Nobody initializes (defaults only)",
+    "Yes: virtual base initializers in intermediate ctors are bypassed; most-derived owns them",
+    "Both initialize (double)"
+   ],
+   "correct": 2,
+   "explanation": "Virtual bases are constructed once by the most-derived object - intermediate initializers for them are ignored.",
+   "whyWrong": [
+    "Most-derived rule",
+    "Single construction",
+    "Ignored intermediates"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-076",
+   "stem": "override mismatch without keyword: silent hiding consequences?",
+   "options": [
+    "Derived signature-different function HIDES base virtual (no dispatch) - bugs compile silently",
+    "Runtime dispatch mismatch",
+    "Compile error guaranteed",
+    "UB"
+   ],
+   "correct": 0,
+   "explanation": "Without override, a typo'd signature creates a new hiding function instead of overriding - virtual calls still hit Base. override/final prevent this class.",
+   "whyWrong": [
+    "override makes it an error",
+    "Hiding is silent",
+    "Dispatch unaffected (Base runs)"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-077",
+   "stem": "Abstract class: instantiable via derived pointers?",
+   "options": [
+    "No: abstract bans all use",
+    "Only via templates",
+    "Via slicing to Base value",
+    "Yes: cannot instantiate Base itself, but Base* / Base& to Derived objects is the normal polymorphic use"
+   ],
+   "correct": 3,
+   "explanation": "Abstractness forbids direct Base objects, not polymorphic references to concrete deriveds - the interface pattern.",
+   "whyWrong": [
+    "References/pointers fine",
+    "Slicing to abstract Base value also ill-formed",
+    "Direct Base values banned"
+   ],
+   "difficulty": "easy",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-078",
+   "stem": "LSP smells: strengthening preconditions in override?",
+   "options": [
+    "Legal always",
+    "Inheritance bans throws",
+    "LSP is only about types",
+    "Violation: callers valid through Base become invalid through Derived contract (substitutability is behavioral)"
+   ],
+   "correct": 3,
+   "explanation": "LSP is a contract property: preconditions cannot strengthen, postconditions cannot weaken, invariants must hold - type-correct overrides can still violate it.",
+   "whyWrong": [
+    "Behavioral contract",
+    "Types alone insufficient",
+    "Throws are contract-visible"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-079",
+   "stem": "Composition vs inheritance decision driver?",
+   "options": [
+    "Composition cannot polymorphize",
+    "Inheritance always preferred",
+    "Identical costs",
+    "True Is-a substitution hierarchies inherit; reuse/plumbing composes members (no coupled lifetimes, no slicing, no fragile base)"
+   ],
+   "correct": 3,
+   "explanation": "Inheritance welds construction/destruction and couples to base internals; composition + interfaces decouples while retaining polymorphism where needed.",
+   "whyWrong": [
+    "Interfaces compose",
+    "Coupling trade-off",
+    "Costs differ (vtable/order)"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-080",
+   "stem": "this in const method: type and effect?",
+   "options": [
+    "No this exists in const methods",
+    "T* always",
+    "const T&",
+    "const T*: member access reads const (mutable members exempt)"
+   ],
+   "correct": 3,
+   "explanation": "cv-qualification propagates through this: const methods see const members unless mutable - the enforcement mechanism.",
+   "whyWrong": [
+    "Methods callable on const objects",
+    "const T* this",
+    "mutable opts out"
+   ],
+   "difficulty": "easy",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-081",
+   "stem": "=delete useful beyond copy/move suppression?",
+   "options": [
+    "Ban ambiguity traps at compile time: f(nullptr) choosing bool, int-to-pointer conversions, unwanted integral overloads",
+    "Only copy/move",
+    "Cosmetic",
+    "Runtime-only effect"
+   ],
+   "correct": 0,
+   "explanation": "Deleted overloads turn silent mis-dispatch into compile errors - API hardening beyond Rule-of-5.",
+   "whyWrong": [
+    "Compile-time ban",
+    "Diagnostics improve",
+    "Many uses"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-082",
+   "stem": "First-declaration =default special member subtlety?",
+   "options": [
+    "Preserves triviality/noexcept inference that later redeclaration can lose (const members, user-declared bases)",
+    "Ill-formed on first declaration",
+    "Identical always",
+    "Only trivial types"
+   ],
+   "correct": 0,
+   "explanation": "=default placement interacts with triviality and noexcept propagation in edge cases - declare defaults/defaults first when properties matter.",
+   "whyWrong": [
+    "Legal and meaningful",
+    "Placement matters",
+    "Property-sensitive"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-083",
+   "stem": "operator+ non-member by-value idiom rationale?",
+   "options": [
+    "Members preferred always",
+    "Operators must be members",
+    "Must return by ref",
+    "Symmetric operands (free function converts lhs too), returns by value for chaining, no hidden non-const this mutation"
+   ],
+   "correct": 3,
+   "explanation": "Free operator+(const T&, const T&) -> T by value is the canonical symmetric value-semantics form.",
+   "whyWrong": [
+    "Symmetry + value return",
+    "By-ref returns dangle",
+    "Members cannot convert lhs"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-084",
+   "stem": "Assignment returns by reference because?",
+   "options": [
+    "Chaining a=b=c and expression composition require *this& return; by-value would extra-move and break idioms",
+    "By value safer",
+    "Void standard",
+    "Unspecified"
+   ],
+   "correct": 0,
+   "explanation": "Copy/move assignment return Type& by convention and expectation.",
+   "whyWrong": [
+    "Reference return contract",
+    "Void breaks chaining",
+    "By-value adds a move"
+   ],
+   "difficulty": "easy",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-085",
+   "stem": "Hidden friends (friend defined in-class) benefit?",
+   "options": [
+    "Inherited friendship",
+    "Global namespace pollution",
+    "Found by ADL at call sites in associated namespaces, invisible to ordinary lookup - operators symmetric without polluting global scope",
+    "Public members"
+   ],
+   "correct": 2,
+   "explanation": "Hidden friends are the modern operator idiom: ADL-visible exactly where needed.",
+   "whyWrong": [
+    "Non-member access",
+    "Friendship not inherited",
+    "ADL-scoped visibility"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-086",
+   "stem": "Static member cannot dispatch virtually because?",
+   "options": [
+    "Statics can be virtual",
+    "Dispatch via class name",
+    "No this/object: static members are class-scoped free functions - no dynamic type to dispatch on",
+    "Hidden this exists"
+   ],
+   "correct": 2,
+   "explanation": "Virtuality requires an object; statics may take explicit object params but cannot themselves be virtual.",
+   "whyWrong": [
+    "Statics never virtual",
+    "this absent",
+    "No object, no dispatch"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-087",
+   "stem": "Virtual inheritance: who initializes the shared virtual base?",
+   "options": [
+    "Most-derived class (intermediate initializers for the virtual base are ignored)",
+    "Each intermediate level",
+    "Compiler picks first in list",
+    "Nobody (defaults only)"
+   ],
+   "correct": 0,
+   "explanation": "Virtual bases are built once by the most-derived object; intermediate ctors' virtual-base inits are bypassed - the diamond rule.",
+   "whyWrong": [
+    "Most-derived owns vbases",
+    "Intermediate inits ignored",
+    "Single shared subobject"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-088",
+   "stem": "Covariant return override: Base* clone() -> Derived* clone() legal?",
+   "options": [
+    "Template-only",
+    "Yes - covariant returns allowed for pointers/refs to related classes",
+    "Runtime-checked",
+    "Always ill-formed"
+   ],
+   "correct": 1,
+   "explanation": "Covariance is the one legal signature relaxation for virtuals returning related class pointers/references.",
+   "whyWrong": [
+    "Related classes only",
+    "Compile-time checked",
+    "Legal covariance"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-089",
+   "stem": "Two-phase initialization (init() after ctor) solves ctor-virtual trap how?",
+   "options": [
+    "Replaces destructors",
+    "Enables derived ctor dispatch",
+    "Ctors become virtual",
+    "Construction completes (Base-safe), then init() dispatches virtually on the fully-formed object"
+   ],
+   "correct": 3,
+   "explanation": "Defer polymorphic setup until the dynamic type is final: store params in ctor, run virtual init() after.",
+   "whyWrong": [
+    "Dtors unaffected",
+    "Ctors never virtual",
+    "Post-construction dispatch"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-090",
+   "stem": "NVI: why non-virtual public + private virtual hooks?",
+   "options": [
+    "NVI bans extension",
+    "Single wrapper enforces invariants/locking/logging for ALL overrides; hooks customize - contracts cannot be bypassed by overrides",
+    "Private virtuals cannot override",
+    "Public virtuals are simpler"
+   ],
+   "correct": 1,
+   "explanation": "Centralized guarantees survive any override - the robust hierarchy idiom.",
+   "whyWrong": [
+    "Extension preserved",
+    "Hooks private-virtual",
+    "Wrapper enforces"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-091",
+   "stem": "LSP contract violations list (behavioral)?",
+   "options": [
+    "Throws never violate",
+    "Inheritance itself violates",
+    "Strengthened preconditions, weakened postconditions, broken invariants, unexpected exception types from overrides",
+    "Only type errors count"
+   ],
+   "correct": 2,
+   "explanation": "Substitutability is behavioral: callers correct against Base must stay correct against Derived.",
+   "whyWrong": [
+    "Throw types are contract",
+    "Types insufficient alone",
+    "Contract-level property"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-092",
+   "stem": "this in const method signature?",
+   "options": [
+    "const T&",
+    "No this in const methods",
+    "const T* this: member access is const (mutable members exempt)",
+    "T* always"
+   ],
+   "correct": 2,
+   "explanation": "cv-propagation through this is const-correctness enforcement.",
+   "whyWrong": [
+    "mutable opts out",
+    "Callable on const objects",
+    "const T* precise"
+   ],
+   "difficulty": "easy",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-093",
+   "stem": "=delete beyond Rule-of-5 uses?",
+   "options": [
+    "Runtime effect",
+    "Cosmetic",
+    "Ban ambiguity traps (nullptr->bool, int->pointer overloads) as compile errors",
+    "Only copy/move"
+   ],
+   "correct": 2,
+   "explanation": "Deleted overloads harden APIs beyond special members.",
+   "whyWrong": [
+    "Broad uses",
+    "Better diagnostics",
+    "Compile-time ban"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-094",
+   "stem": "First-declaration =default subtlety?",
+   "options": [
+    "Preserves triviality/noexcept inference lost by later redeclaration in edge cases",
+    "Trivial-only",
+    "Ill-formed first",
+    "Identical always"
+   ],
+   "correct": 0,
+   "explanation": "Placement affects special-member properties.",
+   "whyWrong": [
+    "Property-sensitive",
+    "Legal spelling",
+    "Placement matters"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-095",
+   "stem": "operator+ as non-member free function returns by value because?",
+   "options": [
+    "Must return by ref",
+    "Operators must be members",
+    "Symmetric operands + chaining; member form cannot convert lhs and tempts mutation",
+    "Members preferred"
+   ],
+   "correct": 2,
+   "explanation": "Free const T& params returning T by value is canonical.",
+   "whyWrong": [
+    "Member lhs conversion blocked",
+    "By-ref dangles",
+    "Symmetry"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-096",
+   "stem": "Static member function virtual dispatch?",
+   "options": [
+    "Hidden this dispatch",
+    "Statics can be virtual",
+    "Via class name dispatch",
+    "Impossible: no this/object - class-scoped free function semantics"
+   ],
+   "correct": 3,
+   "explanation": "Virtuality needs an object.",
+   "whyWrong": [
+    "No object",
+    "Never virtual",
+    "No this"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-097",
+   "stem": "Hidden friend (in-class friend def) lookup?",
+   "options": [
+    "Inherited access",
+    "Public member",
+    "Global visibility",
+    "ADL-only at use sites in associated namespaces; invisible to ordinary lookup"
+   ],
+   "correct": 3,
+   "explanation": "Modern operator idiom without polluting ordinary lookup.",
+   "whyWrong": [
+    "Non-member",
+    "ADL-scoped",
+    "Not inherited"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-098",
+   "stem": "Has-a vs Is-a operational test?",
+   "options": [
+    "Composition cannot polymorphize",
+    "Always inherit reuse",
+    "Identical",
+    "If callers treat Derived as substitutable Base behavior -> inherit; if merely reusing implementation -> compose a member"
+   ],
+   "correct": 3,
+   "explanation": "Substitution justifies inheritance; reuse justifies composition.",
+   "whyWrong": [
+    "Interfaces compose",
+    "Question decides",
+    "Costs differ"
+   ],
+   "difficulty": "medium",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-099",
+   "stem": "Abstract Base* usage allowed?",
+   "options": [
+    "Only via slicing",
+    "Yes: pointers/refs to abstract base are the polymorphic interface; direct Base values are ill-formed",
+    "No use at all",
+    "Templates only"
+   ],
+   "correct": 1,
+   "explanation": "Abstractness bans objects, not references.",
+   "whyWrong": [
+    "Slicing to abstract also banned",
+    "Ref/ptr polymorphism normal",
+    "(see main explanation)"
+   ],
+   "difficulty": "easy",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  },
+  {
+   "id": "t08-100",
+   "stem": "Diamond shared base through pointers: ambiguity cure?",
+   "options": [
+    "Templates",
+    "static_cast everywhere",
+    "Virtual inheritance (single shared subobject) - most-derived initializes it",
+    "Deleting one path"
+   ],
+   "correct": 2,
+   "explanation": "Virtual bases collapse duplication; non-virtual diamonds duplicate state ambiguously.",
+   "whyWrong": [
+    "Most-derived init rule",
+    "Sharing via virtual base",
+    "Ambiguity otherwise"
+   ],
+   "difficulty": "hard",
+   "topic": "t08",
+   "topicName": "Classes and Object-Oriented Design"
+  }
+ ]
+}

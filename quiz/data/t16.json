@@ -1,0 +1,2007 @@
+{
+ "topic": "t16",
+ "name": "Design Patterns and Idioms",
+ "description": "PIMPL, Strategy, type erasure, copy-and-swap, NVI",
+ "questions": [
+  {
+   "id": "t16-001",
+   "stem": "Pattern: Widget holding unique_ptr<Impl> opaque pointer. Classification is:",
+   "options": [
+    "Static policy (CRTP/template)",
+    "RAII guard (scope-bound resource)",
+    "PIMPL (opaque impl pointer)",
+    "Type erasure (runtime table)"
+   ],
+   "correct": 2,
+   "explanation": "Opaque Impl* hides details: ABI stability + compile firewall.",
+   "whyWrong": [
+    "Static policy pays code size.",
+    "Guards are lifetime, not polymorphism.",
+    "Erasure pays indirection."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-002",
+   "stem": "Pattern: std::function<void()> callback storage. Classification is:",
+   "options": [
+    "Type erasure (runtime table)",
+    "RAII guard (scope-bound resource)",
+    "PIMPL (opaque impl pointer)",
+    "Static policy (CRTP/template)"
+   ],
+   "correct": 0,
+   "explanation": "Erasure boxes heterogeneous values behind runtime operations.",
+   "whyWrong": [
+    "Guards are lifetime, not polymorphism.",
+    "PIMPL separates compilation, not dispatch.",
+    "Static policy pays code size."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-003",
+   "stem": "Pattern: template Policy Engine mixin. Classification is:",
+   "options": [
+    "PIMPL (opaque impl pointer)",
+    "Static policy (CRTP/template)",
+    "Type erasure (runtime table)",
+    "RAII guard (scope-bound resource)"
+   ],
+   "correct": 1,
+   "explanation": "Policies/templates bind behavior at compile time.",
+   "whyWrong": [
+    "PIMPL separates compilation, not dispatch.",
+    "Erasure pays indirection.",
+    "Guards are lifetime, not polymorphism."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-004",
+   "stem": "Pattern: lock_guard critical section. Classification is:",
+   "options": [
+    "PIMPL (opaque impl pointer)",
+    "RAII guard (scope-bound resource)",
+    "Static policy (CRTP/template)",
+    "Type erasure (runtime table)"
+   ],
+   "correct": 1,
+   "explanation": "Guard objects tie release to scope exit (locks, files, buffers).",
+   "whyWrong": [
+    "PIMPL separates compilation, not dispatch.",
+    "Static policy pays code size.",
+    "Erasure pays indirection."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-005",
+   "stem": "Pattern: opaque handle with .cpp-private class. Classification is:",
+   "options": [
+    "Type erasure (runtime table)",
+    "RAII guard (scope-bound resource)",
+    "Static policy (CRTP/template)",
+    "PIMPL (opaque impl pointer)"
+   ],
+   "correct": 3,
+   "explanation": "Opaque Impl* hides details: ABI stability + compile firewall.",
+   "whyWrong": [
+    "Erasure pays indirection.",
+    "Guards are lifetime, not polymorphism.",
+    "Static policy pays code size."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-006",
+   "stem": "Pattern: std::variant closed alternatives. Classification is:",
+   "options": [
+    "PIMPL (opaque impl pointer)",
+    "Type erasure (runtime table)",
+    "RAII guard (scope-bound resource)",
+    "Static policy (CRTP/template)"
+   ],
+   "correct": 1,
+   "explanation": "Erasure boxes heterogeneous values behind runtime operations.",
+   "whyWrong": [
+    "PIMPL separates compilation, not dispatch.",
+    "Guards are lifetime, not polymorphism.",
+    "Static policy pays code size."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-007",
+   "stem": "Pattern: CRTP Base<T> static dispatch. Classification is:",
+   "options": [
+    "Type erasure (runtime table)",
+    "PIMPL (opaque impl pointer)",
+    "RAII guard (scope-bound resource)",
+    "Static policy (CRTP/template)"
+   ],
+   "correct": 3,
+   "explanation": "Policies/templates bind behavior at compile time.",
+   "whyWrong": [
+    "Erasure pays indirection.",
+    "PIMPL separates compilation, not dispatch.",
+    "Guards are lifetime, not polymorphism."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-008",
+   "stem": "Pattern: unique_ptr<File> auto-close. Classification is:",
+   "options": [
+    "PIMPL (opaque impl pointer)",
+    "RAII guard (scope-bound resource)",
+    "Static policy (CRTP/template)",
+    "Type erasure (runtime table)"
+   ],
+   "correct": 1,
+   "explanation": "Guard objects tie release to scope exit (locks, files, buffers).",
+   "whyWrong": [
+    "PIMPL separates compilation, not dispatch.",
+    "Static policy pays code size.",
+    "Erasure pays indirection."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-009",
+   "stem": "Pattern: d-pointer Qt-style impl. Classification is:",
+   "options": [
+    "Type erasure (runtime table)",
+    "PIMPL (opaque impl pointer)",
+    "Static policy (CRTP/template)",
+    "RAII guard (scope-bound resource)"
+   ],
+   "correct": 1,
+   "explanation": "Opaque Impl* hides details: ABI stability + compile firewall.",
+   "whyWrong": [
+    "Erasure pays indirection.",
+    "Static policy pays code size.",
+    "Guards are lifetime, not polymorphism."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-010",
+   "stem": "Pattern: std::any heterogeneous config box. Classification is:",
+   "options": [
+    "PIMPL (opaque impl pointer)",
+    "Type erasure (runtime table)",
+    "Static policy (CRTP/template)",
+    "RAII guard (scope-bound resource)"
+   ],
+   "correct": 1,
+   "explanation": "Erasure boxes heterogeneous values behind runtime operations.",
+   "whyWrong": [
+    "PIMPL separates compilation, not dispatch.",
+    "Static policy pays code size.",
+    "Guards are lifetime, not polymorphism."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-011",
+   "stem": "Pattern: concept-constrained algorithm policy. Classification is:",
+   "options": [
+    "PIMPL (opaque impl pointer)",
+    "RAII guard (scope-bound resource)",
+    "Static policy (CRTP/template)",
+    "Type erasure (runtime table)"
+   ],
+   "correct": 2,
+   "explanation": "Policies/templates bind behavior at compile time.",
+   "whyWrong": [
+    "PIMPL separates compilation, not dispatch.",
+    "Guards are lifetime, not polymorphism.",
+    "Erasure pays indirection."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-012",
+   "stem": "Pattern: scope_exit cleanup guard. Classification is:",
+   "options": [
+    "RAII guard (scope-bound resource)",
+    "Static policy (CRTP/template)",
+    "PIMPL (opaque impl pointer)",
+    "Type erasure (runtime table)"
+   ],
+   "correct": 0,
+   "explanation": "Guard objects tie release to scope exit (locks, files, buffers).",
+   "whyWrong": [
+    "Static policy pays code size.",
+    "PIMPL separates compilation, not dispatch.",
+    "Erasure pays indirection."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-013",
+   "stem": "Idiom: copy-and-swap operator=. Purpose is:",
+   "options": [
+    "Exactly-once cleanup",
+    "Runtime algorithm swap",
+    "ABI/compile decoupling",
+    "Strong exception guarantee"
+   ],
+   "correct": 3,
+   "explanation": "Copy-and-swap/staging commits all-or-nothing.",
+   "whyWrong": [
+    "Guards trade explicitness for guarantees.",
+    "Runtime swap trades dispatch cost.",
+    "PIMPL trades indirection for stability."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-014",
+   "stem": "Idiom: pimpl Impl separation. Purpose is:",
+   "options": [
+    "Exactly-once cleanup",
+    "ABI/compile decoupling",
+    "Runtime algorithm swap",
+    "Strong exception guarantee"
+   ],
+   "correct": 1,
+   "explanation": "PIMPL hides changing internals behind a stable header/ABI.",
+   "whyWrong": [
+    "Guards trade explicitness for guarantees.",
+    "Runtime swap trades dispatch cost.",
+    "Staging trades copies for safety."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-015",
+   "stem": "Idiom: std::function policy member swapped at runtime. Purpose is:",
+   "options": [
+    "Strong exception guarantee",
+    "ABI/compile decoupling",
+    "Runtime algorithm swap",
+    "Exactly-once cleanup"
+   ],
+   "correct": 2,
+   "explanation": "Strategy/function objects swap behavior per instance.",
+   "whyWrong": [
+    "Staging trades copies for safety.",
+    "PIMPL trades indirection for stability.",
+    "Guards trade explicitness for guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-016",
+   "stem": "Idiom: lock_guard unlock on scope exit. Purpose is:",
+   "options": [
+    "Exactly-once cleanup",
+    "Runtime algorithm swap",
+    "ABI/compile decoupling",
+    "Strong exception guarantee"
+   ],
+   "correct": 0,
+   "explanation": "RAII destructors fire exactly once per acquisition.",
+   "whyWrong": [
+    "Runtime swap trades dispatch cost.",
+    "PIMPL trades indirection for stability.",
+    "Staging trades copies for safety."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-017",
+   "stem": "Idiom: two-phase commit via temporary swap. Purpose is:",
+   "options": [
+    "ABI/compile decoupling",
+    "Exactly-once cleanup",
+    "Runtime algorithm swap",
+    "Strong exception guarantee"
+   ],
+   "correct": 3,
+   "explanation": "Copy-and-swap/staging commits all-or-nothing.",
+   "whyWrong": [
+    "PIMPL trades indirection for stability.",
+    "Guards trade explicitness for guarantees.",
+    "Runtime swap trades dispatch cost."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-018",
+   "stem": "Idiom: opaque-pointer C API encapsulation. Purpose is:",
+   "options": [
+    "Exactly-once cleanup",
+    "ABI/compile decoupling",
+    "Runtime algorithm swap",
+    "Strong exception guarantee"
+   ],
+   "correct": 1,
+   "explanation": "PIMPL hides changing internals behind a stable header/ABI.",
+   "whyWrong": [
+    "Guards trade explicitness for guarantees.",
+    "Runtime swap trades dispatch cost.",
+    "Staging trades copies for safety."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-019",
+   "stem": "Idiom: runtime policy plugin object. Purpose is:",
+   "options": [
+    "Strong exception guarantee",
+    "ABI/compile decoupling",
+    "Runtime algorithm swap",
+    "Exactly-once cleanup"
+   ],
+   "correct": 2,
+   "explanation": "Strategy/function objects swap behavior per instance.",
+   "whyWrong": [
+    "Staging trades copies for safety.",
+    "PIMPL trades indirection for stability.",
+    "Guards trade explicitness for guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-020",
+   "stem": "Idiom: unique_ptr fclose on all exits. Purpose is:",
+   "options": [
+    "Runtime algorithm swap",
+    "Exactly-once cleanup",
+    "Strong exception guarantee",
+    "ABI/compile decoupling"
+   ],
+   "correct": 1,
+   "explanation": "RAII destructors fire exactly once per acquisition.",
+   "whyWrong": [
+    "Runtime swap trades dispatch cost.",
+    "Staging trades copies for safety.",
+    "PIMPL trades indirection for stability."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-021",
+   "stem": "Idiom: member swap after validation copy. Purpose is:",
+   "options": [
+    "ABI/compile decoupling",
+    "Runtime algorithm swap",
+    "Exactly-once cleanup",
+    "Strong exception guarantee"
+   ],
+   "correct": 3,
+   "explanation": "Copy-and-swap/staging commits all-or-nothing.",
+   "whyWrong": [
+    "PIMPL trades indirection for stability.",
+    "Runtime swap trades dispatch cost.",
+    "Guards trade explicitness for guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-022",
+   "stem": "Idiom: header-light public interface. Purpose is:",
+   "options": [
+    "Strong exception guarantee",
+    "ABI/compile decoupling",
+    "Runtime algorithm swap",
+    "Exactly-once cleanup"
+   ],
+   "correct": 1,
+   "explanation": "PIMPL hides changing internals behind a stable header/ABI.",
+   "whyWrong": [
+    "Staging trades copies for safety.",
+    "Runtime swap trades dispatch cost.",
+    "Guards trade explicitness for guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-023",
+   "stem": "Idiom: variant of strategies visited at runtime. Purpose is:",
+   "options": [
+    "ABI/compile decoupling",
+    "Runtime algorithm swap",
+    "Exactly-once cleanup",
+    "Strong exception guarantee"
+   ],
+   "correct": 1,
+   "explanation": "Strategy/function objects swap behavior per instance.",
+   "whyWrong": [
+    "PIMPL trades indirection for stability.",
+    "Guards trade explicitness for guarantees.",
+    "Staging trades copies for safety."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-024",
+   "stem": "Idiom: scope guard releasing pooled slot. Purpose is:",
+   "options": [
+    "Runtime algorithm swap",
+    "Exactly-once cleanup",
+    "ABI/compile decoupling",
+    "Strong exception guarantee"
+   ],
+   "correct": 1,
+   "explanation": "RAII destructors fire exactly once per acquisition.",
+   "whyWrong": [
+    "Runtime swap trades dispatch cost.",
+    "PIMPL trades indirection for stability.",
+    "Staging trades copies for safety."
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-025",
+   "stem": "PIMPL gains?",
+   "options": [
+    "ABI stability + compile-time decoupling: Impl changes touch one TU; heavy headers hidden",
+    "Runtime polymorphism",
+    "Inheritance replacement",
+    "Zero cost"
+   ],
+   "correct": 0,
+   "explanation": "Opaque Impl pointer: clients see only the interface header; internals evolve freely.",
+   "whyWrong": [
+    "ABI/compile firewall",
+    "Composition friendly",
+    "Indirection cost"
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-026",
+   "stem": "Type erasure trio?",
+   "options": [
+    "Identical",
+    "Erasure always faster",
+    "function=callable, variant=closed union, any=open box; virtuals=open hierarchy",
+    "variant is open"
+   ],
+   "correct": 2,
+   "explanation": "Erasure trades indirection for value semantics; variant is closed-set by design.",
+   "whyWrong": [
+    "Per-tool trade-offs",
+    "variant closed",
+    "Indirect dispatch"
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-027",
+   "stem": "Copy-and-swap idiom?",
+   "options": [
+    "By-value param + swap: strong guarantee + self-assign safe",
+    "Needs self-check",
+    "Never copies",
+    "Basic only"
+   ],
+   "correct": 0,
+   "explanation": "Strong exception safety and self-assignment safety in one idiom.",
+   "whyWrong": [
+    "Self-assign safe",
+    "Copy cost",
+    "Strong guarantee"
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-028",
+   "stem": "NVI idiom?",
+   "options": [
+    "All public virtual",
+    "Public non-virtual wrappers + private virtual hooks: centralized invariants, safe hooks",
+    "No hooks",
+    "Private everything"
+   ],
+   "correct": 1,
+   "explanation": "Wrapper enforces contract; overrides cannot bypass invariants.",
+   "whyWrong": [
+    "Centralized guarantees",
+    "Stable surface",
+    "Hooks customize"
+   ],
+   "difficulty": "hard",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-029",
+   "stem": "CRTP vs Strategy?",
+   "options": [
+    "Strategy compile-time",
+    "CRTP runtime",
+    "CRTP compile-time policies (fixed, zero-cost); Strategy runtime-swappable objects - swap frequency decides",
+    "Identical"
+   ],
+   "correct": 2,
+   "explanation": "Static vs dynamic dispatch axis.",
+   "whyWrong": [
+    "Runtime swappable",
+    "Erasure bridges",
+    "Static fixed"
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-030",
+   "stem": "RAII scope guard?",
+   "options": [
+    "Scope-exit objects run cleanup on ALL exits (exceptions too) - C++ finally equivalent",
+    "try/finally keyword",
+    "atexit",
+    "catch-only"
+   ],
+   "correct": 0,
+   "explanation": "Destructors guarantee cleanup paths normal code misses.",
+   "whyWrong": [
+    "All exits covered",
+    "No finally keyword",
+    "catch insufficient"
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-031",
+   "stem": "PIMPL stabilizes ABI by hiding implementation details.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-032",
+   "stem": "PIMPL costs one indirection per call.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-033",
+   "stem": "std::variant is a closed set of alternatives.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-034",
+   "stem": "std::function type-erases callables.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-035",
+   "stem": "std::any type-erases arbitrary values.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-036",
+   "stem": "Copy-and-swap gives the strong guarantee.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-037",
+   "stem": "Copy-and-swap is self-assignment safe.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-038",
+   "stem": "NVI centralizes invariants in non-virtual wrappers.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-039",
+   "stem": "CRTP is compile-time (static) polymorphism.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-040",
+   "stem": "Strategy pattern is typically runtime-swappable.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-041",
+   "stem": "RAII guards run on exception unwinding too.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-042",
+   "stem": "Hidden friends are an ADL operator idiom.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-043",
+   "stem": "Factory functions hide concrete construction.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-044",
+   "stem": "Builder pattern separates stepwise construction.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-045",
+   "stem": "Meyers singleton (function-local static) is thread-safe since C++11.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-046",
+   "stem": "Observer registries with weak_ptr auto-prune dead observers.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-047",
+   "stem": "Command pattern encapsulates requests as objects (undo/queue).",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-048",
+   "stem": "State pattern replaces switch-on-state with polymorphic states.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-049",
+   "stem": "Adapter wraps incompatible interfaces.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-050",
+   "stem": "Facade simplifies a subsystem behind one interface.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-051",
+   "stem": "Decorator adds behavior by wrapping.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-052",
+   "stem": "Proxy controls access/laziness to a target.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-053",
+   "stem": "Bridge separates abstraction from implementation hierarchies.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-054",
+   "stem": "Composite gives uniform part-whole treatment.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-055",
+   "stem": "Prototype clones via clone() virtuals.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-056",
+   "stem": "Abstract factory creates families of related objects.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-057",
+   "stem": "std::function pays indirect call cost.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-058",
+   "stem": "variant visitation is exhaustive (compiler-checked).",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-059",
+   "stem": "any_cast<T> requires exact type match.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-060",
+   "stem": "PIMPL unique_ptr<Impl> needs out-of-line destructor in .cpp.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-061",
+   "stem": "Rule of 0 composes RAII members over hand-rolled patterns.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-062",
+   "stem": "Scope guards emulate finally (no keyword exists).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-063",
+   "stem": "CRTP mixins add behavior without vtables.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-064",
+   "stem": "Policy-based design parameterizes behavior as templates.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-065",
+   "stem": "Non-virtual interface keeps hooks private yet overridable.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-066",
+   "stem": "Visit pattern extends operations without editing classes.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-067",
+   "stem": "PIMPL eliminates vtable dispatch entirely.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-068",
+   "stem": "Copy-and-swap never copies.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-069",
+   "stem": "variant alternatives are open-ended (runtime extensible).",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-070",
+   "stem": "Erasure is always faster than virtuals.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-071",
+   "stem": "Singleton via leaked heap anchor avoids destruction-order issues.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-072",
+   "stem": "Dependency injection decouples construction from use.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-073",
+   "stem": "Service locator is an anti-pattern risk (hidden dependencies).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-074",
+   "stem": "Repository pattern abstracts persistence access.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-075",
+   "stem": "Unit of Work groups transactional changes.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-076",
+   "stem": "Null Object replaces null checks with a no-op object.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-077",
+   "stem": "Template Method fixes skeleton, defers steps to subclasses.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-078",
+   "stem": "Interpreter pattern encodes grammar evaluation (overkill mostly).",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-079",
+   "stem": "Mediator centralizes many-to-many interactions.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-080",
+   "stem": "Memento captures/restores object state externally.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-081",
+   "stem": "Iterator pattern abstracts traversal (STL concepts).",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-082",
+   "stem": "Flyweight shares immutable intrinsic state.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-083",
+   "stem": "Object Pool reuses expensive resources (connections).",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-084",
+   "stem": "Circuit Breaker fails fast to protect downstream.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-085",
+   "stem": "Retry with backoff+jitter desynchronizes retries.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-086",
+   "stem": "Idempotency keys make retries safe.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-087",
+   "stem": "Outbox pattern publishes events atomically with DB commit.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-088",
+   "stem": "Saga coordinates distributed transactions with compensations.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-089",
+   "stem": "CQRS separates read/write models (at scale cost).",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-090",
+   "stem": "Event Sourcing stores state as event streams.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-091",
+   "stem": "Anti-corruption layer translates between models.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-092",
+   "stem": "Strangler fig migrates incrementally behind a facade.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-093",
+   "stem": "Bulkhead isolates failures per pool/threadpartition.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-094",
+   "stem": "Sidecar/process-per-concern isolates deployments.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-095",
+   "stem": "Ambassador proxies outbound calls (retries/circuit).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-096",
+   "stem": "Chained pipeline handlers each process/forward.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-097",
+   "stem": "Specification pattern encapsulates boolean rules composably.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-098",
+   "stem": "Null Object still needs semantics (no-op vs defaults diverge).",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-099",
+   "stem": "Factory Method defers instantiation to subclasses.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  },
+  {
+   "id": "t16-100",
+   "stem": "Abstract Factory returns families via create_* suites.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t16",
+   "topicName": "Design Patterns and Idioms"
+  }
+ ]
+}

@@ -1,0 +1,2007 @@
+{
+ "topic": "t17",
+ "name": "Systems Programming on Linux",
+ "description": "epoll, signals, mmap/shm, ELF, dlopen",
+ "questions": [
+  {
+   "id": "t17-001",
+   "stem": "Call: write() in signal handler. Classification is:",
+   "options": [
+    "Blocking syscall (hot-path hazard)",
+    "Async-signal-safe (handler-legal)",
+    "Unsafe in signal handler",
+    "Protocol-level (framing/consistency is yours)"
+   ],
+   "correct": 1,
+   "explanation": "write/_exit/flag stores are handler-legal.",
+   "whyWrong": [
+    "Hot paths avoid syscalls.",
+    "Deferred work pattern required.",
+    "Kernel gives bytes; framing is yours."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-002",
+   "stem": "Call: printf in handler. Classification is:",
+   "options": [
+    "Protocol-level (framing/consistency is yours)",
+    "Async-signal-safe (handler-legal)",
+    "Blocking syscall (hot-path hazard)",
+    "Unsafe in signal handler"
+   ],
+   "correct": 3,
+   "explanation": "malloc/stdio/locks in handlers can deadlock/corrupt.",
+   "whyWrong": [
+    "Kernel gives bytes; framing is yours.",
+    "Whitelist is tiny.",
+    "Hot paths avoid syscalls."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-003",
+   "stem": "Call: sendmmsg batch on slot thread. Classification is:",
+   "options": [
+    "Blocking syscall (hot-path hazard)",
+    "Unsafe in signal handler",
+    "Async-signal-safe (handler-legal)",
+    "Protocol-level (framing/consistency is yours)"
+   ],
+   "correct": 0,
+   "explanation": "Blocking calls stall slot threads (deadline hazards).",
+   "whyWrong": [
+    "Deferred work pattern required.",
+    "Whitelist is tiny.",
+    "Kernel gives bytes; framing is yours."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-004",
+   "stem": "Call: length-prefixed framing over stream. Classification is:",
+   "options": [
+    "Blocking syscall (hot-path hazard)",
+    "Async-signal-safe (handler-legal)",
+    "Unsafe in signal handler",
+    "Protocol-level (framing/consistency is yours)"
+   ],
+   "correct": 3,
+   "explanation": "Framing/consistency logic is application protocol.",
+   "whyWrong": [
+    "Hot paths avoid syscalls.",
+    "Whitelist is tiny.",
+    "Deferred work pattern required."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-005",
+   "stem": "Call: _exit in handler. Classification is:",
+   "options": [
+    "Async-signal-safe (handler-legal)",
+    "Blocking syscall (hot-path hazard)",
+    "Unsafe in signal handler",
+    "Protocol-level (framing/consistency is yours)"
+   ],
+   "correct": 0,
+   "explanation": "write/_exit/flag stores are handler-legal.",
+   "whyWrong": [
+    "Hot paths avoid syscalls.",
+    "Deferred work pattern required.",
+    "Kernel gives bytes; framing is yours."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-006",
+   "stem": "Call: malloc in handler. Classification is:",
+   "options": [
+    "Protocol-level (framing/consistency is yours)",
+    "Async-signal-safe (handler-legal)",
+    "Blocking syscall (hot-path hazard)",
+    "Unsafe in signal handler"
+   ],
+   "correct": 3,
+   "explanation": "malloc/stdio/locks in handlers can deadlock/corrupt.",
+   "whyWrong": [
+    "Kernel gives bytes; framing is yours.",
+    "Whitelist is tiny.",
+    "Hot paths avoid syscalls."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-007",
+   "stem": "Call: blocking read on slot worker. Classification is:",
+   "options": [
+    "Async-signal-safe (handler-legal)",
+    "Protocol-level (framing/consistency is yours)",
+    "Unsafe in signal handler",
+    "Blocking syscall (hot-path hazard)"
+   ],
+   "correct": 3,
+   "explanation": "Blocking calls stall slot threads (deadline hazards).",
+   "whyWrong": [
+    "Whitelist is tiny.",
+    "Kernel gives bytes; framing is yours.",
+    "Deferred work pattern required."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-008",
+   "stem": "Call: seqlock read over shm. Classification is:",
+   "options": [
+    "Unsafe in signal handler",
+    "Protocol-level (framing/consistency is yours)",
+    "Async-signal-safe (handler-legal)",
+    "Blocking syscall (hot-path hazard)"
+   ],
+   "correct": 1,
+   "explanation": "Framing/consistency logic is application protocol.",
+   "whyWrong": [
+    "Deferred work pattern required.",
+    "Whitelist is tiny.",
+    "Hot paths avoid syscalls."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-009",
+   "stem": "Call: atomic stop-flag store in handler. Classification is:",
+   "options": [
+    "Unsafe in signal handler",
+    "Blocking syscall (hot-path hazard)",
+    "Protocol-level (framing/consistency is yours)",
+    "Async-signal-safe (handler-legal)"
+   ],
+   "correct": 3,
+   "explanation": "write/_exit/flag stores are handler-legal.",
+   "whyWrong": [
+    "Deferred work pattern required.",
+    "Hot paths avoid syscalls.",
+    "Kernel gives bytes; framing is yours."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-010",
+   "stem": "Call: fclose in handler. Classification is:",
+   "options": [
+    "Blocking syscall (hot-path hazard)",
+    "Unsafe in signal handler",
+    "Async-signal-safe (handler-legal)",
+    "Protocol-level (framing/consistency is yours)"
+   ],
+   "correct": 1,
+   "explanation": "malloc/stdio/locks in handlers can deadlock/corrupt.",
+   "whyWrong": [
+    "Hot paths avoid syscalls.",
+    "Whitelist is tiny.",
+    "Kernel gives bytes; framing is yours."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-011",
+   "stem": "Call: poll timeout wait on slot thread. Classification is:",
+   "options": [
+    "Unsafe in signal handler",
+    "Async-signal-safe (handler-legal)",
+    "Blocking syscall (hot-path hazard)",
+    "Protocol-level (framing/consistency is yours)"
+   ],
+   "correct": 2,
+   "explanation": "Blocking calls stall slot threads (deadline hazards).",
+   "whyWrong": [
+    "Deferred work pattern required.",
+    "Whitelist is tiny.",
+    "Kernel gives bytes; framing is yours."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-012",
+   "stem": "Call: epoll drain to EAGAIN loop. Classification is:",
+   "options": [
+    "Blocking syscall (hot-path hazard)",
+    "Protocol-level (framing/consistency is yours)",
+    "Unsafe in signal handler",
+    "Async-signal-safe (handler-legal)"
+   ],
+   "correct": 1,
+   "explanation": "Framing/consistency logic is application protocol.",
+   "whyWrong": [
+    "Hot paths avoid syscalls.",
+    "Deferred work pattern required.",
+    "Whitelist is tiny."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-013",
+   "stem": "Mechanism: ET socket read loop to EAGAIN. Use is:",
+   "options": [
+    "Signal handling (defer work)",
+    "Shared memory (shm/mmap)",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Level-triggered/poll baseline"
+   ],
+   "correct": 2,
+   "explanation": "ET epoll: one edge notification - drain fully.",
+   "whyWrong": [
+    "Handlers minimal.",
+    "Shm consistency is protocol-level.",
+    "LT forgives partial reads."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-014",
+   "stem": "Mechanism: LT readiness loop default. Use is:",
+   "options": [
+    "Level-triggered/poll baseline",
+    "Shared memory (shm/mmap)",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Signal handling (defer work)"
+   ],
+   "correct": 0,
+   "explanation": "LT epoll/poll: re-notifies while ready.",
+   "whyWrong": [
+    "Shm consistency is protocol-level.",
+    "ET without draining loses events.",
+    "Handlers minimal."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-015",
+   "stem": "Mechanism: telemetry pages for top readers. Use is:",
+   "options": [
+    "Level-triggered/poll baseline",
+    "Signal handling (defer work)",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Shared memory (shm/mmap)"
+   ],
+   "correct": 3,
+   "explanation": "shm/mmap shares pages with versioned protocols.",
+   "whyWrong": [
+    "LT forgives partial reads.",
+    "Handlers minimal.",
+    "ET without draining loses events."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-016",
+   "stem": "Mechanism: SIGTERM handler setting stop flag. Use is:",
+   "options": [
+    "Shared memory (shm/mmap)",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Level-triggered/poll baseline",
+    "Signal handling (defer work)"
+   ],
+   "correct": 3,
+   "explanation": "Handlers set flags/self-pipe; work deferred.",
+   "whyWrong": [
+    "Shm consistency is protocol-level.",
+    "ET without draining loses events.",
+    "LT forgives partial reads."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-017",
+   "stem": "Mechanism: ET accept drain loop. Use is:",
+   "options": [
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Level-triggered/poll baseline",
+    "Signal handling (defer work)",
+    "Shared memory (shm/mmap)"
+   ],
+   "correct": 0,
+   "explanation": "ET epoll: one edge notification - drain fully.",
+   "whyWrong": [
+    "LT forgives partial reads.",
+    "Handlers minimal.",
+    "Shm consistency is protocol-level."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-018",
+   "stem": "Mechanism: poll fallback loop. Use is:",
+   "options": [
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Signal handling (defer work)",
+    "Shared memory (shm/mmap)",
+    "Level-triggered/poll baseline"
+   ],
+   "correct": 3,
+   "explanation": "LT epoll/poll: re-notifies while ready.",
+   "whyWrong": [
+    "ET without draining loses events.",
+    "Handlers minimal.",
+    "Shm consistency is protocol-level."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-019",
+   "stem": "Mechanism: ring buffer in MAP_SHARED page. Use is:",
+   "options": [
+    "Shared memory (shm/mmap)",
+    "Level-triggered/poll baseline",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Signal handling (defer work)"
+   ],
+   "correct": 0,
+   "explanation": "shm/mmap shares pages with versioned protocols.",
+   "whyWrong": [
+    "LT forgives partial reads.",
+    "ET without draining loses events.",
+    "Handlers minimal."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-020",
+   "stem": "Mechanism: signalfd main-loop integration. Use is:",
+   "options": [
+    "Level-triggered/poll baseline",
+    "Signal handling (defer work)",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Shared memory (shm/mmap)"
+   ],
+   "correct": 1,
+   "explanation": "Handlers set flags/self-pipe; work deferred.",
+   "whyWrong": [
+    "LT forgives partial reads.",
+    "ET without draining loses events.",
+    "Shm consistency is protocol-level."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-021",
+   "stem": "Mechanism: ET UDP recvmsg drain. Use is:",
+   "options": [
+    "Level-triggered/poll baseline",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Shared memory (shm/mmap)",
+    "Signal handling (defer work)"
+   ],
+   "correct": 1,
+   "explanation": "ET epoll: one edge notification - drain fully.",
+   "whyWrong": [
+    "LT forgives partial reads.",
+    "Shm consistency is protocol-level.",
+    "Handlers minimal."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-022",
+   "stem": "Mechanism: LT re-check each loop. Use is:",
+   "options": [
+    "Shared memory (shm/mmap)",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Level-triggered/poll baseline",
+    "Signal handling (defer work)"
+   ],
+   "correct": 2,
+   "explanation": "LT epoll/poll: re-notifies while ready.",
+   "whyWrong": [
+    "Shm consistency is protocol-level.",
+    "ET without draining loses events.",
+    "Handlers minimal."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-023",
+   "stem": "Mechanism: double-buffered shm snapshots. Use is:",
+   "options": [
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Signal handling (defer work)",
+    "Level-triggered/poll baseline",
+    "Shared memory (shm/mmap)"
+   ],
+   "correct": 3,
+   "explanation": "shm/mmap shares pages with versioned protocols.",
+   "whyWrong": [
+    "ET without draining loses events.",
+    "Handlers minimal.",
+    "LT forgives partial reads."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-024",
+   "stem": "Mechanism: self-pipe signal wakeup. Use is:",
+   "options": [
+    "Level-triggered/poll baseline",
+    "Shared memory (shm/mmap)",
+    "Edge-triggered epoll (drain-to-EAGAIN)",
+    "Signal handling (defer work)"
+   ],
+   "correct": 3,
+   "explanation": "Handlers set flags/self-pipe; work deferred.",
+   "whyWrong": [
+    "LT forgives partial reads.",
+    "Shm consistency is protocol-level.",
+    "ET without draining loses events."
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-025",
+   "stem": "epoll edge vs level triggered?",
+   "options": [
+    "Identical",
+    "Edge: drain to EAGAIN or lose events. Level: re-notified while ready (safer default)",
+    "Level loses events",
+    "Edge needs no draining"
+   ],
+   "correct": 1,
+   "explanation": "ET efficiency requires non-blocking read-to-EAGAIN loops; LT forgives partial reads.",
+   "whyWrong": [
+    "Drain contract (ET)",
+    "Non-blocking required ET",
+    "LT re-notifies"
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-026",
+   "stem": "Async-signal-safety?",
+   "options": [
+    "new/delete fine",
+    "printf safe",
+    "Anything callable",
+    "Only async-signal-safe calls (write, _exit, flag stores); defer work via self-pipe/signalfd/atomic flag"
+   ],
+   "correct": 3,
+   "explanation": "Handlers interrupt anywhere: malloc/stdio/locks deadlock or corrupt - defer everything.",
+   "whyWrong": [
+    "Reentrancy hazards",
+    "Flag+defer pattern",
+    "Whitelist tiny"
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-027",
+   "stem": "mmap MAP_SHARED IPC telemetry?",
+   "options": [
+    "Shared pages + versioned header + sequence counters = torn-read detection without blocking writers",
+    "Raw shared always safe",
+    "No protocol needed",
+    "Private shares automatically"
+   ],
+   "correct": 0,
+   "explanation": "Shm needs layout versioning + seqlock-style consistency.",
+   "whyWrong": [
+    "Versioned fixed layout",
+    "MAP_PRIVATE copies",
+    "Protocol required"
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-028",
+   "stem": "ELF visibility hidden purpose?",
+   "options": [
+    "No link effect",
+    "Only annotated symbols export from .so: ABI control, link speed, interposition prevention",
+    "Debug symbols only",
+    "Always breaks clients"
+   ],
+   "correct": 1,
+   "explanation": "Hidden-by-default + export macro = explicit ABI contract.",
+   "whyWrong": [
+    "Interposition control",
+    "Dynamic table control",
+    "Macro discipline"
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-029",
+   "stem": "dlopen/dlclose rule?",
+   "options": [
+    "Pointers stay valid",
+    "Never unload while threads execute/hold pointers into the lib; drain + deferred unload after quiescence",
+    "Always safe",
+    "Threads auto-pause"
+   ],
+   "correct": 1,
+   "explanation": "Unmapping live code crashes; hot-swap needs grace periods/refcounts.",
+   "whyWrong": [
+    "Dangling code fatal",
+    "Quiescence required",
+    "Deferred unload"
+   ],
+   "difficulty": "hard",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-030",
+   "stem": "Unix stream socket framing?",
+   "options": [
+    "Streams have no boundaries: length-prefix/newline framing is yours; SEQPACKET preserves records",
+    "Stream preserves messages",
+    "recv = whole sends",
+    "Datagram semantics"
+   ],
+   "correct": 0,
+   "explanation": "Framing is protocol-level on streams.",
+   "whyWrong": [
+    "No boundaries",
+    "Prefix framing",
+    "Seqpacket option"
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-031",
+   "stem": "Edge-triggered epoll must drain to EAGAIN.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-032",
+   "stem": "Level-triggered epoll re-notifies while ready.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-033",
+   "stem": "Signal handlers may only call async-signal-safe functions.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-034",
+   "stem": "printf is async-signal-safe.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-035",
+   "stem": "Self-pipe/signalfd defers signal work to main loop.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-036",
+   "stem": "MAP_SHARED shares pages across processes.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-037",
+   "stem": "Shm telemetry needs versioned layouts + sequence checks.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-038",
+   "stem": "dlclose while threads run in the library is safe.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-039",
+   "stem": "Visibility hidden shrinks .so exports.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-040",
+   "stem": "Stream sockets preserve message boundaries.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-041",
+   "stem": "Length-prefix framing solves stream framing.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-042",
+   "stem": "SOCK_SEQPACKET preserves record boundaries.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-043",
+   "stem": "SO_BUSY_POLL trades CPU for wakeup latency.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-044",
+   "stem": "sendmmsg/recvmmsg batch datagrams efficiently.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-045",
+   "stem": "Unix sockets support credential passing (ancillary data).",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-046",
+   "stem": "Abstract namespace sockets avoid filesystem paths.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-047",
+   "stem": "Epoll scales to many fds vs poll O(n) scans.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-048",
+   "stem": "mmap file-backed pages page in on demand.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-049",
+   "stem": "mlock prevents paging of critical pages.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-050",
+   "stem": "Huge pages via mmap(MAP_HUGETLB) reduce TLB pressure.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-051",
+   "stem": "POSIX shm_open creates named shared segments.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-052",
+   "stem": "Futexes underpin pthread mutexes/CVs (fast userspace paths).",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-053",
+   "stem": "eventfd is for event counting/notification via fd.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-054",
+   "stem": "timerfd provides expirations as fd reads.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-055",
+   "stem": "signalfd blocks signals and reads them as data.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-056",
+   "stem": "io_uring batches async IO (SQ/CQ rings).",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-057",
+   "stem": "ELF .init_array runs constructors pre-main.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-058",
+   "stem": "Weak symbols allow interposition in shared libraries.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-059",
+   "stem": "RTLD_LAZY defers binding vs RTLD_NOW eager binding.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-060",
+   "stem": "Plugin ABI must be C-stable (no exceptions/C++ types across).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-061",
+   "stem": "Version scripts pin library symbol versions.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-062",
+   "stem": "Static linking avoids runtime deps but complicates updates.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-063",
+   "stem": "Epoll ET without draining can miss readiness forever.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-064",
+   "stem": "Signal handlers should set atomic flags, not do IO.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-065",
+   "stem": "MAP_SHARED writes are visible to other processes immediately.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-066",
+   "stem": "dlopen RTLD_LOCAL confines symbol visibility.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-067",
+   "stem": "Accept loop on ET listener must accept until EAGAIN.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-068",
+   "stem": "UDP ET sockets must recvmsg until EAGAIN.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-069",
+   "stem": "LT sockets may read once per readiness safely.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-070",
+   "stem": "SO_REUSEPORT balances listeners across processes/cores.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-071",
+   "stem": "TCP_NODELAY trades latency vs coalescing (small writes).",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-072",
+   "stem": "TCP_CORK batches writes until uncork (latency trade).",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-073",
+   "stem": "UDP checksum offload (TX/RX) shifts CPU to NIC.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-074",
+   "stem": "MSG_MORE hints more data follows (batching).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-075",
+   "stem": "SIOCINQ/FIONREAD peeks available bytes (advisory).",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-076",
+   "stem": "Mmap MAP_POPULATE prefaults pages at map time.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-077",
+   "stem": "MAP_NORESERVE skips overcommit accounting (careful).",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-078",
+   "stem": "PROT_NONE guard pages fault on stray access (debug).",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-079",
+   "stem": "mprotect toggles page permissions (W^X enforcement).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-080",
+   "stem": "Share memory via memfd_create + seals (immutable).",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-081",
+   "stem": "Sealed memfd prevents truncation races between peers.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-082",
+   "stem": "Eventfd semaphore mode decrements on read.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-083",
+   "stem": "Timerfd CLOCK_MONOTONIC vs REALTIME bases differ.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-084",
+   "stem": "Signal masks are per-thread (pthread_sigmask).",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-085",
+   "stem": "Blocked signals pending until unblocked (delivery).",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-086",
+   "stem": "Realtime signals queue (count) vs standard coalesce.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-087",
+   "stem": "SIGPIPE ignored or handled to avoid process death on EPIPE.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-088",
+   "stem": "EINTR retries: interrupted syscalls return EINTR (loop).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-089",
+   "stem": "SA_RESTART auto-restarts some syscalls after handlers.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-090",
+   "stem": "Poll timeout -1 means infinite wait.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-091",
+   "stem": "Epoll max events batch amortizes wakeups.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-092",
+   "stem": "One-shot epoll mods require explicit rearm (EPOLLONESHOT).",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-093",
+   "stem": "EPOLLERR/HUP always reported regardless of mask.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-094",
+   "stem": "Edge-triggered + blocking fd deadlocks the drain loop.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-095",
+   "stem": "BUSY_POLL busy-spins in kernel for low latency.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-096",
+   "stem": "AF_XDP gives kernel-bypass packet IO (zero-copy RX/TX).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-097",
+   "stem": "DPDK-style poll-mode drivers bypass kernel networking.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-098",
+   "stem": "PREEMPT_RT patch improves Linux RT determinism.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-099",
+   "stem": "nohz_full/isolcpus isolate cores from scheduler ticks/IRQs.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  },
+  {
+   "id": "t17-100",
+   "stem": "RCU callbacks/offload threads affect RT jitter.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t17",
+   "topicName": "Systems Programming on Linux"
+  }
+ ]
+}

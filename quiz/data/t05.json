@@ -1,0 +1,2007 @@
+{
+ "topic": "t05",
+ "name": "RAII and Smart Pointers",
+ "description": "unique_ptr, shared_ptr, weak_ptr, custom deleters, cycles",
+ "questions": [
+  {
+   "id": "t05-001",
+   "stem": "Scenario: unique_ptr goes out of scope normally. Outcome?",
+   "options": [
+    "Leak (never released)",
+    "Compile error (ill-formed ownership use)",
+    "UB: double-delete or use-after-free",
+    "Safe: deterministic RAII cleanup exactly once"
+   ],
+   "correct": 3,
+   "explanation": "Safe by RAII: the owner's destructor releases exactly once at scope exit.",
+   "whyWrong": [
+    "Deterministic delete exists in the language, so release-free paths leak by design.",
+    "Move-only violations are compile-time, not runtime UB.",
+    "This is the double-own/UAF class - runtime UB, not a compile rule."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-002",
+   "stem": "Scenario: p.release() result discarded, never deleted. Outcome?",
+   "options": [
+    "UB: double-delete or use-after-free",
+    "Leak (never released)",
+    "Safe: deterministic RAII cleanup exactly once",
+    "Compile error (ill-formed ownership use)"
+   ],
+   "correct": 1,
+   "explanation": "Leak: ownership surrendered or lost without any release path (release()-and-forget, reseated raw owners).",
+   "whyWrong": [
+    "This is the double-own/UAF class - runtime UB, not a compile rule.",
+    "RAII cleanup is guaranteed on scope exit - no leak here.",
+    "Move-only violations are compile-time, not runtime UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-003",
+   "stem": "Scenario: two shared_ptrs (new T) from same raw pointer, both expire. Outcome?",
+   "options": [
+    "UB: double-delete or use-after-free",
+    "Leak (never released)",
+    "Compile error (ill-formed ownership use)",
+    "Safe: deterministic RAII cleanup exactly once"
+   ],
+   "correct": 0,
+   "explanation": "UB: two owners delete once-owned storage twice, or access continues after destruction.",
+   "whyWrong": [
+    "Deterministic delete exists in the language, so release-free paths leak by design.",
+    "Move-only violations are compile-time, not runtime UB.",
+    "RAII cleanup is guaranteed on scope exit - no leak here."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-004",
+   "stem": "Scenario: copy-initializing unique_ptr from another unique_ptr without move. Outcome?",
+   "options": [
+    "Compile error (ill-formed ownership use)",
+    "Leak (never released)",
+    "Safe: deterministic RAII cleanup exactly once",
+    "UB: double-delete or use-after-free"
+   ],
+   "correct": 0,
+   "explanation": "Ill-formed: violating move-only/shared rules is caught by the compiler before runtime.",
+   "whyWrong": [
+    "Deterministic delete exists in the language, so release-free paths leak by design.",
+    "RAII cleanup is guaranteed on scope exit - no leak here.",
+    "This is the double-own/UAF class - runtime UB, not a compile rule."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-005",
+   "stem": "Scenario: shared_ptr copied (s2=s1), both expire eventually. Outcome?",
+   "options": [
+    "Safe: deterministic RAII cleanup exactly once",
+    "Compile error (ill-formed ownership use)",
+    "UB: double-delete or use-after-free",
+    "Leak (never released)"
+   ],
+   "correct": 0,
+   "explanation": "Safe by RAII: the owner's destructor releases exactly once at scope exit.",
+   "whyWrong": [
+    "Move-only violations are compile-time, not runtime UB.",
+    "This is the double-own/UAF class - runtime UB, not a compile rule.",
+    "Deterministic delete exists in the language, so release-free paths leak by design."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-006",
+   "stem": "Scenario: new T assigned to raw pointer, pointer overwritten next line. Outcome?",
+   "options": [
+    "UB: double-delete or use-after-free",
+    "Leak (never released)",
+    "Safe: deterministic RAII cleanup exactly once",
+    "Compile error (ill-formed ownership use)"
+   ],
+   "correct": 1,
+   "explanation": "Leak: ownership surrendered or lost without any release path (release()-and-forget, reseated raw owners).",
+   "whyWrong": [
+    "This is the double-own/UAF class - runtime UB, not a compile rule.",
+    "RAII cleanup is guaranteed on scope exit - no leak here.",
+    "Move-only violations are compile-time, not runtime UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-007",
+   "stem": "Scenario: weak_ptr::lock() used after expiry as if non-null. Outcome?",
+   "options": [
+    "Leak (never released)",
+    "UB: double-delete or use-after-free",
+    "Compile error (ill-formed ownership use)",
+    "Safe: deterministic RAII cleanup exactly once"
+   ],
+   "correct": 1,
+   "explanation": "UB: two owners delete once-owned storage twice, or access continues after destruction.",
+   "whyWrong": [
+    "Deterministic delete exists in the language, so release-free paths leak by design.",
+    "Move-only violations are compile-time, not runtime UB.",
+    "RAII cleanup is guaranteed on scope exit - no leak here."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-008",
+   "stem": "Scenario: unique_ptr reset() twice in a row (second resets null). Outcome?",
+   "options": [
+    "Safe: deterministic RAII cleanup exactly once",
+    "UB: double-delete or use-after-free",
+    "Leak (never released)",
+    "Compile error (ill-formed ownership use)"
+   ],
+   "correct": 3,
+   "explanation": "Ill-formed: violating move-only/shared rules is caught by the compiler before runtime.",
+   "whyWrong": [
+    "RAII cleanup is guaranteed on scope exit - no leak here.",
+    "This is the double-own/UAF class - runtime UB, not a compile rule.",
+    "Deterministic delete exists in the language, so release-free paths leak by design."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-009",
+   "stem": "Scenario: make_unique object returned by value (move). Outcome?",
+   "options": [
+    "UB: double-delete or use-after-free",
+    "Compile error (ill-formed ownership use)",
+    "Leak (never released)",
+    "Safe: deterministic RAII cleanup exactly once"
+   ],
+   "correct": 3,
+   "explanation": "Safe by RAII: the owner's destructor releases exactly once at scope exit.",
+   "whyWrong": [
+    "This is the double-own/UAF class - runtime UB, not a compile rule.",
+    "Move-only violations are compile-time, not runtime UB.",
+    "Deterministic delete exists in the language, so release-free paths leak by design."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-010",
+   "stem": "Scenario: raw observer .get() stored past owner's scope then dereferenced. Outcome?",
+   "options": [
+    "Safe: deterministic RAII cleanup exactly once",
+    "UB: double-delete or use-after-free",
+    "Compile error (ill-formed ownership use)",
+    "Leak (never released)"
+   ],
+   "correct": 3,
+   "explanation": "Leak: ownership surrendered or lost without any release path (release()-and-forget, reseated raw owners).",
+   "whyWrong": [
+    "RAII cleanup is guaranteed on scope exit - no leak here.",
+    "This is the double-own/UAF class - runtime UB, not a compile rule.",
+    "Move-only violations are compile-time, not runtime UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-011",
+   "stem": "Scenario: shared_ptr cycle A<->B with no weak edge, owners released. Outcome?",
+   "options": [
+    "Compile error (ill-formed ownership use)",
+    "UB: double-delete or use-after-free",
+    "Safe: deterministic RAII cleanup exactly once",
+    "Leak (never released)"
+   ],
+   "correct": 1,
+   "explanation": "UB: two owners delete once-owned storage twice, or access continues after destruction.",
+   "whyWrong": [
+    "Move-only violations are compile-time, not runtime UB.",
+    "RAII cleanup is guaranteed on scope exit - no leak here.",
+    "Deterministic delete exists in the language, so release-free paths leak by design."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-012",
+   "stem": "Scenario: make_shared object outliving via weak_ptr observer only. Outcome?",
+   "options": [
+    "Leak (never released)",
+    "UB: double-delete or use-after-free",
+    "Compile error (ill-formed ownership use)",
+    "Safe: deterministic RAII cleanup exactly once"
+   ],
+   "correct": 2,
+   "explanation": "Ill-formed: violating move-only/shared rules is caught by the compiler before runtime.",
+   "whyWrong": [
+    "Deterministic delete exists in the language, so release-free paths leak by design.",
+    "This is the double-own/UAF class - runtime UB, not a compile rule.",
+    "RAII cleanup is guaranteed on scope exit - no leak here."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-013",
+   "stem": "Classify: auto q = std::move(p) on unique_ptr. It is:",
+   "options": [
+    "Non-owning observer",
+    "Shared ownership (refcounted)",
+    "Weak observation (no lifetime extension)",
+    "Ownership transfer (move)"
+   ],
+   "correct": 3,
+   "explanation": "Ownership moves: source empties, target becomes sole deleter.",
+   "whyWrong": [
+    "Moves are exclusive-owner operations, not observations.",
+    "Weak pointers never share ownership.",
+    "Shared copies duplicate ownership rather than observing weakly."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-014",
+   "stem": "Classify: T* raw = up.get(). It is:",
+   "options": [
+    "Ownership transfer (move)",
+    "Weak observation (no lifetime extension)",
+    "Non-owning observer",
+    "Shared ownership (refcounted)"
+   ],
+   "correct": 2,
+   "explanation": "Observer: raw pointer/reference/view - owns nothing, deletes nothing.",
+   "whyWrong": [
+    "Observers never move ownership (nothing to transfer).",
+    "Shared copies duplicate ownership rather than observing weakly.",
+    "Weak pointers never share ownership."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-015",
+   "stem": "Classify: auto s2 = s1 (shared_ptr copy). It is:",
+   "options": [
+    "Non-owning observer",
+    "Shared ownership (refcounted)",
+    "Ownership transfer (move)",
+    "Weak observation (no lifetime extension)"
+   ],
+   "correct": 1,
+   "explanation": "Shared ownership: copies bump the atomic count; last owner deletes.",
+   "whyWrong": [
+    "Moves are exclusive-owner operations, not observations.",
+    "Observers never move ownership (nothing to transfer).",
+    "Shared copies duplicate ownership rather than observing weakly."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-016",
+   "stem": "Classify: weak_ptr wp = sp. It is:",
+   "options": [
+    "Ownership transfer (move)",
+    "Weak observation (no lifetime extension)",
+    "Shared ownership (refcounted)",
+    "Non-owning observer"
+   ],
+   "correct": 1,
+   "explanation": "Weak observation: bumps nothing; lock() shares only while alive.",
+   "whyWrong": [
+    "Observers never move ownership (nothing to transfer).",
+    "Weak pointers never share ownership.",
+    "Moves are exclusive-owner operations, not observations."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-017",
+   "stem": "Classify: return std::move(local_unique). It is:",
+   "options": [
+    "Shared ownership (refcounted)",
+    "Non-owning observer",
+    "Weak observation (no lifetime extension)",
+    "Ownership transfer (move)"
+   ],
+   "correct": 3,
+   "explanation": "Ownership moves: source empties, target becomes sole deleter.",
+   "whyWrong": [
+    "Weak pointers never share ownership.",
+    "Moves are exclusive-owner operations, not observations.",
+    "Shared copies duplicate ownership rather than observing weakly."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-018",
+   "stem": "Classify: const T& ref = *up. It is:",
+   "options": [
+    "Weak observation (no lifetime extension)",
+    "Shared ownership (refcounted)",
+    "Non-owning observer",
+    "Ownership transfer (move)"
+   ],
+   "correct": 2,
+   "explanation": "Observer: raw pointer/reference/view - owns nothing, deletes nothing.",
+   "whyWrong": [
+    "Shared copies duplicate ownership rather than observing weakly.",
+    "Weak pointers never share ownership.",
+    "Observers never move ownership (nothing to transfer)."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-019",
+   "stem": "Classify: holder = sp (shared assignment). It is:",
+   "options": [
+    "Non-owning observer",
+    "Shared ownership (refcounted)",
+    "Weak observation (no lifetime extension)",
+    "Ownership transfer (move)"
+   ],
+   "correct": 1,
+   "explanation": "Shared ownership: copies bump the atomic count; last owner deletes.",
+   "whyWrong": [
+    "Moves are exclusive-owner operations, not observations.",
+    "Shared copies duplicate ownership rather than observing weakly.",
+    "Observers never move ownership (nothing to transfer)."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-020",
+   "stem": "Classify: wp.lock() result while alive. It is:",
+   "options": [
+    "Ownership transfer (move)",
+    "Shared ownership (refcounted)",
+    "Weak observation (no lifetime extension)",
+    "Non-owning observer"
+   ],
+   "correct": 2,
+   "explanation": "Weak observation: bumps nothing; lock() shares only while alive.",
+   "whyWrong": [
+    "Observers never move ownership (nothing to transfer).",
+    "Weak pointers never share ownership.",
+    "Moves are exclusive-owner operations, not observations."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-021",
+   "stem": "Classify: up.reset(new T). It is:",
+   "options": [
+    "Ownership transfer (move)",
+    "Non-owning observer",
+    "Shared ownership (refcounted)",
+    "Weak observation (no lifetime extension)"
+   ],
+   "correct": 0,
+   "explanation": "Ownership moves: source empties, target becomes sole deleter.",
+   "whyWrong": [
+    "Moves are exclusive-owner operations, not observations.",
+    "Weak pointers never share ownership.",
+    "Shared copies duplicate ownership rather than observing weakly."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-022",
+   "stem": "Classify: span over up's pointee. It is:",
+   "options": [
+    "Weak observation (no lifetime extension)",
+    "Shared ownership (refcounted)",
+    "Ownership transfer (move)",
+    "Non-owning observer"
+   ],
+   "correct": 3,
+   "explanation": "Observer: raw pointer/reference/view - owns nothing, deletes nothing.",
+   "whyWrong": [
+    "Shared copies duplicate ownership rather than observing weakly.",
+    "Weak pointers never share ownership.",
+    "Observers never move ownership (nothing to transfer)."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-023",
+   "stem": "Classify: sp2 = sp1. It is:",
+   "options": [
+    "Weak observation (no lifetime extension)",
+    "Ownership transfer (move)",
+    "Non-owning observer",
+    "Shared ownership (refcounted)"
+   ],
+   "correct": 3,
+   "explanation": "Shared ownership: copies bump the atomic count; last owner deletes.",
+   "whyWrong": [
+    "Shared copies duplicate ownership rather than observing weakly.",
+    "Observers never move ownership (nothing to transfer).",
+    "Moves are exclusive-owner operations, not observations."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-024",
+   "stem": "Classify: wp.expired() poll. It is:",
+   "options": [
+    "Weak observation (no lifetime extension)",
+    "Ownership transfer (move)",
+    "Non-owning observer",
+    "Shared ownership (refcounted)"
+   ],
+   "correct": 0,
+   "explanation": "Weak observation: bumps nothing; lock() shares only while alive.",
+   "whyWrong": [
+    "Observers never move ownership (nothing to transfer).",
+    "Moves are exclusive-owner operations, not observations.",
+    "Weak pointers never share ownership."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-025",
+   "stem": "Idiom: std::make_shared<T>(args). Its purpose is:",
+   "options": [
+    "Breaking a shared cycle with weak edge",
+    "Exception-safe allocation",
+    "Exactly-once replacement of owned object",
+    "Non-owning observation (documented contract)"
+   ],
+   "correct": 1,
+   "explanation": "One allocation for object+control eliminates the new-then-wrap leak window.",
+   "whyWrong": [
+    "Observers do not collect cycles by themselves.",
+    "Weak pointers do not make allocation exception-safe.",
+    "Allocation strategy does not prevent double-delete."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-026",
+   "stem": "Idiom: B holds weak_ptr<A> while A holds shared_ptr<B>. Its purpose is:",
+   "options": [
+    "Exactly-once replacement of owned object",
+    "Exception-safe allocation",
+    "Breaking a shared cycle with weak edge",
+    "Non-owning observation (documented contract)"
+   ],
+   "correct": 2,
+   "explanation": "A weak back-edge lets counts reach zero: the cycle becomes collectable by destruction.",
+   "whyWrong": [
+    "Weak pointers do not make allocation exception-safe.",
+    "Cycles need weak observers, not allocation tricks.",
+    "Allocation strategy does not prevent double-delete."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-027",
+   "stem": "Idiom: raw observer from .get() passed to a non-deleting callee. Its purpose is:",
+   "options": [
+    "Exception-safe allocation",
+    "Breaking a shared cycle with weak edge",
+    "Exactly-once replacement of owned object",
+    "Non-owning observation (documented contract)"
+   ],
+   "correct": 3,
+   "explanation": "Observers borrow without owning; the contract is that the owner outlives the view.",
+   "whyWrong": [
+    "Cycles need weak observers, not allocation tricks.",
+    "Observers do not collect cycles by themselves.",
+    "Weak pointers do not make allocation exception-safe."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-028",
+   "stem": "Idiom: up.reset(new T) replacing the owned object. Its purpose is:",
+   "options": [
+    "Breaking a shared cycle with weak edge",
+    "Exactly-once replacement of owned object",
+    "Exception-safe allocation",
+    "Non-owning observation (documented contract)"
+   ],
+   "correct": 1,
+   "explanation": "reset()/move-assign deletes the old exactly once before installing the new - old ownership is never lost or doubled.",
+   "whyWrong": [
+    "Observers do not collect cycles by themselves.",
+    "Cycles need weak observers, not allocation tricks.",
+    "Allocation strategy does not prevent double-delete."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-029",
+   "stem": "Idiom: make_unique<T>(args). Its purpose is:",
+   "options": [
+    "Breaking a shared cycle with weak edge",
+    "Non-owning observation (documented contract)",
+    "Exception-safe allocation",
+    "Exactly-once replacement of owned object"
+   ],
+   "correct": 2,
+   "explanation": "One allocation for object+control eliminates the new-then-wrap leak window.",
+   "whyWrong": [
+    "Observers do not collect cycles by themselves.",
+    "Allocation strategy does not prevent double-delete.",
+    "Weak pointers do not make allocation exception-safe."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-030",
+   "stem": "Idiom: child keeps weak_ptr to parent; parent owns child shared. Its purpose is:",
+   "options": [
+    "Breaking a shared cycle with weak edge",
+    "Exception-safe allocation",
+    "Non-owning observation (documented contract)",
+    "Exactly-once replacement of owned object"
+   ],
+   "correct": 0,
+   "explanation": "A weak back-edge lets counts reach zero: the cycle becomes collectable by destruction.",
+   "whyWrong": [
+    "Cycles need weak observers, not allocation tricks.",
+    "Allocation strategy does not prevent double-delete.",
+    "Weak pointers do not make allocation exception-safe."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-031",
+   "stem": "Idiom: string_view parameter documented as borrowed. Its purpose is:",
+   "options": [
+    "Breaking a shared cycle with weak edge",
+    "Exactly-once replacement of owned object",
+    "Exception-safe allocation",
+    "Non-owning observation (documented contract)"
+   ],
+   "correct": 3,
+   "explanation": "Observers borrow without owning; the contract is that the owner outlives the view.",
+   "whyWrong": [
+    "Observers do not collect cycles by themselves.",
+    "Weak pointers do not make allocation exception-safe.",
+    "Cycles need weak observers, not allocation tricks."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-032",
+   "stem": "Idiom: p = make_unique<T>() move-assigned over owned p. Its purpose is:",
+   "options": [
+    "Exception-safe allocation",
+    "Non-owning observation (documented contract)",
+    "Exactly-once replacement of owned object",
+    "Breaking a shared cycle with weak edge"
+   ],
+   "correct": 2,
+   "explanation": "reset()/move-assign deletes the old exactly once before installing the new - old ownership is never lost or doubled.",
+   "whyWrong": [
+    "Cycles need weak observers, not allocation tricks.",
+    "Allocation strategy does not prevent double-delete.",
+    "Observers do not collect cycles by themselves."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-033",
+   "stem": "Idiom: weak_ptr-based observer registry (auto-prunes via lock). Its purpose is:",
+   "options": [
+    "Non-owning observation (documented contract)",
+    "Exactly-once replacement of owned object",
+    "Exception-safe allocation",
+    "Breaking a shared cycle with weak edge"
+   ],
+   "correct": 2,
+   "explanation": "One allocation for object+control eliminates the new-then-wrap leak window.",
+   "whyWrong": [
+    "Allocation strategy does not prevent double-delete.",
+    "Weak pointers do not make allocation exception-safe.",
+    "Observers do not collect cycles by themselves."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-034",
+   "stem": "Idiom: .get() observer stored only for the call duration. Its purpose is:",
+   "options": [
+    "Non-owning observation (documented contract)",
+    "Exactly-once replacement of owned object",
+    "Breaking a shared cycle with weak edge",
+    "Exception-safe allocation"
+   ],
+   "correct": 2,
+   "explanation": "A weak back-edge lets counts reach zero: the cycle becomes collectable by destruction.",
+   "whyWrong": [
+    "Allocation strategy does not prevent double-delete.",
+    "Weak pointers do not make allocation exception-safe.",
+    "Cycles need weak observers, not allocation tricks."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-035",
+   "stem": "Idiom: two-phase make_shared with throwing ctor. Its purpose is:",
+   "options": [
+    "Breaking a shared cycle with weak edge",
+    "Non-owning observation (documented contract)",
+    "Exception-safe allocation",
+    "Exactly-once replacement of owned object"
+   ],
+   "correct": 1,
+   "explanation": "Observers borrow without owning; the contract is that the owner outlives the view.",
+   "whyWrong": [
+    "Observers do not collect cycles by themselves.",
+    "Cycles need weak observers, not allocation tricks.",
+    "Weak pointers do not make allocation exception-safe."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-036",
+   "stem": "Idiom: wp.lock() guarding a callback's lifetime. Its purpose is:",
+   "options": [
+    "Exactly-once replacement of owned object",
+    "Non-owning observation (documented contract)",
+    "Exception-safe allocation",
+    "Breaking a shared cycle with weak edge"
+   ],
+   "correct": 0,
+   "explanation": "reset()/move-assign deletes the old exactly once before installing the new - old ownership is never lost or doubled.",
+   "whyWrong": [
+    "Allocation strategy does not prevent double-delete.",
+    "Cycles need weak observers, not allocation tricks.",
+    "Observers do not collect cycles by themselves."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-037",
+   "stem": "Judge: unique_ptr destructor deletes at scope exit.",
+   "options": [
+    "True",
+    "True only for shared_ptr (not unique_ptr)",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "Holds by the standard smart-pointer rules.",
+   "whyWrong": [
+    "unique_ptr never shares/copies - qualification matters.",
+    "Flatly false claims stay false.",
+    "Basic ownership rules are specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-038",
+   "stem": "Judge: unique_ptr is copyable.",
+   "options": [
+    "False",
+    "True",
+    "True only for shared_ptr (not unique_ptr)",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite is specified (or no such guarantee exists).",
+   "whyWrong": [
+    "Unconditional truths need no qualification.",
+    "unique_ptr never shares/copies - qualification matters.",
+    "Basic ownership rules are specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-039",
+   "stem": "Judge: shared_ptr copies share ownership; object dies with last copy.",
+   "options": [
+    "True only for shared_ptr (not unique_ptr)",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "The claim holds only under refcounted shared ownership; unique_ptr semantics differ.",
+   "whyWrong": [
+    "Unconditional truths need no qualification.",
+    "Basic ownership rules are specified, not vendor latitude.",
+    "Flatly false claims stay false."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-040",
+   "stem": "Judge: order in which unrelated shared_ptrs' deleters run at exit.",
+   "options": [
+    "False",
+    "True only for shared_ptr (not unique_ptr)",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "Vendor latitude may vary the detail; portable code must not depend on it.",
+   "whyWrong": [
+    "Flatly false claims stay false.",
+    "unique_ptr never shares/copies - qualification matters.",
+    "Unconditional truths need no qualification."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-041",
+   "stem": "Judge: use_count() is an exact race-free oracle while other threads copy.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only for shared_ptr (not unique_ptr)"
+   ],
+   "correct": 0,
+   "explanation": "Holds by the standard smart-pointer rules.",
+   "whyWrong": [
+    "Flatly false claims stay false.",
+    "Basic ownership rules are specified, not vendor latitude.",
+    "unique_ptr never shares/copies - qualification matters."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-042",
+   "stem": "Judge: weak_ptr keeps the object alive while it exists.",
+   "options": [
+    "True only for shared_ptr (not unique_ptr)",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite is specified (or no such guarantee exists).",
+   "whyWrong": [
+    "unique_ptr never shares/copies - qualification matters.",
+    "Unconditional truths need no qualification.",
+    "Basic ownership rules are specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-043",
+   "stem": "Judge: make_shared typically performs one allocation for object+control.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only for shared_ptr (not unique_ptr)",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "The claim holds only under refcounted shared ownership; unique_ptr semantics differ.",
+   "whyWrong": [
+    "Basic ownership rules are specified, not vendor latitude.",
+    "Flatly false claims stay false.",
+    "Unconditional truths need no qualification."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-044",
+   "stem": "Judge: aliasing shared_ptr keeps the original alive, not the alias target.",
+   "options": [
+    "True only for shared_ptr (not unique_ptr)",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 3,
+   "explanation": "Vendor latitude may vary the detail; portable code must not depend on it.",
+   "whyWrong": [
+    "unique_ptr never shares/copies - qualification matters.",
+    "Unconditional truths need no qualification.",
+    "Flatly false claims stay false."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-045",
+   "stem": "Method: p.get() returned to a callee that must not delete. Its ownership semantics are:",
+   "options": [
+    "Delete old, install new (exactly-once)",
+    "Surrender ownership without deleting",
+    "Share ownership (count++)",
+    "Observer only (no ownership change)"
+   ],
+   "correct": 3,
+   "explanation": "get() hands out a borrowing raw pointer; the smart pointer keeps sole ownership.",
+   "whyWrong": [
+    "Observers do not replace ownership.",
+    "release() explicitly must NOT delete.",
+    "Weak operations never increment the owning count."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-046",
+   "stem": "Method: p.release() handed to a C API taking ownership. Its ownership semantics are:",
+   "options": [
+    "Delete old, install new (exactly-once)",
+    "Surrender ownership without deleting",
+    "Observer only (no ownership change)",
+    "Share ownership (count++)"
+   ],
+   "correct": 1,
+   "explanation": "release() detaches ownership from the handle WITHOUT deleting: the caller now owns (and must delete).",
+   "whyWrong": [
+    "Observers do not replace ownership.",
+    "get() never deletes or transfers.",
+    "Weak operations never increment the owning count."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-047",
+   "stem": "Method: p.reset(q) replacing a live object. Its ownership semantics are:",
+   "options": [
+    "Observer only (no ownership change)",
+    "Share ownership (count++)",
+    "Surrender ownership without deleting",
+    "Delete old, install new (exactly-once)"
+   ],
+   "correct": 3,
+   "explanation": "reset()/move-assign first deletes the old object, then installs the new - no leak, no double-own.",
+   "whyWrong": [
+    "get() never deletes or transfers.",
+    "Weak operations never increment the owning count.",
+    "release() explicitly must NOT delete."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-048",
+   "stem": "Method: s2 = s1 (shared_ptr copy-assign). Its ownership semantics are:",
+   "options": [
+    "Share ownership (count++)",
+    "Delete old, install new (exactly-once)",
+    "Surrender ownership without deleting",
+    "Observer only (no ownership change)"
+   ],
+   "correct": 0,
+   "explanation": "shared_ptr copy/assignment shares the control block; the count increments atomically.",
+   "whyWrong": [
+    "Observers do not replace ownership.",
+    "release() explicitly must NOT delete.",
+    "get() never deletes or transfers."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-049",
+   "stem": "Method: up.release() then stored in a raw owner variable. Its ownership semantics are:",
+   "options": [
+    "Observer only (no ownership change)",
+    "Share ownership (count++)",
+    "Surrender ownership without deleting",
+    "Delete old, install new (exactly-once)"
+   ],
+   "correct": 0,
+   "explanation": "get() hands out a borrowing raw pointer; the smart pointer keeps sole ownership.",
+   "whyWrong": [
+    "Weak operations never increment the owning count.",
+    "release() explicitly must NOT delete.",
+    "Observers do not replace ownership."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-050",
+   "stem": "Method: up = make_unique<T>() over a live up. Its ownership semantics are:",
+   "options": [
+    "Share ownership (count++)",
+    "Observer only (no ownership change)",
+    "Surrender ownership without deleting",
+    "Delete old, install new (exactly-once)"
+   ],
+   "correct": 2,
+   "explanation": "release() detaches ownership from the handle WITHOUT deleting: the caller now owns (and must delete).",
+   "whyWrong": [
+    "Weak operations never increment the owning count.",
+    "get() never deletes or transfers.",
+    "Observers do not replace ownership."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-051",
+   "stem": "Method: sp lock() copy stored as new owner. Its ownership semantics are:",
+   "options": [
+    "Share ownership (count++)",
+    "Delete old, install new (exactly-once)",
+    "Observer only (no ownership change)",
+    "Surrender ownership without deleting"
+   ],
+   "correct": 1,
+   "explanation": "reset()/move-assign first deletes the old object, then installs the new - no leak, no double-own.",
+   "whyWrong": [
+    "Weak operations never increment the owning count.",
+    "get() never deletes or transfers.",
+    "release() explicitly must NOT delete."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-052",
+   "stem": "Method: p.get() used only during the call. Its ownership semantics are:",
+   "options": [
+    "Delete old, install new (exactly-once)",
+    "Share ownership (count++)",
+    "Observer only (no ownership change)",
+    "Surrender ownership without deleting"
+   ],
+   "correct": 1,
+   "explanation": "shared_ptr copy/assignment shares the control block; the count increments atomically.",
+   "whyWrong": [
+    "Observers do not replace ownership.",
+    "get() never deletes or transfers.",
+    "release() explicitly must NOT delete."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-053",
+   "stem": "Method: s1 reset() as last owner (destruction). Its ownership semantics are:",
+   "options": [
+    "Surrender ownership without deleting",
+    "Delete old, install new (exactly-once)",
+    "Observer only (no ownership change)",
+    "Share ownership (count++)"
+   ],
+   "correct": 2,
+   "explanation": "get() hands out a borrowing raw pointer; the smart pointer keeps sole ownership.",
+   "whyWrong": [
+    "release() explicitly must NOT delete.",
+    "Observers do not replace ownership.",
+    "Weak operations never increment the owning count."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-054",
+   "stem": "Method: observer via .get() cached in a member (borrowing). Its ownership semantics are:",
+   "options": [
+    "Share ownership (count++)",
+    "Observer only (no ownership change)",
+    "Surrender ownership without deleting",
+    "Delete old, install new (exactly-once)"
+   ],
+   "correct": 2,
+   "explanation": "release() detaches ownership from the handle WITHOUT deleting: the caller now owns (and must delete).",
+   "whyWrong": [
+    "Weak operations never increment the owning count.",
+    "get() never deletes or transfers.",
+    "Observers do not replace ownership."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-055",
+   "stem": "Method: make_shared copy assigned to another shared_ptr. Its ownership semantics are:",
+   "options": [
+    "Delete old, install new (exactly-once)",
+    "Observer only (no ownership change)",
+    "Share ownership (count++)",
+    "Surrender ownership without deleting"
+   ],
+   "correct": 0,
+   "explanation": "reset()/move-assign first deletes the old object, then installs the new - no leak, no double-own.",
+   "whyWrong": [
+    "get() never deletes or transfers.",
+    "Weak operations never increment the owning count.",
+    "release() explicitly must NOT delete."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-056",
+   "stem": "Method: wp2 = wp (weak copy - shares nothing). Its ownership semantics are:",
+   "options": [
+    "Delete old, install new (exactly-once)",
+    "Share ownership (count++)",
+    "Observer only (no ownership change)",
+    "Surrender ownership without deleting"
+   ],
+   "correct": 1,
+   "explanation": "shared_ptr copy/assignment shares the control block; the count increments atomically.",
+   "whyWrong": [
+    "Observers do not replace ownership.",
+    "get() never deletes or transfers.",
+    "release() explicitly must NOT delete."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-057",
+   "stem": "Classify deleter handling: FILE* wrapped to auto-close on scope exit. Correct handling is:",
+   "options": [
+    "shared_ptr with deleter (type-erased release)",
+    "Compile error: deleter/pointer form mismatch",
+    "Manual matched delete + nulling discipline",
+    "unique_ptr with custom deleter (type-encoded release)"
+   ],
+   "correct": 3,
+   "explanation": "unique_ptr<T,D> encodes release in its type: pool return, fclose, munmap - zero-cost when stateless.",
+   "whyWrong": [
+    "unique_ptr deleters are type-visible BY DESIGN.",
+    "Correct pairings compile fine.",
+    "Manual discipline cannot be type-checked."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-058",
+   "stem": "Classify deleter handling: pool slot returned to pool on destruction. Correct handling is:",
+   "options": [
+    "Manual matched delete + nulling discipline",
+    "unique_ptr with custom deleter (type-encoded release)",
+    "Compile error: deleter/pointer form mismatch",
+    "shared_ptr with deleter (type-erased release)"
+   ],
+   "correct": 3,
+   "explanation": "shared_ptr erases the deleter into the control block: heterogeneous handles, one type.",
+   "whyWrong": [
+    "Manual discipline cannot be type-checked.",
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership.",
+    "Correct pairings compile fine."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-059",
+   "stem": "Classify deleter handling: heterogeneous plugins behind one shared_ptr<Plugin> type. Correct handling is:",
+   "options": [
+    "Manual matched delete + nulling discipline",
+    "shared_ptr with deleter (type-erased release)",
+    "unique_ptr with custom deleter (type-encoded release)",
+    "Compile error: deleter/pointer form mismatch"
+   ],
+   "correct": 0,
+   "explanation": "Manual pairing works only with matched forms and disciplined nulling - fragile but explicit.",
+   "whyWrong": [
+    "unique_ptr deleters are type-visible BY DESIGN.",
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership.",
+    "Correct pairings compile fine."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-060",
+   "stem": "Classify deleter handling: raw new/delete[] with manual nullptr reset discipline. Correct handling is:",
+   "options": [
+    "Compile error: deleter/pointer form mismatch",
+    "unique_ptr with custom deleter (type-encoded release)",
+    "Manual matched delete + nulling discipline",
+    "shared_ptr with deleter (type-erased release)"
+   ],
+   "correct": 0,
+   "explanation": "Mismatched deleter/pointer forms (unique_ptr<T[]> held in unique_ptr<T>) are ill-formed, not runtime bugs.",
+   "whyWrong": [
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership.",
+    "Manual discipline cannot be type-checked.",
+    "unique_ptr deleters are type-visible BY DESIGN."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-061",
+   "stem": "Classify deleter handling: munmap-backed buffer owner. Correct handling is:",
+   "options": [
+    "unique_ptr with custom deleter (type-encoded release)",
+    "Manual matched delete + nulling discipline",
+    "Compile error: deleter/pointer form mismatch",
+    "shared_ptr with deleter (type-erased release)"
+   ],
+   "correct": 0,
+   "explanation": "unique_ptr<T,D> encodes release in its type: pool return, fclose, munmap - zero-cost when stateless.",
+   "whyWrong": [
+    "Manual discipline cannot be type-checked.",
+    "Correct pairings compile fine.",
+    "unique_ptr deleters are type-visible BY DESIGN."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-062",
+   "stem": "Classify deleter handling: fclose on error paths via RAII. Correct handling is:",
+   "options": [
+    "Compile error: deleter/pointer form mismatch",
+    "Manual matched delete + nulling discipline",
+    "shared_ptr with deleter (type-erased release)",
+    "unique_ptr with custom deleter (type-encoded release)"
+   ],
+   "correct": 2,
+   "explanation": "shared_ptr erases the deleter into the control block: heterogeneous handles, one type.",
+   "whyWrong": [
+    "Correct pairings compile fine.",
+    "Manual discipline cannot be type-checked.",
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-063",
+   "stem": "Classify deleter handling: shared_ptr<Base> holding Derived objects with erased deleters. Correct handling is:",
+   "options": [
+    "Manual matched delete + nulling discipline",
+    "Compile error: deleter/pointer form mismatch",
+    "unique_ptr with custom deleter (type-encoded release)",
+    "shared_ptr with deleter (type-erased release)"
+   ],
+   "correct": 0,
+   "explanation": "Manual pairing works only with matched forms and disciplined nulling - fragile but explicit.",
+   "whyWrong": [
+    "Correct pairings compile fine.",
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership.",
+    "unique_ptr deleters are type-visible BY DESIGN."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-064",
+   "stem": "Classify deleter handling: unique_ptr<T> mistakenly constructed from new T[N]. Correct handling is:",
+   "options": [
+    "Manual matched delete + nulling discipline",
+    "unique_ptr with custom deleter (type-encoded release)",
+    "shared_ptr with deleter (type-erased release)",
+    "Compile error: deleter/pointer form mismatch"
+   ],
+   "correct": 3,
+   "explanation": "Mismatched deleter/pointer forms (unique_ptr<T[]> held in unique_ptr<T>) are ill-formed, not runtime bugs.",
+   "whyWrong": [
+    "Manual discipline cannot be type-checked.",
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership.",
+    "unique_ptr deleters are type-visible BY DESIGN."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-065",
+   "stem": "Classify deleter handling: malloc buffer released by free() in a helper (matched). Correct handling is:",
+   "options": [
+    "Compile error: deleter/pointer form mismatch",
+    "shared_ptr with deleter (type-erased release)",
+    "Manual matched delete + nulling discipline",
+    "unique_ptr with custom deleter (type-encoded release)"
+   ],
+   "correct": 3,
+   "explanation": "unique_ptr<T,D> encodes release in its type: pool return, fclose, munmap - zero-cost when stateless.",
+   "whyWrong": [
+    "Correct pairings compile fine.",
+    "unique_ptr deleters are type-visible BY DESIGN.",
+    "Manual discipline cannot be type-checked."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-066",
+   "stem": "Classify deleter handling: socket fd closed by custom deleter. Correct handling is:",
+   "options": [
+    "Compile error: deleter/pointer form mismatch",
+    "Manual matched delete + nulling discipline",
+    "unique_ptr with custom deleter (type-encoded release)",
+    "shared_ptr with deleter (type-erased release)"
+   ],
+   "correct": 3,
+   "explanation": "shared_ptr erases the deleter into the control block: heterogeneous handles, one type.",
+   "whyWrong": [
+    "Correct pairings compile fine.",
+    "Manual discipline cannot be type-checked.",
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-067",
+   "stem": "Classify deleter handling: weak observers of pool-owned objects (weak_ptr). Correct handling is:",
+   "options": [
+    "shared_ptr with deleter (type-erased release)",
+    "Compile error: deleter/pointer form mismatch",
+    "Manual matched delete + nulling discipline",
+    "unique_ptr with custom deleter (type-encoded release)"
+   ],
+   "correct": 2,
+   "explanation": "Manual pairing works only with matched forms and disciplined nulling - fragile but explicit.",
+   "whyWrong": [
+    "unique_ptr deleters are type-visible BY DESIGN.",
+    "Correct pairings compile fine.",
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-068",
+   "stem": "Classify deleter handling: free() called on new-expression storage (mismatch). Correct handling is:",
+   "options": [
+    "unique_ptr with custom deleter (type-encoded release)",
+    "Compile error: deleter/pointer form mismatch",
+    "Manual matched delete + nulling discipline",
+    "shared_ptr with deleter (type-erased release)"
+   ],
+   "correct": 1,
+   "explanation": "Mismatched deleter/pointer forms (unique_ptr<T[]> held in unique_ptr<T>) are ill-formed, not runtime bugs.",
+   "whyWrong": [
+    "shared_ptr erasure is for runtime-polymorphic handles, not unique ownership.",
+    "Manual discipline cannot be type-checked.",
+    "unique_ptr deleters are type-visible BY DESIGN."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-069",
+   "stem": "Getter: std::shared_ptr<T> get_child() returning make_shared. Correct lifetime contract is:",
+   "options": [
+    "Returns non-owning observer (owner must outlive)",
+    "Returns weak observer (lock may fail)",
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns owning handle (shared/unique value)"
+   ],
+   "correct": 3,
+   "explanation": "Owning returns transfer lifetime responsibility to the caller.",
+   "whyWrong": [
+    "Owning returns never dangle by themselves.",
+    "Weak returns need lock() discipline.",
+    "Observers still need the owner alive during use."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-070",
+   "stem": "Getter: T* raw_observer() returning &member_. Correct lifetime contract is:",
+   "options": [
+    "Returns non-owning observer (owner must outlive)",
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns owning handle (shared/unique value)",
+    "Returns weak observer (lock may fail)"
+   ],
+   "correct": 0,
+   "explanation": "Observers alias storage owned elsewhere; caller must guarantee outliving.",
+   "whyWrong": [
+    "Observers still need the owner alive during use.",
+    "Reference returns never own.",
+    "Weak returns need lock() discipline."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-071",
+   "stem": "Getter: std::weak_ptr<T> weak_child(). Correct lifetime contract is:",
+   "options": [
+    "Returns weak observer (lock may fail)",
+    "Returns owning handle (shared/unique value)",
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns non-owning observer (owner must outlive)"
+   ],
+   "correct": 0,
+   "explanation": "weak returns are checked observations: lock() decides usability.",
+   "whyWrong": [
+    "Reference returns never own.",
+    "Observers still need the owner alive during use.",
+    "Owning returns never dangle by themselves."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-072",
+   "stem": "Getter: const std::string& name_ref() const (member). Correct lifetime contract is:",
+   "options": [
+    "Returns non-owning observer (owner must outlive)",
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns weak observer (lock may fail)",
+    "Returns owning handle (shared/unique value)"
+   ],
+   "correct": 1,
+   "explanation": "Reference returns alias members/temporaries: invalidation on mutation/destruction is the caller's contract.",
+   "whyWrong": [
+    "Owning returns never dangle by themselves.",
+    "Weak returns need lock() discipline.",
+    "Reference returns never own."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-073",
+   "stem": "Getter: std::unique_ptr<T> take_child() (move out). Correct lifetime contract is:",
+   "options": [
+    "Returns owning handle (shared/unique value)",
+    "Returns weak observer (lock may fail)",
+    "Returns non-owning observer (owner must outlive)",
+    "Returns dangling-prone reference (member/temp hazard)"
+   ],
+   "correct": 0,
+   "explanation": "Owning returns transfer lifetime responsibility to the caller.",
+   "whyWrong": [
+    "Weak returns need lock() discipline.",
+    "Owning returns never dangle by themselves.",
+    "Observers still need the owner alive during use."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-074",
+   "stem": "Getter: span<const T> view() over internal buffer. Correct lifetime contract is:",
+   "options": [
+    "Returns owning handle (shared/unique value)",
+    "Returns weak observer (lock may fail)",
+    "Returns non-owning observer (owner must outlive)",
+    "Returns dangling-prone reference (member/temp hazard)"
+   ],
+   "correct": 2,
+   "explanation": "Observers alias storage owned elsewhere; caller must guarantee outliving.",
+   "whyWrong": [
+    "Reference returns never own.",
+    "Weak returns need lock() discipline.",
+    "Observers still need the owner alive during use."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-075",
+   "stem": "Getter: weak_ptr registry entry (lockable). Correct lifetime contract is:",
+   "options": [
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns owning handle (shared/unique value)",
+    "Returns weak observer (lock may fail)",
+    "Returns non-owning observer (owner must outlive)"
+   ],
+   "correct": 2,
+   "explanation": "weak returns are checked observations: lock() decides usability.",
+   "whyWrong": [
+    "Observers still need the owner alive during use.",
+    "Reference returns never own.",
+    "Owning returns never dangle by themselves."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-076",
+   "stem": "Getter: T& temp_ref() returning *new T (leaked alias). Correct lifetime contract is:",
+   "options": [
+    "Returns owning handle (shared/unique value)",
+    "Returns non-owning observer (owner must outlive)",
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns weak observer (lock may fail)"
+   ],
+   "correct": 2,
+   "explanation": "Reference returns alias members/temporaries: invalidation on mutation/destruction is the caller's contract.",
+   "whyWrong": [
+    "Reference returns never own.",
+    "Owning returns never dangle by themselves.",
+    "Weak returns need lock() discipline."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-077",
+   "stem": "Getter: string_view over a member string. Correct lifetime contract is:",
+   "options": [
+    "Returns weak observer (lock may fail)",
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns owning handle (shared/unique value)",
+    "Returns non-owning observer (owner must outlive)"
+   ],
+   "correct": 2,
+   "explanation": "Owning returns transfer lifetime responsibility to the caller.",
+   "whyWrong": [
+    "Weak returns need lock() discipline.",
+    "Observers still need the owner alive during use.",
+    "Owning returns never dangle by themselves."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-078",
+   "stem": "Getter: shared_from_this() shared return. Correct lifetime contract is:",
+   "options": [
+    "Returns weak observer (lock may fail)",
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns owning handle (shared/unique value)",
+    "Returns non-owning observer (owner must outlive)"
+   ],
+   "correct": 3,
+   "explanation": "Observers alias storage owned elsewhere; caller must guarantee outliving.",
+   "whyWrong": [
+    "Weak returns need lock() discipline.",
+    "Observers still need the owner alive during use.",
+    "Reference returns never own."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-079",
+   "stem": "Getter: const T& member_ref() accessor. Correct lifetime contract is:",
+   "options": [
+    "Returns non-owning observer (owner must outlive)",
+    "Returns weak observer (lock may fail)",
+    "Returns dangling-prone reference (member/temp hazard)",
+    "Returns owning handle (shared/unique value)"
+   ],
+   "correct": 1,
+   "explanation": "weak returns are checked observations: lock() decides usability.",
+   "whyWrong": [
+    "Owning returns never dangle by themselves.",
+    "Observers still need the owner alive during use.",
+    "Reference returns never own."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-080",
+   "stem": "Getter: weak_ptr to a pooled object. Correct lifetime contract is:",
+   "options": [
+    "Returns weak observer (lock may fail)",
+    "Returns owning handle (shared/unique value)",
+    "Returns non-owning observer (owner must outlive)",
+    "Returns dangling-prone reference (member/temp hazard)"
+   ],
+   "correct": 3,
+   "explanation": "Reference returns alias members/temporaries: invalidation on mutation/destruction is the caller's contract.",
+   "whyWrong": [
+    "Weak returns need lock() discipline.",
+    "Reference returns never own.",
+    "Owning returns never dangle by themselves."
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-081",
+   "stem": "Reset pattern: up.reset(new T) over live up. Classification:",
+   "options": [
+    "Double-delete UB",
+    "Leak of the old object",
+    "No-op (already null/empty)",
+    "Safe exactly-once replacement"
+   ],
+   "correct": 3,
+   "explanation": "reset(new)/move-assign deletes the old object exactly once before installing the new.",
+   "whyWrong": [
+    "No-op resets are safe, not leaks.",
+    "Leaks come from surrendering without takeover.",
+    "Replacements delete old first - not double."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-082",
+   "stem": "Reset pattern: raw = up.release(); raw discarded. Classification:",
+   "options": [
+    "Double-delete UB",
+    "No-op (already null/empty)",
+    "Leak of the old object",
+    "Safe exactly-once replacement"
+   ],
+   "correct": 2,
+   "explanation": "Losing the only handle (release-and-forget, raw reseat) leaks without deleting.",
+   "whyWrong": [
+    "No-op resets are safe, not leaks.",
+    "Replacements delete old first - not double.",
+    "Safe replacement is unique_ptr's contract."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-083",
+   "stem": "Reset pattern: two handles manually delete()ing same T* via .get(). Classification:",
+   "options": [
+    "Leak of the old object",
+    "Double-delete UB",
+    "Safe exactly-once replacement",
+    "No-op (already null/empty)"
+   ],
+   "correct": 1,
+   "explanation": "Two live owners releasing/deleting the same allocation is double-delete UB.",
+   "whyWrong": [
+    "Leaks come from surrendering without takeover.",
+    "Safe replacement is unique_ptr's contract.",
+    "Replacements delete old first - not double."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-084",
+   "stem": "Reset pattern: up.reset() on null up. Classification:",
+   "options": [
+    "Double-delete UB",
+    "Leak of the old object",
+    "Safe exactly-once replacement",
+    "No-op (already null/empty)"
+   ],
+   "correct": 3,
+   "explanation": "reset()/delete on null is a defined no-op.",
+   "whyWrong": [
+    "No-op resets are safe, not leaks.",
+    "Leaks come from surrendering without takeover.",
+    "Safe replacement is unique_ptr's contract."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-085",
+   "stem": "Reset pattern: sp = make_shared<T>() over live sp. Classification:",
+   "options": [
+    "Safe exactly-once replacement",
+    "Double-delete UB",
+    "Leak of the old object",
+    "No-op (already null/empty)"
+   ],
+   "correct": 0,
+   "explanation": "reset(new)/move-assign deletes the old object exactly once before installing the new.",
+   "whyWrong": [
+    "No-op resets are safe, not leaks.",
+    "Leaks come from surrendering without takeover.",
+    "Replacements delete old first - not double."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-086",
+   "stem": "Reset pattern: p = new T (raw reseat, old leaked). Classification:",
+   "options": [
+    "Leak of the old object",
+    "Safe exactly-once replacement",
+    "No-op (already null/empty)",
+    "Double-delete UB"
+   ],
+   "correct": 0,
+   "explanation": "Losing the only handle (release-and-forget, raw reseat) leaks without deleting.",
+   "whyWrong": [
+    "Safe replacement is unique_ptr's contract.",
+    "Replacements delete old first - not double.",
+    "No-op resets are safe, not leaks."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-087",
+   "stem": "Reset pattern: delete p twice via two aliases. Classification:",
+   "options": [
+    "No-op (already null/empty)",
+    "Safe exactly-once replacement",
+    "Double-delete UB",
+    "Leak of the old object"
+   ],
+   "correct": 2,
+   "explanation": "Two live owners releasing/deleting the same allocation is double-delete UB.",
+   "whyWrong": [
+    "Replacements delete old first - not double.",
+    "Safe replacement is unique_ptr's contract.",
+    "Leaks come from surrendering without takeover."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-088",
+   "stem": "Reset pattern: sp.reset() on empty sp. Classification:",
+   "options": [
+    "No-op (already null/empty)",
+    "Safe exactly-once replacement",
+    "Double-delete UB",
+    "Leak of the old object"
+   ],
+   "correct": 0,
+   "explanation": "reset()/delete on null is a defined no-op.",
+   "whyWrong": [
+    "Safe replacement is unique_ptr's contract.",
+    "No-op resets are safe, not leaks.",
+    "Leaks come from surrendering without takeover."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-089",
+   "stem": "Reset pattern: move-assign unique_ptr over live unique_ptr. Classification:",
+   "options": [
+    "Double-delete UB",
+    "Safe exactly-once replacement",
+    "Leak of the old object",
+    "No-op (already null/empty)"
+   ],
+   "correct": 1,
+   "explanation": "reset(new)/move-assign deletes the old object exactly once before installing the new.",
+   "whyWrong": [
+    "No-op resets are safe, not leaks.",
+    "Leaks come from surrendering without takeover.",
+    "Replacements delete old first - not double."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-090",
+   "stem": "Reset pattern: release() to a committed new owner (safe transfer). Classification:",
+   "options": [
+    "Double-delete UB",
+    "Safe exactly-once replacement",
+    "Leak of the old object",
+    "No-op (already null/empty)"
+   ],
+   "correct": 2,
+   "explanation": "Losing the only handle (release-and-forget, raw reseat) leaks without deleting.",
+   "whyWrong": [
+    "No-op resets are safe, not leaks.",
+    "Safe replacement is unique_ptr's contract.",
+    "Replacements delete old first - not double."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-091",
+   "stem": "Reset pattern: delete[] on unique_ptr<T> array mismatch. Classification:",
+   "options": [
+    "Double-delete UB",
+    "Leak of the old object",
+    "Safe exactly-once replacement",
+    "No-op (already null/empty)"
+   ],
+   "correct": 0,
+   "explanation": "Two live owners releasing/deleting the same allocation is double-delete UB.",
+   "whyWrong": [
+    "Leaks come from surrendering without takeover.",
+    "Safe replacement is unique_ptr's contract.",
+    "Replacements delete old first - not double."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-092",
+   "stem": "Reset pattern: weak_ptr expiry (no release at all). Classification:",
+   "options": [
+    "Double-delete UB",
+    "Safe exactly-once replacement",
+    "No-op (already null/empty)",
+    "Leak of the old object"
+   ],
+   "correct": 2,
+   "explanation": "reset()/delete on null is a defined no-op.",
+   "whyWrong": [
+    "No-op resets are safe, not leaks.",
+    "Safe replacement is unique_ptr's contract.",
+    "Leaks come from surrendering without takeover."
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-093",
+   "stem": "RAII core guarantee in one sentence?",
+   "options": [
+    "Destructors run on every scope exit (including exception unwinding), binding resource release to object lifetime deterministically",
+    "unique_ptr does nothing at scope exit",
+    "Destructors run only on explicit delete",
+    "RAII relies on a garbage collector"
+   ],
+   "correct": 0,
+   "explanation": "RAII ties resource lifetime to object lifetime: the destructor runs on all exits - normal, return, and exception unwinding - so release is deterministic, never GC-based.",
+   "whyWrong": [
+    "unique_ptr's destructor DOES delete: that is the release (unless release()d)",
+    "Destructors run automatically at scope exit",
+    "No GC exists in C++ - determinism is the point"
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-094",
+   "stem": "unique_ptr get(), release(), reset() - which does what?",
+   "options": [
+    "release() deletes and returns",
+    "get() deletes the object",
+    "reset() only nulls",
+    "get() observes (raw T*); release() surrenders ownership WITHOUT deleting; reset() deletes old and installs new"
+   ],
+   "correct": 3,
+   "explanation": "get() is a non-owning observer; release() gives up ownership (caller must delete); reset() deletes the old object and installs the replacement (or null).",
+   "whyWrong": [
+    "release() explicitly does NOT delete - that is its point",
+    "get() never deletes",
+    "reset() deletes the previous object"
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-095",
+   "stem": "Why is copying unique_ptr a compile error?",
+   "options": [
+    "Copies share ownership like shared_ptr",
+    "Copies deep-copy the pointee",
+    "Move-only by design: exactly one owner, preventing double-delete",
+    "Copying copies the pointer value only (harmless)"
+   ],
+   "correct": 2,
+   "explanation": "Two owning copies would both delete the same object (UB), so the copy operations are deleted; transfer with std::move, share with shared_ptr or observers.",
+   "whyWrong": [
+    "Sharing is shared_ptr's job",
+    "No deep copy occurs",
+    "Pointer-value copy would double-own - hence banned"
+   ],
+   "difficulty": "easy",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-096",
+   "stem": "Two independent shared_ptrs built from the same raw pointer: result?",
+   "options": [
+    "Owners are merged automatically",
+    "Double-delete when both counts reach zero (distinct control blocks)",
+    "Leak instead of double-delete",
+    "shared_ptr detects duplicate raw pointers"
+   ],
+   "correct": 1,
+   "explanation": "Each shared_ptr(new T) creates its own control block; both believe they solely own T, both delete it - UB. Never re-wrap a raw pointer another shared_ptr owns.",
+   "whyWrong": [
+    "No merging occurs",
+    "Double-delete, not leak, is the failure",
+    "No global registry of raw pointers exists"
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-097",
+   "stem": "weak_ptr lock() after the last shared_ptr expired returns?",
+   "options": [
+    "The expired object resurrected",
+    "A dangling shared_ptr (UB)",
+    "Empty shared_ptr (falsy) - the object is gone; weak_ptr never extended lifetime",
+    "Always succeeds while any weak_ptr exists"
+   ],
+   "correct": 2,
+   "explanation": "weak_ptr observes without owning: expiry is permanent once the last shared owner dies; lock() atomically tests and shares only if still alive.",
+   "whyWrong": [
+    "No resurrection - expiry is final",
+    "lock() never hands out dangling ownership",
+    "Weak pointers contribute nothing to the refcount"
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-098",
+   "stem": "A holds shared_ptr<B>, B holds shared_ptr<A>, no weak_ptr anywhere. Outcome at program end?",
+   "options": [
+    "One freed, one leaked",
+    "Clean shutdown: both freed at exit",
+    "Compile error: cycles are banned",
+    "Permanent leak: each refcount stays >=1, neither destructor runs"
+   ],
+   "correct": 3,
+   "explanation": "Symmetric shared ownership forms a cycle with no external owner to break it; counts never reach zero and no collector exists. Break one edge with weak_ptr.",
+   "whyWrong": [
+    "No exit cleanup walks shared graphs",
+    "True leak - C++ has no cycle collector",
+    "Both leak (symmetric cycle)"
+   ],
+   "difficulty": "hard",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-099",
+   "stem": "make_shared vs shared_ptr<T>(new T): the key safety difference?",
+   "options": [
+    "make_shared allocates twice",
+    "make_shared: one allocation (object+control block), exception-safe; new-then-wrap can leak if control allocation throws",
+    "Both leak identically on throw",
+    "new-expression version is always faster"
+   ],
+   "correct": 1,
+   "explanation": "make_shared combines storage and control in a single allocation so construction failure cannot orphan the object; the two-step form has a leak window between new and wrap.",
+   "whyWrong": [
+    "make_shared performs ONE allocation",
+    "Leak windows differ (new-version has one)",
+    "Single allocation usually wins on speed too"
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  },
+  {
+   "id": "t05-100",
+   "stem": "Custom deleter uniqueness: unique_ptr<T, D> where D is a function pointer vs a stateless functor?",
+   "options": [
+    "Deleters never affect the type",
+    "Deleter is part of the TYPE; function-pointer deleters unify types but cost indirection and lose empty-base optimization",
+    "unique_ptr type-erases the deleter",
+    "Any two unique_ptrs convert regardless of deleter"
+   ],
+   "correct": 1,
+   "explanation": "SOO stores stateless deleters for free; void(*)(T*) deleters make all instances the same type (handy for APIs) at the cost of a pointer-sized field + indirect call.",
+   "whyWrong": [
+    "Deleter IS in the type signature",
+    "Erasure belongs to shared_ptr/function, not unique_ptr",
+    "Conversions need compatible deleters"
+   ],
+   "difficulty": "medium",
+   "topic": "t05",
+   "topicName": "RAII and Smart Pointers"
+  }
+ ]
+}

@@ -1,0 +1,2007 @@
+{
+ "topic": "t02",
+ "name": "Objects, Types and Values",
+ "description": "Object model, conversions, promotions, overflow, value categories",
+ "questions": [
+  {
+   "id": "t02-001",
+   "stem": "unsigned char a = 200, b = 100; unsigned char c = a + b; What is stored (assuming 8-bit)?",
+   "options": [
+    "-44 (signed interpretation)",
+    "44 (300 mod 256) - the arithmetic promotes to int first, then wraps on conversion back to unsigned char",
+    "Compression/UB flag",
+    "300 (overflow into a wider hidden type)"
+   ],
+   "correct": 1,
+   "explanation": "a+b is computed in int (300), then converted to unsigned char modulo 256 = 44. Unsigned wrap is defined; the surprise is the promotion happens before the wrap.",
+   "whyWrong": [
+    "44 as unsigned char arithmetic; reinterpretation as signed is a different operation.",
+    "No UB: unsigned overflow and narrowing conversion to unsigned are defined (modulo).",
+    "The result type of the operands is int, but assigning to unsigned char truncates to 8 bits."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-002",
+   "stem": "signed overflow: int x = INT_MAX; int y = x + 1; Behavior?",
+   "options": [
+    "Undefined behavior - optimizer may assume it never happens",
+    "Clamps to INT_MAX",
+    "Wraps to INT_MIN guaranteed",
+    "Throws std::overflow_error"
+   ],
+   "correct": 0,
+   "explanation": "Signed integer overflow is UB in C++ (unlike unsigned). Optimizers exploit the assumption to delete checks and reorder code.",
+   "whyWrong": [
+    "No clamping semantics exist for built-in +. ",
+    "Wrap-around is guaranteed only for unsigned types; C++20 fixed two's-complement representation, not overflow.",
+    "Built-in arithmetic never throws."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-003",
+   "stem": "uint16_t a = 60000, b = 10000; bool ok = (a + b) > 65000; a+b is int (70000) so ok is?",
+   "options": [
+    "true - operands promote to int, no wrap occurs in the comparison",
+    "Implementation-defined result",
+    "false - 16-bit wrap gives 4464",
+    "UB: unsigned-short overflow"
+   ],
+   "correct": 0,
+   "explanation": "Integer promotion widens uint16_t to int before arithmetic. The sum 70000 fits int, so the comparison is against the true value - usually the opposite of what the '16-bit' intuition expects.",
+   "whyWrong": [
+    "The promotion rules are fully specified here.",
+    "Wrap would occur only if the arithmetic were done in uint16_t, which promotion prevents.",
+    "Promotion to int is defined; no UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-004",
+   "stem": "'unsigned u = 5; if (u > -1) {}' - is the branch taken?",
+   "options": [
+    "UB: signed/unsigned comparison",
+    "Yes: -1 is less than any positive u",
+    "No (dead branch): -1 converts to a huge unsigned, so u > huge is false",
+    "Yes: usual arithmetic conversions keep -1 signed"
+   ],
+   "correct": 2,
+   "explanation": "With one unsigned operand, the signed operand converts to unsigned: -1 becomes UINT_MAX. 5 > UINT_MAX is false. This is the classic unsigned-comparison trap.",
+   "whyWrong": [
+    "Well-defined (if surprising), not UB.",
+    "Usual arithmetic conversions convert to the unsigned type when ranks allow.",
+    "Conversion direction is toward unsigned here, not preserving signedness."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-005",
+   "stem": "double d = 0.1; float f = d; float g = 0.1f; f == g?",
+   "options": [
+    "Always equal: both are '0.1'",
+    "UB: double-to-float conversion",
+    "Equal because float has more precision headroom",
+    "Not guaranteed equal - and typically not: double 0.1 rounds differently than float 0.1; comparison promotes f to double"
+   ],
+   "correct": 3,
+   "explanation": "0.1 is inexact in binary; rounding to float vs double gives different values. Comparing promotes the float back to double, exposing the difference. Never compare floats for equality against decimal literals casually.",
+   "whyWrong": [
+    "Different roundings of the same decimal generally differ.",
+    "Conversion is defined (implementation-rounded), not UB.",
+    "float has LESS precision; the premise is backwards."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-006",
+   "stem": "int i = 42; auto&& ref = i; auto&& rref = 42; types of ref/rref and binding?",
+   "options": [
+    "ref is an lvalue reference (lvalue input), rref is an rvalue reference (rvalue input) - deduced per value category",
+    "ref is dangling; rref is UB",
+    "Both are lvalue references",
+    "Both are rvalue references"
+   ],
+   "correct": 0,
+   "explanation": "Universal references deduce lvalue-ness from the argument: lvalues bind lvalue refs, rvalues bind rvalue refs. This is the foundation of perfect forwarding.",
+   "whyWrong": [
+    "Both bindings are perfectly legal and common.",
+    "An rvalue argument cannot deduce an lvalue reference for auto&&.",
+    "Forwarding references are not always rvalue references."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-007",
+   "stem": "std::vector<bool> vb{true, false}; auto& r = vb[0]; type of r?",
+   "options": [
+    "bool& bound directly to the element",
+    "const bool&",
+    "bool (a copy)",
+    "Proxy reference (std::_Bit_reference), NOT bool& - the famous vector<bool> specialization"
+   ],
+   "correct": 3,
+   "explanation": "vector<bool> packs bits; operator[] cannot return a real bool&, so it returns a proxy class that masquerades as a reference. &vb[0] is not bool*, auto deduces the proxy - a perennial trap.",
+   "whyWrong": [
+    "No bool& exists for a packed bit.",
+    "The proxy is mutable regardless of const speculation.",
+    "auto& deduces the proxy type, not its target."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-008",
+   "stem": "int i = 3.99; value of i?",
+   "options": [
+    "4 (rounds to nearest)",
+    "3 - floating-to-integral truncates toward zero",
+    "UB: fractional conversion",
+    "3.99 stored approximately"
+   ],
+   "correct": 1,
+   "explanation": "Conversion from double to int discards the fraction (truncation toward zero), provided the value fits; 3.99 -> 3. Negative values also truncate toward zero (-3.99 -> -3).",
+   "whyWrong": [
+    "Rounding never happens implicitly; only truncation.",
+    "Defined when in range; only out-of-range conversion is UB.",
+    "An int cannot hold 3.99; the fraction is discarded."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-009",
+   "stem": "unsigned int u = -1; (32-bit unsigned) value?",
+   "options": [
+    "UB: negative to unsigned",
+    "UINT_MAX (4294967295) - modulo 2^32 conversion is defined for unsigned",
+    "-1 reinterpreted, same bits but UB to read",
+    "0-1 is a compile error"
+   ],
+   "correct": 1,
+   "explanation": "Converting a negative signed value to unsigned adds 2^N until in range: -1 -> UINT_MAX. Fully defined for unsigned destinations.",
+   "whyWrong": [
+    "Unsigned conversion is defined modulo 2^N.",
+    "Bit pattern is identical here, and the operation is defined anyway.",
+    "-1 is a legal constant expression for conversion."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-010",
+   "stem": "int x = -8; int y = x >> 2; (C++20) value?",
+   "options": [
+    "-2 - right shift of negative is arithmetic since C++20 (sign-extending)",
+    "Logical shift: huge positive",
+    "Implementation-defined historically, now -2",
+    "UB always"
+   ],
+   "correct": 0,
+   "explanation": "C++20 mandates arithmetic right shift for signed negatives: -8 >> 2 = -2. Pre-C++20 it was implementation-defined (in practice arithmetic).",
+   "whyWrong": [
+    "Logical shift describes unsigned operands.",
+    "C++20 removed the implementation-defined latitude.",
+    "Negative right shift is not UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-011",
+   "stem": "auto v = 1 / 2; decltype and value?",
+   "options": [
+    "float 0.5f",
+    "Compile error: ambiguous literal",
+    "int, value 0 - integer division truncates",
+    "double 0.5"
+   ],
+   "correct": 2,
+   "explanation": "Both operands are int literals, so usual arithmetic conversions yield int and 1/2 = 0. Write 1/2.0 for floating division.",
+   "whyWrong": [
+    "No float involved anywhere.",
+    "Integer literals divide as integers.",
+    "No floating promotion occurs between two ints."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-012",
+   "stem": "float a = 0.1f, b = 0.2f; a + b == 0.3f?",
+   "options": [
+    "UB: float addition",
+    "True: decimal addition is exact",
+    "False in general - binary floating point cannot represent these decimals exactly; equality tests on floats are unreliable",
+    "True only at -O0"
+   ],
+   "correct": 2,
+   "explanation": "0.1, 0.2, 0.3 are all inexact in binary; the rounded sum need not equal the rounded 0.3f. Compare with an epsilon or use exact representations.",
+   "whyWrong": [
+    "Float addition is defined (IEEE rounding), not UB.",
+    "Decimal-exactness intuition fails in binary FP.",
+    "Optimization level does not fix representability."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-013",
+   "stem": "double nan = std::numeric_limits<double>::quiet_NaN(); nan == nan?",
+   "options": [
+    "False - NaN compares unequal to everything, including itself (the only x != x value)",
+    "True: identical bits compare equal",
+    "Implementation-defined per platform",
+    "UB: comparing NaN"
+   ],
+   "correct": 0,
+   "explanation": "IEEE NaN is unordered: == is false, != is true, all relational comparisons false. x != x is the classic NaN test.",
+   "whyWrong": [
+    "Bit identity does not imply ordered equality for NaN.",
+    "The rule is specified by IEEE 754 as adopted by C++.",
+    "NaN comparisons are defined (result false)."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-014",
+   "stem": "const int& r = 42; r is usable after the declaration because:",
+   "options": [
+    "42 becomes a static object",
+    "Lifetime extension: a temporary bound to a const& (directly, not via indirection) lives until r's scope ends",
+    "r copies the value into its own storage",
+    "Temporaries always live until program end"
+   ],
+   "correct": 1,
+   "explanation": "Binding a temporary to a const reference extends its lifetime to the reference's scope. The extension does not apply through function returns, member subobjects, or a second reference copy chain.",
+   "whyWrong": [
+    "No static promotion occurs; lifetime is scope-bound.",
+    "References alias the original temporary storage.",
+    "Unbound temporaries die at end of full-expression."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-015",
+   "stem": "bool x = true; bool y = false; (x + y) type/value in an integer context?",
+   "options": [
+    "Compile error: bool arithmetic illegal",
+    "int, value 1 - bools promote to int in arithmetic",
+    "UB: bool overflow",
+    "bool, value true (same bits)"
+   ],
+   "correct": 1,
+   "explanation": "Integral promotion converts bool to int (0/1) before arithmetic. x+y is int 1; assigning back to bool converts nonzero to true.",
+   "whyWrong": [
+    "Arithmetic on bools is explicitly allowed via promotion.",
+    "Promotion prevents any overflow.",
+    "bools promote; bool+bool is int arithmetic, not bit logic."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-016",
+   "stem": "char c = 'A'; int n = c + 1; n == ?",
+   "options": [
+    "'B' as character literal",
+    "66 only if char is signed",
+    "66 ('B') - char is integral, promotes to int",
+    "UB: char arithmetic"
+   ],
+   "correct": 2,
+   "explanation": "char participates in integral promotions like other integer types; 'A'+1 is int 66 regardless of char signedness (two's complement doesn't matter here).",
+   "whyWrong": [
+    "The result is an int value, printable as 'B' via cast.",
+    "Signedness of char is implementation-defined but irrelevant to this sum.",
+    "Integral arithmetic on char is defined."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-017",
+   "stem": "int a[3] = {}; a[3] value / read of a[3]?",
+   "options": [
+    "Reading a[3] is UB (out of bounds) even though storage was value-initialized to zeros within bounds",
+    "0: {} pads the array to a safe size",
+    "a[3] reads 0: the array decays to 4 slots",
+    "Compile error: index 3 out of declared range at compile time in all cases"
+   ],
+   "correct": 0,
+   "explanation": "a[3] is the one-past-the-end position: formable, zoned zero within [0,3), but dereferencing/reading it is UB.",
+   "whyWrong": [
+    "Zero-fill applies to elements, not beyond them.",
+    "The array has exactly 3 elements; index 3 is outside.",
+    "Bounds are runtime-checked at best; this compiles and then UBs."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-018",
+   "stem": "long long big = 9007199254740993LL; double d = big; (long long)d == big?",
+   "options": [
+    "UB: narrowing conversion",
+    "false - double's 53-bit mantissa cannot represent 2^53+1; it rounds to 2^53",
+    "true on x86-64 specifically",
+    "true: conversion is exact enough"
+   ],
+   "correct": 1,
+   "explanation": "Integers above 2^53 lose low bits in double. The round-trip changes the value: precision loss is silent and defined (round-to-nearest).",
+   "whyWrong": [
+    "Conversion is defined, lossy - not UB.",
+    "Ex86-64 follows IEEE exactly; loss is inherent.",
+    "53 bits of mantissa < 54 needed bits here."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-019",
+   "stem": "sizeof(int) == sizeof(unsigned int). Guaranteed?",
+   "options": [
+    "No: unsigned is usually larger",
+    "Yes - corresponding signed/unsigned pairs have the same size and alignment (and since C++20 same representation)",
+    "True only on MSVC",
+    "Implementation-defined per compiler vendor whim"
+   ],
+   "correct": 1,
+   "explanation": "The standard pairs signed and unsigned types of the same rank with equal size/alignment; C++20 adds identical value representation (modulo).",
+   "whyWrong": [
+    "Rank pairing guarantees size equality.",
+    "Guaranteed by the standard, not a vendor.",
+    "Not vendor whim - a language requirement."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-020",
+   "stem": "int i = 0; bool r = (i++ == 0) && (i++ == 1); i afterwards?",
+   "options": [
+    "1: second increment is short-circuited away",
+    "2: both increments execute because the first comparison is true (short-circuit only skips on false)",
+    "UB: unsequenced increments",
+    "0: both are sequenced but rolled back"
+   ],
+   "correct": 1,
+   "explanation": "&& evaluates left, then right only if left is true. i++==0 (i becomes 1), then i++==1 (i becomes 2). The comma/sequence points make this fully defined.",
+   "whyWrong": [
+    "Short-circuit skips the right side only when left is false.",
+    "Sequencing between operands of && is guaranteed.",
+    "No rollback concept exists."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-021",
+   "stem": "double x = 1e308 * 10.0; x is?",
+   "options": [
+    "inf - overflow to infinity per IEEE 754 (defined for floating-point)",
+    "UB: floating overflow",
+    "Implementation-defined garbage",
+    "Clamps to DBL_MAX"
+   ],
+   "correct": 0,
+   "explanation": "Floating overflow produces infinity, a defined IEEE result. Only integer signed overflow is UB.",
+   "whyWrong": [
+    "IEEE overflow is defined, not UB.",
+    "Inf is specified behavior.",
+    "No clamping semantics exist."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-022",
+   "stem": "std::string s = \"hello\"; auto c = s[0]; decltype(c)?",
+   "options": [
+    "const char&",
+    "char& aliasing s's storage",
+    "char (a copy) - actually operator[] returns char&, but 'auto c' (no &) deduces char by value",
+    "const char*"
+   ],
+   "correct": 2,
+   "explanation": "auto strips references/cv unless you write auto&. c is an independent char copy; mutating c does not change s.",
+   "whyWrong": [
+    "operator[] on mutable string returns char&, but auto decays.",
+    "auto (without &) always deduces by value.",
+    "A character, not a pointer."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-023",
+   "stem": "Result type: 'unsigned char a; short b; a + b'?",
+   "options": [
+    "int",
+    "unsigned int",
+    "long long",
+    "double"
+   ],
+   "correct": 0,
+   "explanation": "Integral promotion/usual conversions land on int (or the operands already are int).",
+   "whyWrong": [
+    "No unsigned operand participates, so no unsigned conversion occurs.",
+    "No long long operand participates at this rank.",
+    "No floating operand participates."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-024",
+   "stem": "Result type: 'unsigned a; int b; a + b'?",
+   "options": [
+    "long long",
+    "double",
+    "int",
+    "unsigned int"
+   ],
+   "correct": 3,
+   "explanation": "An unsigned operand of equal/higher rank converts the other side to unsigned.",
+   "whyWrong": [
+    "No long long operand participates at this rank.",
+    "No floating operand participates.",
+    "Nothing promotes to a wider/floating type here; int is the usual-conversions result."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-025",
+   "stem": "Result type: 'long long a; int b; a + b'?",
+   "options": [
+    "long long",
+    "unsigned int",
+    "double",
+    "int"
+   ],
+   "correct": 0,
+   "explanation": "A long long operand dominates usual arithmetic conversions.",
+   "whyWrong": [
+    "No unsigned operand participates, so no unsigned conversion occurs.",
+    "No floating operand participates.",
+    "Nothing promotes to a wider/floating type here; int is the usual-conversions result."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-026",
+   "stem": "Result type: 'int a; double b; a + b'?",
+   "options": [
+    "unsigned int",
+    "long long",
+    "int",
+    "double"
+   ],
+   "correct": 3,
+   "explanation": "A floating operand converts the expression to floating-point.",
+   "whyWrong": [
+    "No unsigned operand participates, so no unsigned conversion occurs.",
+    "No long long operand participates at this rank.",
+    "Nothing promotes to a wider/floating type here; int is the usual-conversions result."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-027",
+   "stem": "Result type: 'bool a; char b; a + b'?",
+   "options": [
+    "double",
+    "long long",
+    "unsigned int",
+    "int"
+   ],
+   "correct": 3,
+   "explanation": "Integral promotion/usual conversions land on int (or the operands already are int).",
+   "whyWrong": [
+    "No floating operand participates.",
+    "No long long operand participates at this rank.",
+    "No unsigned operand participates, so no unsigned conversion occurs."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-028",
+   "stem": "Result type: 'unsigned a; short b; a + b'?",
+   "options": [
+    "int",
+    "long long",
+    "double",
+    "unsigned int"
+   ],
+   "correct": 3,
+   "explanation": "An unsigned operand of equal/higher rank converts the other side to unsigned.",
+   "whyWrong": [
+    "Nothing promotes to a wider/floating type here; int is the usual-conversions result.",
+    "No long long operand participates at this rank.",
+    "No floating operand participates."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-029",
+   "stem": "Result type: 'int a; long long b; a + b'?",
+   "options": [
+    "int",
+    "double",
+    "long long",
+    "unsigned int"
+   ],
+   "correct": 2,
+   "explanation": "A long long operand dominates usual arithmetic conversions.",
+   "whyWrong": [
+    "Nothing promotes to a wider/floating type here; int is the usual-conversions result.",
+    "No floating operand participates.",
+    "No unsigned operand participates, so no unsigned conversion occurs."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-030",
+   "stem": "Result type: 'float a; double b; a + b'?",
+   "options": [
+    "unsigned int",
+    "double",
+    "int",
+    "long long"
+   ],
+   "correct": 1,
+   "explanation": "A floating operand converts the expression to floating-point.",
+   "whyWrong": [
+    "No unsigned operand participates, so no unsigned conversion occurs.",
+    "Nothing promotes to a wider/floating type here; int is the usual-conversions result.",
+    "No long long operand participates at this rank."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-031",
+   "stem": "int a = 2147483647; int b = a + 1; with -fwrapv: result and standard status?",
+   "options": [
+    "INT_MIN and now defined by the flag",
+    "INT_MIN in practice with -fwrapv, but still UB per standard - the flag changes codegen, not the language rule",
+    "Compile error without -fwrapv",
+    "Clamped to INT_MAX"
+   ],
+   "correct": 1,
+   "explanation": "-fwrapv makes the compiler emit wrapping arithmetic; the program remains UB in standard terms, which matters for portability and optimizer assumptions elsewhere.",
+   "whyWrong": [
+    "Flags do not amend the standard; UB remains UB formally.",
+    "Overflow compiles fine; it is runtime UB.",
+    "No clamping semantics exist."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-032",
+   "stem": "double d = 5e308; int i = (int)d; (out of int range)",
+   "options": [
+    "Truncates to INT_MAX (clamps)",
+    "UB: floating-to-integral conversion out of range is undefined behavior",
+    "Implementation-defined saturation",
+    "Wraps modulo 2^32"
+   ],
+   "correct": 1,
+   "explanation": "If the truncated value cannot fit in int, behavior is undefined - unlike unsigned conversion modulo. Check ranges before casting floats to ints.",
+   "whyWrong": [
+    "No clamping guarantee exists.",
+    "Not merely implementation-defined: it is UB.",
+    "Modulo applies to integer->unsigned, not float->int."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-033",
+   "stem": "std::int32_t x = -5; unsigned comparison: x < 3u ?",
+   "options": [
+    "UB: mixed-sign comparison",
+    "x converts to unsigned (huge), so comparison is false",
+    "Compiler warns but result is true",
+    "true: -5 < 3 mathematically"
+   ],
+   "correct": 1,
+   "explanation": "Usual arithmetic conversions with unsigned int on one side convert the signed operand to unsigned: -5 becomes 2^32-5, greater than 3.",
+   "whyWrong": [
+    "Mixed-sign comparison is defined (with -Wsign-compare warnings).",
+    "The converted comparison yields false, not true.",
+    "Mathematical intuition fails under usual conversions."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-034",
+   "stem": "char32_t c = U'x'; std::is_same_v<decltype(c + 0), char32_t>?",
+   "options": [
+    "true: arithmetic preserves char32_t",
+    "false - c promotes to int (integral promotion: int can represent all char32_t values, so it promotes to int)",
+    "Compile error: char32_t arithmetic illegal",
+    "true only with -funsigned-char"
+   ],
+   "correct": 1,
+   "explanation": "Integral promotion: char32_t (like other char types) promotes to int because int represents all its values. Result type is int.",
+   "whyWrong": [
+    "Arithmetic result type is the promoted type, not operand type.",
+    "char32_t arithmetic is legal via promotion.",
+    "Char signedness flag is irrelevant (char32_t is unsigned-ish fixed)."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-035",
+   "stem": "float f = 16777217.0f; int i = (int)f; (2^24+1)",
+   "options": [
+    "16777218 (rounds up always)",
+    "16777217 exactly",
+    "UB: precision loss",
+    "16777216 - float cannot represent 2^24+1 (needs 25 bits), rounds to 2^24"
+   ],
+   "correct": 3,
+   "explanation": "Float has 24-bit mantissa; 2^24+1 rounds to nearest representable = 2^24. Conversion back yields the rounded value.",
+   "whyWrong": [
+    "Round-to-nearest-even picks 2^24 here.",
+    "Mantissa limits representable integers to 2^24.",
+    "Precision loss is defined rounding, not UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-036",
+   "stem": "auto&& r = get_temp(); where get_temp returns prvalue Widget by value. Lifetime of the temporary?",
+   "options": [
+    "Copied into r's own storage",
+    "Extended to r's scope (bound directly to forwarding reference in this declaration)",
+    "Lives until program end (static)",
+    "Dies at end of full-expression (no extension for &&)"
+   ],
+   "correct": 1,
+   "explanation": "A temporary bound directly to a reference (including auto&& deducing rvalue ref) extends its lifetime to the reference's scope - the same rule as const&.",
+   "whyWrong": [
+    "References alias; no copy is made.",
+    "Extension is scope-bound, not program-wide.",
+    "Direct binding does extend (unlike through another function)."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-037",
+   "stem": "Classify: 'unsigned char c = 300;' (modulo conversion). Result is:",
+   "options": [
+    "Compile-time error",
+    "Implementation-defined",
+    "Well-defined (specific value)",
+    "UB"
+   ],
+   "correct": 2,
+   "explanation": "The standard fully determines the result; this is the trustworthy case.",
+   "whyWrong": [
+    "These are runtime conversions, not ill-formed constructs.",
+    "Vendor choice means the value varies; it is still not UB or a compile error.",
+    "UB cannot be relied on for any specific value, however it 'usually' behaves."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-038",
+   "stem": "Classify: 'int i = INT_MAX; ++i;' (signed overflow). Result is:",
+   "options": [
+    "UB",
+    "Well-defined (specific value)",
+    "Implementation-defined",
+    "Compile-time error"
+   ],
+   "correct": 0,
+   "explanation": "No requirements are imposed; optimizers may assume it never happens.",
+   "whyWrong": [
+    "Specified conversions (unsigned modulo, truncation) have definite results.",
+    "Vendor choice means the value varies; it is still not UB or a compile error.",
+    "These are runtime conversions, not ill-formed constructs."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-039",
+   "stem": "Classify: 'int i = -8 >> 1;' (pre-C++20). Result is:",
+   "options": [
+    "Compile-time error",
+    "Implementation-defined",
+    "UB",
+    "Well-defined (specific value)"
+   ],
+   "correct": 1,
+   "explanation": "The standard allows vendors to choose and document; portable code must not depend on which.",
+   "whyWrong": [
+    "These are runtime conversions, not ill-formed constructs.",
+    "UB cannot be relied on for any specific value, however it 'usually' behaves.",
+    "Specified conversions (unsigned modulo, truncation) have definite results."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-040",
+   "stem": "Classify: 'double d = 1e308 * 10.0;' (floating overflow to inf). Result is:",
+   "options": [
+    "Implementation-defined",
+    "Compile-time error",
+    "Well-defined (specific value)",
+    "UB"
+   ],
+   "correct": 1,
+   "explanation": "Rejected during compilation; no program is ever produced.",
+   "whyWrong": [
+    "Vendor choice means the value varies; it is still not UB or a compile error.",
+    "Specified conversions (unsigned modulo, truncation) have definite results.",
+    "UB cannot be relied on for any specific value, however it 'usually' behaves."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-041",
+   "stem": "Classify: 'unsigned u = -1;'. Result is:",
+   "options": [
+    "Implementation-defined",
+    "Compile-time error",
+    "UB",
+    "Well-defined (specific value)"
+   ],
+   "correct": 3,
+   "explanation": "The standard fully determines the result; this is the trustworthy case.",
+   "whyWrong": [
+    "Vendor choice means the value varies; it is still not UB or a compile error.",
+    "These are runtime conversions, not ill-formed constructs.",
+    "UB cannot be relied on for any specific value, however it 'usually' behaves."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-042",
+   "stem": "Classify: 'int i = 2500000000.0;' (floating-to-int out of range). Result is:",
+   "options": [
+    "Implementation-defined",
+    "UB",
+    "Well-defined (specific value)",
+    "Compile-time error"
+   ],
+   "correct": 1,
+   "explanation": "No requirements are imposed; optimizers may assume it never happens.",
+   "whyWrong": [
+    "Vendor choice means the value varies; it is still not UB or a compile error.",
+    "Specified conversions (unsigned modulo, truncation) have definite results.",
+    "These are runtime conversions, not ill-formed constructs."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-043",
+   "stem": "Classify: 'char c = 200;'. Result is:",
+   "options": [
+    "Implementation-defined",
+    "Compile-time error",
+    "Well-defined (specific value)",
+    "UB"
+   ],
+   "correct": 0,
+   "explanation": "The standard allows vendors to choose and document; portable code must not depend on which.",
+   "whyWrong": [
+    "These are runtime conversions, not ill-formed constructs.",
+    "Specified conversions (unsigned modulo, truncation) have definite results.",
+    "UB cannot be relied on for any specific value, however it 'usually' behaves."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-044",
+   "stem": "Classify: 'int x{1.5};' (narrowing). Result is:",
+   "options": [
+    "Compile-time error",
+    "Well-defined (specific value)",
+    "Implementation-defined",
+    "UB"
+   ],
+   "correct": 0,
+   "explanation": "Rejected during compilation; no program is ever produced.",
+   "whyWrong": [
+    "Specified conversions (unsigned modulo, truncation) have definite results.",
+    "Vendor choice means the value varies; it is still not UB or a compile error.",
+    "UB cannot be relied on for any specific value, however it 'usually' behaves."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-045",
+   "stem": "Value category of expression 'x' (named int variable) is:",
+   "options": [
+    "glvalue-but-not-lvalue?",
+    "prvalue",
+    "xvalue",
+    "lvalue"
+   ],
+   "correct": 3,
+   "explanation": "A glvalue naming an object/function with identity: variable names, *p, a[i], s.member.",
+   "whyWrong": [
+    "The taxonomy has glvalue = lvalue union xvalue; there is no fourth primary bucket.",
+    "prvalues are computed results; they initialize objects rather than naming them.",
+    "xvalues come from std::move/casts; they bind to T&&."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-046",
+   "stem": "Value category of expression 'std::move(x)' is:",
+   "options": [
+    "prvalue",
+    "lvalue",
+    "xvalue",
+    "glvalue-but-not-lvalue?"
+   ],
+   "correct": 2,
+   "explanation": "An xprvalue: std::move(x) - expiring object, identity preserved, 'about to die' semantics.",
+   "whyWrong": [
+    "prvalues are computed results; they initialize objects rather than naming them.",
+    "lvalues have identity and are not expiring; they bind to T&.",
+    "The taxonomy has glvalue = lvalue union xvalue; there is no fourth primary bucket."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-047",
+   "stem": "Value category of expression '42' (int literal) is:",
+   "options": [
+    "lvalue",
+    "prvalue",
+    "xvalue",
+    "glvalue-but-not-lvalue?"
+   ],
+   "correct": 1,
+   "explanation": "A pure rvalue computed afresh: literals, function returns by value, a+b temporaries.",
+   "whyWrong": [
+    "lvalues have identity and are not expiring; they bind to T&.",
+    "xvalues come from std::move/casts; they bind to T&&.",
+    "The taxonomy has glvalue = lvalue union xvalue; there is no fourth primary bucket."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-048",
+   "stem": "Value category of expression '*p' where p is int* is:",
+   "options": [
+    "xvalue",
+    "lvalue",
+    "prvalue",
+    "glvalue-but-not-lvalue?"
+   ],
+   "correct": 1,
+   "explanation": "A glvalue naming an object/function with identity: variable names, *p, a[i], s.member.",
+   "whyWrong": [
+    "xvalues come from std::move/casts; they bind to T&&.",
+    "prvalues are computed results; they initialize objects rather than naming them.",
+    "The taxonomy has glvalue = lvalue union xvalue; there is no fourth primary bucket."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-049",
+   "stem": "Value category of expression 'a[2]' where a is int[] is:",
+   "options": [
+    "prvalue",
+    "xvalue",
+    "lvalue",
+    "glvalue-but-not-lvalue?"
+   ],
+   "correct": 2,
+   "explanation": "A glvalue naming an object/function with identity: variable names, *p, a[i], s.member.",
+   "whyWrong": [
+    "prvalues are computed results; they initialize objects rather than naming them.",
+    "xvalues come from std::move/casts; they bind to T&&.",
+    "The taxonomy has glvalue = lvalue union xvalue; there is no fourth primary bucket."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-050",
+   "stem": "Value category of expression 'make_widget()' returning by value is:",
+   "options": [
+    "glvalue-but-not-lvalue?",
+    "prvalue",
+    "xvalue",
+    "lvalue"
+   ],
+   "correct": 1,
+   "explanation": "A pure rvalue computed afresh: literals, function returns by value, a+b temporaries.",
+   "whyWrong": [
+    "The taxonomy has glvalue = lvalue union xvalue; there is no fourth primary bucket.",
+    "xvalues come from std::move/casts; they bind to T&&.",
+    "lvalues have identity and are not expiring; they bind to T&."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-051",
+   "stem": "Value category of expression 'x + y' (built-in arithmetic) is:",
+   "options": [
+    "prvalue",
+    "xvalue",
+    "lvalue",
+    "glvalue-but-not-lvalue?"
+   ],
+   "correct": 0,
+   "explanation": "A pure rvalue computed afresh: literals, function returns by value, a+b temporaries.",
+   "whyWrong": [
+    "xvalues come from std::move/casts; they bind to T&&.",
+    "lvalues have identity and are not expiring; they bind to T&.",
+    "The taxonomy has glvalue = lvalue union xvalue; there is no fourth primary bucket."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-052",
+   "stem": "Value category of expression 'static_cast<Widget&&>(w)' is:",
+   "options": [
+    "prvalue",
+    "glvalue-but-not-lvalue?",
+    "lvalue",
+    "xvalue"
+   ],
+   "correct": 3,
+   "explanation": "An xprvalue: std::move(x) - expiring object, identity preserved, 'about to die' semantics.",
+   "whyWrong": [
+    "prvalues are computed results; they initialize objects rather than naming them.",
+    "The taxonomy has glvalue = lvalue union xvalue; there is no fourth primary bucket.",
+    "lvalues have identity and are not expiring; they bind to T&."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-053",
+   "stem": "int i = 0; int j = i++ + i++; (unsequenced increments) - result?",
+   "options": [
+    "i becomes 2, j is 1 (left-to-right)",
+    "Implementation-defined interleaving",
+    "i becomes 2, j is 2",
+    "UB: two unsequenced modifications of i in one full-expression"
+   ],
+   "correct": 3,
+   "explanation": "Both the reads and writes of i in i++ + i++ are unsequenced relative to each other - classic UB since C++11 sequenced-before rules. Typical fixes: sequence them explicitly.",
+   "whyWrong": [
+    "Evaluation order of + operands is unspecified+unsequenced for side effects.",
+    "Unsequenced side effects on one scalar are UB, not impl-defined.",
+    "No deterministic pair (i,j) is guaranteed."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-054",
+   "stem": "consteval int sq(int x) { return x*x; } int a = sq(3); a is computed when?",
+   "options": [
+    "At link time",
+    "Only when optimized",
+    "At compile time - consteval forces immediate (constant) evaluation at the call site",
+    "At runtime on first call, cached thereafter"
+   ],
+   "correct": 2,
+   "explanation": "consteval is C++20 'immediate function': every call must be a constant expression (or immediate invocation). sq(3) must fold at compile time or fail to compile.",
+   "whyWrong": [
+    "Link time is too late; evaluation is compile-time.",
+    "Optimization cannot defer an ill-formed non-constant call.",
+    "No runtime call exists for consteval calls."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-055",
+   "stem": "constexpr int f() { return 42; } int x = f(); is f() necessarily constant-folded?",
+   "options": [
+    "No: constexpr means it CAN be evaluated in constant expressions; a runtime call is permitted",
+    "Never: constexpr defers to runtime",
+    "Yes: constexpr always folds",
+    "Only with -O2"
+   ],
+   "correct": 0,
+   "explanation": "constexpr marks possibility, consteval mandates it. int x = f(); may run at runtime (and often does fold as an optimization, but is not required to).",
+   "whyWrong": [
+    "Runtime evaluation is fully permitted.",
+    "constexpr != consteval.",
+    "Folding is an optimization choice, independent of -O2 presence."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-056",
+   "stem": "int arr[4] = {1,2}; values of arr[2], arr[3]?",
+   "options": [
+    "0, 0 (value-initialized remainder)",
+    "1, 2 (repeated)",
+    "Indeterminate garbage",
+    "Compile error: partial aggregate init"
+   ],
+   "correct": 0,
+   "explanation": "Aggregate initialization with fewer initializers value-initializes the remaining elements (zero for scalars).",
+   "whyWrong": [
+    "No repetition semantics exist.",
+    "Partial init is legal and zero-fills.",
+    "Specifically defined zeros, not garbage."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-057",
+   "stem": "struct T { explicit T(int); }; which of these compile? T a = 5;  T b(5);  T c{5};",
+   "options": [
+    "Only b and c: explicit blocks copy-initialization (T a = 5) but permits direct-init and list-init",
+    "None: explicit ctors are banned from initialization",
+    "Only b: list-init also rejects explicit ctors",
+    "All three compile"
+   ],
+   "correct": 0,
+   "explanation": "explicit prevents implicit conversion contexts (copy-init, return-by-value conversion) while allowing direct and list initialization, where intent is explicit.",
+   "whyWrong": [
+    "Explicit ctors exist precisely to be called directly.",
+    "List-init is direct initialization - allowed with explicit.",
+    "All-three would negate explicit's purpose."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-058",
+   "stem": "enum class Color { Red }; Color c = Red; compiles?",
+   "options": [
+    "Yes, with a warning",
+    "Yes: enumerators inject into scope",
+    "Only inside member functions",
+    "No: scoped enums require qualification Color::Red; unscoped access is ill-formed"
+   ],
+   "correct": 3,
+   "explanation": "enum class is strongly scoped: enumerators are members of the enum type and must be qualified. This prevents name pollution - the main reason to prefer enum class.",
+   "whyWrong": [
+    "Ill-formed, not merely warned.",
+    "Only unscoped enums inject enumerators.",
+    "No contextual exemption exists."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-059",
+   "stem": "Judge: 'Unsigned overflow wraps modulo 2^N (defined)'.",
+   "options": [
+    "True only if consistently applied in every TU",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "Holds unconditionally under the standard.",
+   "whyWrong": [
+    "Consistency matters only for ODR-visible definitions.",
+    "Flatly false claims stay false regardless of consistency or vendor.",
+    "Vendor latitude covers representation, not basic semantic guarantees."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-060",
+   "stem": "Judge: 'Signed overflow wraps to the negative value'.",
+   "options": [
+    "True only if consistently applied in every TU",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "Simply wrong - the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Consistency matters only for ODR-visible definitions.",
+    "Vendor latitude covers representation, not basic semantic guarantees.",
+    "An unconditional truth leaves no room for caveats."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-061",
+   "stem": "Judge: 'Class layout from a macro must match in every TU'.",
+   "options": [
+    "True only if consistently applied in every TU",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "ODR makes cross-TU consistency your burden; flip it in one TU and behavior is undefined.",
+   "whyWrong": [
+    "An unconditional truth leaves no room for caveats.",
+    "Vendor latitude covers representation, not basic semantic guarantees.",
+    "Flatly false claims stay false regardless of consistency or vendor."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-062",
+   "stem": "Judge: 'plain char signedness'.",
+   "options": [
+    "True",
+    "False",
+    "True only if consistently applied in every TU",
+    "Implementation-defined"
+   ],
+   "correct": 3,
+   "explanation": "Vendor choice permitted and documented; results vary by compiler/platform.",
+   "whyWrong": [
+    "An unconditional truth leaves no room for caveats.",
+    "Flatly false claims stay false regardless of consistency or vendor.",
+    "Consistency matters only for ODR-visible definitions."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-063",
+   "stem": "Judge: 'sizeof(char) == 1'.",
+   "options": [
+    "False",
+    "True only if consistently applied in every TU",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "Holds unconditionally under the standard.",
+   "whyWrong": [
+    "Flatly false claims stay false regardless of consistency or vendor.",
+    "Consistency matters only for ODR-visible definitions.",
+    "Vendor latitude covers representation, not basic semantic guarantees."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-064",
+   "stem": "Judge: 'long is 64 bits on every platform'.",
+   "options": [
+    "True",
+    "True only if consistently applied in every TU",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "Simply wrong - the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "An unconditional truth leaves no room for caveats.",
+    "Consistency matters only for ODR-visible definitions.",
+    "Vendor latitude covers representation, not basic semantic guarantees."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-065",
+   "stem": "Judge: 'sizeof(int) == sizeof(unsigned int)'.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only if consistently applied in every TU"
+   ],
+   "correct": 2,
+   "explanation": "Holds unconditionally under the standard.",
+   "whyWrong": [
+    "Flatly false claims stay false regardless of consistency or vendor.",
+    "Vendor latitude covers representation, not basic semantic guarantees.",
+    "Consistency matters only for ODR-visible definitions."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-066",
+   "stem": "Judge: 'right-shift of negative is arithmetic on all platforms (C++20)'.",
+   "options": [
+    "Implementation-defined",
+    "True only if consistently applied in every TU",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "Holds unconditionally under the standard.",
+   "whyWrong": [
+    "Vendor latitude covers representation, not basic semantic guarantees.",
+    "Consistency matters only for ODR-visible definitions.",
+    "Flatly false claims stay false regardless of consistency or vendor."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-067",
+   "stem": "Classify: signed overflow INT_MAX+1 is:",
+   "options": [
+    "Undefined behavior",
+    "Compile-time error",
+    "Well-defined",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "No requirements imposed; optimizers may assume it never happens.",
+   "whyWrong": [
+    "Runtime constructs like these compile and then behave (or UB).",
+    "Standard-specified behavior with a definite result.",
+    "Behavior is defined per-implementation, not free-floating UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-068",
+   "stem": "Classify: unsigned overflow UINT_MAX+1u is:",
+   "options": [
+    "Compile-time error",
+    "Implementation-defined",
+    "Undefined behavior",
+    "Well-defined"
+   ],
+   "correct": 3,
+   "explanation": "Fully specified result; portable to rely on.",
+   "whyWrong": [
+    "Runtime constructs like these compile and then behave (or UB).",
+    "Behavior is defined per-implementation, not free-floating UB.",
+    "UB cannot be promised any particular outcome."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-069",
+   "stem": "Classify: dereferencing a null pointer is:",
+   "options": [
+    "Well-defined",
+    "Implementation-defined",
+    "Undefined behavior",
+    "Compile-time error"
+   ],
+   "correct": 2,
+   "explanation": "No requirements imposed; optimizers may assume it never happens.",
+   "whyWrong": [
+    "Standard-specified behavior with a definite result.",
+    "Behavior is defined per-implementation, not free-floating UB.",
+    "Runtime constructs like these compile and then behave (or UB)."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-070",
+   "stem": "Classify: reading an uninitialized automatic int is:",
+   "options": [
+    "Compile-time error",
+    "Undefined behavior",
+    "Implementation-defined",
+    "Well-defined"
+   ],
+   "correct": 1,
+   "explanation": "No requirements imposed; optimizers may assume it never happens.",
+   "whyWrong": [
+    "Runtime constructs like these compile and then behave (or UB).",
+    "Behavior is defined per-implementation, not free-floating UB.",
+    "Standard-specified behavior with a definite result."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-071",
+   "stem": "Classify: 'char c = 200;' is:",
+   "options": [
+    "Implementation-defined",
+    "Well-defined",
+    "Compile-time error",
+    "Undefined behavior"
+   ],
+   "correct": 0,
+   "explanation": "Vendor-chosen and documented; may vary, but not UB.",
+   "whyWrong": [
+    "Standard-specified behavior with a definite result.",
+    "Runtime constructs like these compile and then behave (or UB).",
+    "UB cannot be promised any particular outcome."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-072",
+   "stem": "Classify: integer division by zero is:",
+   "options": [
+    "Undefined behavior",
+    "Implementation-defined",
+    "Well-defined",
+    "Compile-time error"
+   ],
+   "correct": 0,
+   "explanation": "No requirements imposed; optimizers may assume it never happens.",
+   "whyWrong": [
+    "Behavior is defined per-implementation, not free-floating UB.",
+    "Standard-specified behavior with a definite result.",
+    "Runtime constructs like these compile and then behave (or UB)."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-073",
+   "stem": "Classify: converting -1 to unsigned is:",
+   "options": [
+    "Implementation-defined",
+    "Undefined behavior",
+    "Compile-time error",
+    "Well-defined"
+   ],
+   "correct": 3,
+   "explanation": "Fully specified result; portable to rely on.",
+   "whyWrong": [
+    "Behavior is defined per-implementation, not free-floating UB.",
+    "UB cannot be promised any particular outcome.",
+    "Runtime constructs like these compile and then behave (or UB)."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-074",
+   "stem": "Classify: 'int x{1.5};' is:",
+   "options": [
+    "Compile-time error",
+    "Undefined behavior",
+    "Well-defined",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "Ill-formed; rejected by the compiler.",
+   "whyWrong": [
+    "UB cannot be promised any particular outcome.",
+    "Standard-specified behavior with a definite result.",
+    "Behavior is defined per-implementation, not free-floating UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-075",
+   "stem": "std::uint32_t a = 4000000000u; std::uint32_t b = a + 100000000u; b == ?",
+   "options": [
+    "Wraps to a small number (if it overflowed)",
+    "Clamps to UINT_MAX",
+    "UB: unsigned overflow",
+    "4100000000u (no wrap: sum is below 2^32 = 4294967296)"
+   ],
+   "correct": 3,
+   "explanation": "4,000,000,000 + 100,000,000 = 4,100,000,000 < 2^32, so no wrap. (Had it exceeded 2^32-1, unsigned wrap modulo 2^32 is defined, unlike signed.)",
+   "whyWrong": [
+    "No wrap occurs here - the sum fits.",
+    "No clamping semantics exist.",
+    "Unsigned overflow is defined modulo 2^N, not UB."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-076",
+   "stem": "double d = 0.5; int i = (int)(d + 0.5); (d+0.5 == 1.0)",
+   "options": [
+    "1 - truncation toward zero of 1.0",
+    "2 (rounds .5 up twice)",
+    "UB: float-to-int",
+    "0 (truncates .5 away)"
+   ],
+   "correct": 0,
+   "explanation": "0.5+0.5 = 1.0 exactly; conversion truncates to 1. Careful: (int)(0.5) alone would be 0.",
+   "whyWrong": [
+    "No rounding: truncates.",
+    "Defined when in range.",
+    "The .5 was already consumed by the addition."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-077",
+   "stem": "std::size_t n = 3; auto m = n - 5; value/type?",
+   "options": [
+    "Signed -2",
+    "Compile error: size_t arithmetic",
+    "Huge size_t (2^64-5): unsigned wrap, well-defined",
+    "UB: negative size"
+   ],
+   "correct": 2,
+   "explanation": "size_t is unsigned; 3-5 wraps modulo 2^64. Classic acceptance bug when comparing against lengths.",
+   "whyWrong": [
+    "size_t arithmetic stays unsigned.",
+    "size_t arithmetic is legal.",
+    "Unsigned wrap is defined."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-078",
+   "stem": "bool b = 257; b == true?",
+   "options": [
+    "Compile error: narrowing to bool",
+    "false: 257 truncated to 8 bits would still be nonzero - same trap",
+    "UB: bool range violation",
+    "true: conversion to bool maps any nonzero value to true"
+   ],
+   "correct": 3,
+   "explanation": "Conversion to bool maps zero to false and any nonzero value to true, so 257 becomes true. Copy-initialization bool b = 257; is unconditionally legal.",
+   "whyWrong": [
+    "Copy-initialization bool b = 257; is legal.",
+    "Nonzero is true, full stop.",
+    "Conversion to bool is defined."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-079",
+   "stem": "auto x = 'a'; decltype(x)?",
+   "options": [
+    "char",
+    "wchar_t",
+    "const char",
+    "int (promoted)"
+   ],
+   "correct": 0,
+   "explanation": "A character literal has type char (unlike C where it's int). auto deduces char; promotion happens only in arithmetic.",
+   "whyWrong": [
+    "No const involved - deduced type is plain char.",
+    "Promotion is contextual, not the literal's type.",
+    "Literals have char type in C++."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-080",
+   "stem": "int i = 5; double d = i / 2; d == ?",
+   "options": [
+    "2.5",
+    "2.0 - division in int (2), then converted",
+    "UB: mixing int/double",
+    "Compile error: int assignment to double"
+   ],
+   "correct": 1,
+   "explanation": "i/2 is int division (2), converted to double 2.0. Write i/2.0 for 2.5. The classic 'why is my average truncated' bug.",
+   "whyWrong": [
+    "Integer division precedes conversion.",
+    "Mixed arithmetic promotes to double - but here both operands are int.",
+    "int converts to double freely."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-081",
+   "stem": "'int i = 2147483648;' (literal one past INT_MAX on 32-bit int)",
+   "options": [
+    "Compile error always",
+    "Type long (or wider): decimal literals pick the first fitting signed type, so no overflow",
+    "UB: literal overflow",
+    "Wraps to INT_MIN"
+   ],
+   "correct": 1,
+   "explanation": "Integer literal typing chooses the smallest standard type that fits (int, long, long long...). 2147483648 becomes long. Hex literals may become unsigned instead - a subtle difference.",
+   "whyWrong": [
+    "It compiles as long.",
+    "Literal typing prevents overflow by widening.",
+    "No wrap: a wider type is chosen."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-082",
+   "stem": "0xFFFFFFFF literal type (32-bit int/long platform)",
+   "options": [
+    "int overflowing to -1",
+    "long long",
+    "UB",
+    "unsigned int (hex literals try unsigned after signed fails)"
+   ],
+   "correct": 3,
+   "explanation": "For hex/octal, if int doesn't fit, unsigned int is tried before long. 0xFFFFFFFF is unsigned int 4294967295, not -1. Decimal literals never go unsigned until long long.",
+   "whyWrong": [
+    "Hex typing prefers unsigned; decimal prefers signed widening.",
+    "(long long is tried after unsigned int in hex sequence.)",
+    "Defined literal typing, not UB."
+   ],
+   "difficulty": "hard",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-083",
+   "stem": "'int a = 1, b = a + 1;' a+1 value/category?",
+   "options": [
+    "Compile error",
+    "lvalue (needed for =2)",
+    "int prvalue 2",
+    "xvalue"
+   ],
+   "correct": 2,
+   "explanation": "Arithmetic produces a prvalue int. Assignment targets a (lvalue), not the expression.",
+   "whyWrong": [
+    "Legal statement.",
+    "Operators produce values, not named objects.",
+    "xvalues need move/cast."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-084",
+   "stem": "std::string s; auto& r = s; r = \"x\"; What does r alias?",
+   "options": [
+    "Nothing: dangling",
+    "A copy (auto decays)",
+    "A const string",
+    "s itself (auto& deduces string&): assignment mutates s"
+   ],
+   "correct": 3,
+   "explanation": "auto& preserves reference-ness: r is string&, an alias for s. auto (no &) would copy.",
+   "whyWrong": [
+    "s lives until scope end.",
+    "auto& is deduced, not decayed.",
+    "No const added by auto deduction here."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-085",
+   "stem": "decltype((x)) vs decltype(x) for int x: difference?",
+   "options": [
+    "Both are int&",
+    "Identical: int",
+    "decltype((x)) is int& (parenthesized name is lvalue); decltype(x) is int",
+    "decltype((x)) is int&&"
+   ],
+   "correct": 2,
+   "explanation": "decltype of a name alone gives its declared type (int); parenthesized (x) is an lvalue expression, giving int&. The extra parens are semantically load-bearing.",
+   "whyWrong": [
+    "Unparenthesized name gives plain int.",
+    "Parens change value category deduction.",
+    "Double parens of a name yield lvalue, not rvalue."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-086",
+   "stem": "'1.0f + 1' type?",
+   "options": [
+    "double (floats always promote to double)",
+    "int",
+    "float (float operand + int -> float; NOT promoted to double in this binary op)",
+    "UB: mixed float/int"
+   ],
+   "correct": 2,
+   "explanation": "Usual arithmetic conversions convert int to float when the other operand is float - the result is float. (Float promotion to double happens only in specific contexts like varargs, not binary arithmetic.)",
+   "whyWrong": [
+    "Binary op with float yields float.",
+    "No int result with a floating operand.",
+    "Defined conversions apply."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-087",
+   "stem": "'int i = 5; i / 2 * 2 == 4' true?",
+   "options": [
+    "true only with doubles",
+    "true (int division): 5/2=2, 2*2=4; the leftover 1 is lost",
+    "false: (5/2)*2 == 5",
+    "UB: precedence"
+   ],
+   "correct": 1,
+   "explanation": "Left-to-right: (5/2) integer-divides to 2; times 2 is 4. Remainder is discarded - a classic integer-arithmetic gotcha.",
+   "whyWrong": [
+    "All-int evaluation; no doubles.",
+    "Integer division truncates before multiplication.",
+    "Defined arithmetic, no UB."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-088",
+   "stem": "'double average(int total, int count) { return total / count; }' with total=5,count=2 returns?",
+   "options": [
+    "Compile error",
+    "UB: int/double mix",
+    "2.0 - division performed in int before conversion to double return",
+    "2.5"
+   ],
+   "correct": 2,
+   "explanation": "The division happens in the operand types (both int) - converting the result to double afterwards cannot recover the fraction. Cast an operand: total / static_cast<double>(count).",
+   "whyWrong": [
+    "Return conversion is legal but lossy.",
+    "No UB: plain int division.",
+    "Conversion occurs after division."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-089",
+   "stem": "'unsigned short s = 65535; s + 1 == 65536' (int promotion)?",
+   "options": [
+    "false: wraps to 0",
+    "false: s+1 is unsigned short 0",
+    "UB: overflow",
+    "true: s promotes to int, 65536 fits, no wrap"
+   ],
+   "correct": 3,
+   "explanation": "Integral promotion widens s to int before +. The classic 'my 16-bit counter wrapped' bug often has exactly this unexpected non-wrap.",
+   "whyWrong": [
+    "Promotion prevents 16-bit wrap in expressions.",
+    "Result type is int, not unsigned short.",
+    "No overflow in int."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-090",
+   "stem": "'int x = -1; unsigned y = x; y == UINT_MAX'?",
+   "options": [
+    "Compile error",
+    "false: UB",
+    "true (modulo conversion defined)",
+    "false: y keeps -1 bits but not comparable"
+   ],
+   "correct": 2,
+   "explanation": "Signed-to-unsigned conversion is defined modulo 2^N: -1 -> UINT_MAX.",
+   "whyWrong": [
+    "Legal conversion.",
+    "Defined modulo behavior.",
+    "Same value; comparison is well-defined."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-091",
+   "stem": "'float f = 3.4028235e38f; f * 2' type/value?",
+   "options": [
+    "double max",
+    "UB",
+    "inf: float overflow to infinity (defined IEEE), result float",
+    "Clamps to FLT_MAX"
+   ],
+   "correct": 2,
+   "explanation": "Floating overflow yields infinity per IEEE 754. The operation is performed in float (1.0f-style literal promotes int 2 to float).",
+   "whyWrong": [
+    "Overflow -> inf, not clamp.",
+    "Defined IEEE behavior, not UB.",
+    "No clamping exists."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-092",
+   "stem": "'auto p = &x;' where x is int: p type?",
+   "options": [
+    "int& ",
+    "int* (pointer to int)",
+    "int",
+    "const int*"
+   ],
+   "correct": 1,
+   "explanation": "Address-of deduces a pointer; auto keeps it pointer. auto& would deduce reference.",
+   "whyWrong": [
+    "auto& adds &; plain auto on &x gives pointer.",
+    "Pointer, not value.",
+    "An lvalue reference, not pointer (different spelling &x vs ref)."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-093",
+   "stem": "'std::int64_t big = 9223372036854775807LL; big + 1'?",
+   "options": [
+    "Clamps to INT64_MAX",
+    "UB: signed overflow at any width",
+    "Promotes to double",
+    "Wraps to INT64_MIN"
+   ],
+   "correct": 1,
+   "explanation": "Signed overflow is UB regardless of width; only unsigned wraps definedly.",
+   "whyWrong": [
+    "No clamping semantics.",
+    "No silent wide promotion in arithmetic.",
+    "Wrap is unsigned-only."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-094",
+   "stem": "'int a[] = {1,2,3}; int* p = a; *(p+3)'?",
+   "options": [
+    "Compile error",
+    "UB: one-past-the-end dereference",
+    "Reads 0",
+    "Reads garbage but defined"
+   ],
+   "correct": 1,
+   "explanation": "p+3 is formable (one past end) but points at no element; dereferencing is UB.",
+   "whyWrong": [
+    "Compiles; runtime UB.",
+    "One-past-the-end holds no element value.",
+    "Reading it is UB, not defined garbage."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-095",
+   "stem": "'unsigned char c = 255; c++; c == ?'",
+   "options": [
+    "UB: char overflow",
+    "0 (wraps modulo 256 on assignment back)",
+    "256 stored (wider hidden)",
+    "255 (postfix does not modify)"
+   ],
+   "correct": 1,
+   "explanation": "Increment wraps modulo for unsigned char on assignment back to c; the expression c++ yields the old value 255 promoted to int.",
+   "whyWrong": [
+    "Defined modulo, not UB.",
+    "Unsigned char holds 0..255; ++ wraps.",
+    "Postfix ++ does modify c."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-096",
+   "stem": "'bool b = false; b++;' compiles?",
+   "options": [
+    "No: built-in ++ on bool is ill-formed; use b = !b or b = true",
+    "UB but compiles",
+    "Yes: b becomes true",
+    "Yes: b becomes 1 (true)"
+   ],
+   "correct": 0,
+   "explanation": "Increment operators are not defined for bool (removed/ill-formed); compilers reject bool++. (Bool arithmetic via promotion, e.g. +b, is fine.)",
+   "whyWrong": [
+    "bool via ++ never happens.",
+    "bool has no ++ semantics.",
+    "Rejected, not UB-at-runtime."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-097",
+   "stem": "'int i = 7; int j = -i / 2; j == ?'",
+   "options": [
+    "UB: negative division",
+    "-3 (truncation toward zero: -7/2 truncates)",
+    "3 (sign dropped)",
+    "-4 (floor division)"
+   ],
+   "correct": 1,
+   "explanation": "Integer division truncates toward zero in C++: -7/2 = -3, remainder -1. Floor semantics would give -4.",
+   "whyWrong": [
+    "Defined behavior.",
+    "Sign is preserved in the quotient.",
+    "Truncation toward zero, not floor."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-098",
+   "stem": "'int x = 010;' value?",
+   "options": [
+    "10 (decimal)",
+    "8 - leading 0 denotes octal",
+    "10 (leading zeros ignored)",
+    "Compile error in C++"
+   ],
+   "correct": 1,
+   "explanation": "Octal literals start with 0: 010 = 8. (Binary is 0b.) A classic parsing trap.",
+   "whyWrong": [
+    "Octal interpretation.",
+    "Leading zero is the octal marker, not padding.",
+    "Legal literal."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-099",
+   "stem": "'std::string::size_type n = s.length(); n - 1 when s is empty == ?'",
+   "options": [
+    "Huge value (size_type unsigned wrap): SIZE_MAX",
+    "-1 as signed -1",
+    "0 (clamped)",
+    "UB"
+   ],
+   "correct": 0,
+   "explanation": "size_type is unsigned; 0-1 wraps to the maximum value. Guard empty strings before n-1 arithmetic.",
+   "whyWrong": [
+    "Unsigned wrap is defined.",
+    "No clamping exists.",
+    "Defined modulo behavior."
+   ],
+   "difficulty": "medium",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  },
+  {
+   "id": "t02-100",
+   "stem": "'1u - 2' type/value (32-bit unsigned)?",
+   "options": [
+    "UB: unsigned underflow",
+    "long -1",
+    "int -1",
+    "unsigned int, 4294967295 (UINT_MAX)"
+   ],
+   "correct": 3,
+   "explanation": "Unsigned arithmetic wraps modulo 2^32: 1u-2 = UINT_MAX. Defined, unlike signed underflow.",
+   "whyWrong": [
+    "Not UB for unsigned.",
+    "Result stays unsigned int.",
+    "Unsigned wrap is defined."
+   ],
+   "difficulty": "easy",
+   "topic": "t02",
+   "topicName": "Objects, Types and Values"
+  }
+ ]
+}

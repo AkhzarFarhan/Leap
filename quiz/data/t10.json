@@ -1,0 +1,2007 @@
+{
+ "topic": "t10",
+ "name": "The Standard Library as a Toolkit",
+ "description": "Containers, iterator invalidation, lambdas, ranges, SSO",
+ "questions": [
+  {
+   "id": "t10-001",
+   "stem": "Iterator invalidation: vector push_back beyond capacity invalidates what?",
+   "options": [
+    "All iterators, pointers and references (reallocation moves storage)",
+    "Only references, not pointers",
+    "Only iterators past insert point",
+    "Nothing (grows in place)"
+   ],
+   "correct": 0,
+   "explanation": "Reallocation copies/moves elements to new storage; every pointer/iterator/reference to old storage dangles.",
+   "whyWrong": [
+    "Pointers dangle too",
+    "Whole-storage move on growth",
+    "Growth reallocates storage"
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-002",
+   "stem": "std::string SSO: short strings live where?",
+   "options": [
+    "Static storage",
+    "Inline buffer inside the string object - no heap allocation for short strings",
+    "Caller's stack",
+    "Always on heap"
+   ],
+   "correct": 1,
+   "explanation": "SSO stores short payloads inline; beyond capacity it spills to heap. SSO moves copy bytes.",
+   "whyWrong": [
+    "Per-object inline buffer",
+    "Object-owned, not caller stack",
+    "SSO avoids heap for short strings"
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-003",
+   "stem": "Lambda reference-capture vs value-capture loop-variable trap?",
+   "options": [
+    "Lambda extends lifetime",
+    "Reference capture dangles if lambda outlives iteration; value capture copies at capture time",
+    "Both copy",
+    "Both reference"
+   ],
+   "correct": 1,
+   "explanation": "Default capture mode decides copy vs reference; deferred execution with reference capture over loop vars is the canonical dangling bug.",
+   "whyWrong": [
+    "Captures never extend lifetimes",
+    "Reference capture references",
+    "[=] copies values"
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-004",
+   "stem": "unordered_map rehash invalidates what?",
+   "options": [
+    "Nothing",
+    "Iterators (nodes move buckets); references/pointers to elements stay valid",
+    "Only end()",
+    "References too"
+   ],
+   "correct": 1,
+   "explanation": "Node-based containers keep element addresses stable across rehash; iterators invalidate, references do not.",
+   "whyWrong": [
+    "Iterators invalidated on rehash",
+    "end() too",
+    "Elements stay put"
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-005",
+   "stem": "std::views laziness: filter/transform evaluate when?",
+   "options": [
+    "At assignment only",
+    "Eagerly at construction",
+    "Views copy the data",
+    "Lazily on iteration - no intermediate containers materialize"
+   ],
+   "correct": 3,
+   "explanation": "Views are lightweight adaptors; work happens per-element during iteration.",
+   "whyWrong": [
+    "No copies in views",
+    "Lazy evaluation",
+    "Views observe sources"
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-006",
+   "stem": "vector<bool> specialization peculiarity?",
+   "options": [
+    "Bit-packed proxy references: operator[] returns a proxy, not bool&",
+    "Identical to vector<T>",
+    "Always faster",
+    "References bind normally"
+   ],
+   "correct": 0,
+   "explanation": "Bit packing precludes real bool& elements; proxy semantics break generic code (auto& traps).",
+   "whyWrong": [
+    "Proxy, not bool&",
+    "bool* never materializes",
+    "auto& deduces proxy"
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-007",
+   "stem": "Operation: vector push_back forcing reallocation. Effect is:",
+   "options": [
+    "Invalidates iterators/refs (reallocation)",
+    "Stable: nodes/elements unmoved",
+    "Lazy: evaluated on iteration only",
+    "Undefined if misused (dangling)"
+   ],
+   "correct": 0,
+   "explanation": "Growth/reallocation moves storage, invalidating pointers/iterators/references.",
+   "whyWrong": [
+    "Vector growth invalidates everything.",
+    "Views do not copy source data.",
+    "Value captures cannot dangle."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-008",
+   "stem": "Operation: list push_front insertion. Effect is:",
+   "options": [
+    "Undefined if misused (dangling)",
+    "Lazy: evaluated on iteration only",
+    "Invalidates iterators/refs (reallocation)",
+    "Stable: nodes/elements unmoved"
+   ],
+   "correct": 3,
+   "explanation": "Node-based storage keeps element addresses stable across inserts.",
+   "whyWrong": [
+    "Value captures cannot dangle.",
+    "Views do not copy source data.",
+    "Node containers do not move elements on insert."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-009",
+   "stem": "Operation: reference-capturing lambda stored past loop iteration. Effect is:",
+   "options": [
+    "Lazy: evaluated on iteration only",
+    "Undefined if misused (dangling)",
+    "Invalidates iterators/refs (reallocation)",
+    "Stable: nodes/elements unmoved"
+   ],
+   "correct": 1,
+   "explanation": "Reference captures/views over dying storage dangle - UB on use.",
+   "whyWrong": [
+    "Views do not copy source data.",
+    "Node containers do not move elements on insert.",
+    "Vector growth invalidates everything."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-010",
+   "stem": "Operation: views filter pipeline before consumption. Effect is:",
+   "options": [
+    "Undefined if misused (dangling)",
+    "Lazy: evaluated on iteration only",
+    "Stable: nodes/elements unmoved",
+    "Invalidates iterators/refs (reallocation)"
+   ],
+   "correct": 1,
+   "explanation": "View adaptors compute per element when iterated, storing only the source view.",
+   "whyWrong": [
+    "Value captures cannot dangle.",
+    "Vector growth invalidates everything.",
+    "Node containers do not move elements on insert."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-011",
+   "stem": "Operation: deque push_back (chunked, stable). Effect is:",
+   "options": [
+    "Lazy: evaluated on iteration only",
+    "Undefined if misused (dangling)",
+    "Stable: nodes/elements unmoved",
+    "Invalidates iterators/refs (reallocation)"
+   ],
+   "correct": 3,
+   "explanation": "Growth/reallocation moves storage, invalidating pointers/iterators/references.",
+   "whyWrong": [
+    "Views do not copy source data.",
+    "Value captures cannot dangle.",
+    "Vector growth invalidates everything."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-012",
+   "stem": "Operation: map insert (red-black nodes). Effect is:",
+   "options": [
+    "Undefined if misused (dangling)",
+    "Lazy: evaluated on iteration only",
+    "Stable: nodes/elements unmoved",
+    "Invalidates iterators/refs (reallocation)"
+   ],
+   "correct": 2,
+   "explanation": "Node-based storage keeps element addresses stable across inserts.",
+   "whyWrong": [
+    "Value captures cannot dangle.",
+    "Views do not copy source data.",
+    "Node containers do not move elements on insert."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-013",
+   "stem": "Operation: value-capturing lambda stored. Effect is:",
+   "options": [
+    "Undefined if misused (dangling)",
+    "Lazy: evaluated on iteration only",
+    "Stable: nodes/elements unmoved",
+    "Invalidates iterators/refs (reallocation)"
+   ],
+   "correct": 0,
+   "explanation": "Reference captures/views over dying storage dangle - UB on use.",
+   "whyWrong": [
+    "Views do not copy source data.",
+    "Vector growth invalidates everything.",
+    "Node containers do not move elements on insert."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-014",
+   "stem": "Operation: views transform lazy map. Effect is:",
+   "options": [
+    "Lazy: evaluated on iteration only",
+    "Stable: nodes/elements unmoved",
+    "Undefined if misused (dangling)",
+    "Invalidates iterators/refs (reallocation)"
+   ],
+   "correct": 0,
+   "explanation": "View adaptors compute per element when iterated, storing only the source view.",
+   "whyWrong": [
+    "Vector growth invalidates everything.",
+    "Value captures cannot dangle.",
+    "Node containers do not move elements on insert."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-015",
+   "stem": "Operation: string append beyond SSO causing reallocation. Effect is:",
+   "options": [
+    "Stable: nodes/elements unmoved",
+    "Undefined if misused (dangling)",
+    "Lazy: evaluated on iteration only",
+    "Invalidates iterators/refs (reallocation)"
+   ],
+   "correct": 3,
+   "explanation": "Growth/reallocation moves storage, invalidating pointers/iterators/references.",
+   "whyWrong": [
+    "Vector growth invalidates everything.",
+    "Value captures cannot dangle.",
+    "Views do not copy source data."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-016",
+   "stem": "Operation: unordered_map rehash (iterators invalid, refs stable - elements stable). Effect is:",
+   "options": [
+    "Lazy: evaluated on iteration only",
+    "Undefined if misused (dangling)",
+    "Invalidates iterators/refs (reallocation)",
+    "Stable: nodes/elements unmoved"
+   ],
+   "correct": 3,
+   "explanation": "Node-based storage keeps element addresses stable across inserts.",
+   "whyWrong": [
+    "Views do not copy source data.",
+    "Value captures cannot dangle.",
+    "Node containers do not move elements on insert."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-017",
+   "stem": "Operation: span over expiring local buffer (dangling). Effect is:",
+   "options": [
+    "Invalidates iterators/refs (reallocation)",
+    "Stable: nodes/elements unmoved",
+    "Lazy: evaluated on iteration only",
+    "Undefined if misused (dangling)"
+   ],
+   "correct": 3,
+   "explanation": "Reference captures/views over dying storage dangle - UB on use.",
+   "whyWrong": [
+    "Node containers do not move elements on insert.",
+    "Vector growth invalidates everything.",
+    "Views do not copy source data."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-018",
+   "stem": "Operation: views iota consumption on demand. Effect is:",
+   "options": [
+    "Lazy: evaluated on iteration only",
+    "Invalidates iterators/refs (reallocation)",
+    "Stable: nodes/elements unmoved",
+    "Undefined if misused (dangling)"
+   ],
+   "correct": 0,
+   "explanation": "View adaptors compute per element when iterated, storing only the source view.",
+   "whyWrong": [
+    "Node containers do not move elements on insert.",
+    "Vector growth invalidates everything.",
+    "Value captures cannot dangle."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-019",
+   "stem": "Guarantee: vector push_back amortized. It is:",
+   "options": [
+    "O(log n) (balanced tree)",
+    "Amortized O(1) (push_back growth)",
+    "O(n) linear scan",
+    "O(1) average, O(n) worst (hashing)"
+   ],
+   "correct": 1,
+   "explanation": "Geometric growth makes push_back amortized constant.",
+   "whyWrong": [
+    "Tree depth bounded.",
+    "Linear means proportional.",
+    "Hash worst cases are attackable."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-020",
+   "stem": "Guarantee: unordered_map lookup average. It is:",
+   "options": [
+    "Amortized O(1) (push_back growth)",
+    "O(log n) (balanced tree)",
+    "O(1) average, O(n) worst (hashing)",
+    "O(n) linear scan"
+   ],
+   "correct": 2,
+   "explanation": "Hashing averages constant with adversarial worst cases.",
+   "whyWrong": [
+    "Amortized hides growth spikes.",
+    "Tree depth bounded.",
+    "Linear means proportional."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-021",
+   "stem": "Guarantee: std::map find. It is:",
+   "options": [
+    "O(n) linear scan",
+    "O(log n) (balanced tree)",
+    "O(1) average, O(n) worst (hashing)",
+    "Amortized O(1) (push_back growth)"
+   ],
+   "correct": 1,
+   "explanation": "Balanced trees bound depth logarithmically.",
+   "whyWrong": [
+    "Linear means proportional.",
+    "Hash worst cases are attackable.",
+    "Amortized hides growth spikes."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-022",
+   "stem": "Guarantee: std::find on vector. It is:",
+   "options": [
+    "O(n) linear scan",
+    "O(1) average, O(n) worst (hashing)",
+    "O(log n) (balanced tree)",
+    "Amortized O(1) (push_back growth)"
+   ],
+   "correct": 0,
+   "explanation": "Linear containers scan proportionally.",
+   "whyWrong": [
+    "Hash worst cases are attackable.",
+    "Tree depth bounded.",
+    "Amortized hides growth spikes."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-023",
+   "stem": "Guarantee: vector geometric growth amortized. It is:",
+   "options": [
+    "O(n) linear scan",
+    "O(1) average, O(n) worst (hashing)",
+    "O(log n) (balanced tree)",
+    "Amortized O(1) (push_back growth)"
+   ],
+   "correct": 3,
+   "explanation": "Geometric growth makes push_back amortized constant.",
+   "whyWrong": [
+    "Linear means proportional.",
+    "Hash worst cases are attackable.",
+    "Tree depth bounded."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-024",
+   "stem": "Guarantee: unordered_set insert average. It is:",
+   "options": [
+    "Amortized O(1) (push_back growth)",
+    "O(1) average, O(n) worst (hashing)",
+    "O(n) linear scan",
+    "O(log n) (balanced tree)"
+   ],
+   "correct": 1,
+   "explanation": "Hashing averages constant with adversarial worst cases.",
+   "whyWrong": [
+    "Amortized hides growth spikes.",
+    "Linear means proportional.",
+    "Tree depth bounded."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-025",
+   "stem": "Guarantee: set lower_bound. It is:",
+   "options": [
+    "O(n) linear scan",
+    "Amortized O(1) (push_back growth)",
+    "O(log n) (balanced tree)",
+    "O(1) average, O(n) worst (hashing)"
+   ],
+   "correct": 2,
+   "explanation": "Balanced trees bound depth logarithmically.",
+   "whyWrong": [
+    "Linear means proportional.",
+    "Amortized hides growth spikes.",
+    "Hash worst cases are attackable."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-026",
+   "stem": "Guarantee: list linear search. It is:",
+   "options": [
+    "O(log n) (balanced tree)",
+    "Amortized O(1) (push_back growth)",
+    "O(1) average, O(n) worst (hashing)",
+    "O(n) linear scan"
+   ],
+   "correct": 3,
+   "explanation": "Linear containers scan proportionally.",
+   "whyWrong": [
+    "Tree depth bounded.",
+    "Amortized hides growth spikes.",
+    "Hash worst cases are attackable."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-027",
+   "stem": "Guarantee: deque push_back amortized. It is:",
+   "options": [
+    "O(n) linear scan",
+    "O(log n) (balanced tree)",
+    "Amortized O(1) (push_back growth)",
+    "O(1) average, O(n) worst (hashing)"
+   ],
+   "correct": 2,
+   "explanation": "Geometric growth makes push_back amortized constant.",
+   "whyWrong": [
+    "Linear means proportional.",
+    "Tree depth bounded.",
+    "Hash worst cases are attackable."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-028",
+   "stem": "Guarantee: hash worst-case probe chain. It is:",
+   "options": [
+    "O(n) linear scan",
+    "O(log n) (balanced tree)",
+    "O(1) average, O(n) worst (hashing)",
+    "Amortized O(1) (push_back growth)"
+   ],
+   "correct": 2,
+   "explanation": "Hashing averages constant with adversarial worst cases.",
+   "whyWrong": [
+    "Linear means proportional.",
+    "Tree depth bounded.",
+    "Amortized hides growth spikes."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-029",
+   "stem": "Guarantee: tree order statistics. It is:",
+   "options": [
+    "O(log n) (balanced tree)",
+    "O(1) average, O(n) worst (hashing)",
+    "Amortized O(1) (push_back growth)",
+    "O(n) linear scan"
+   ],
+   "correct": 0,
+   "explanation": "Balanced trees bound depth logarithmically.",
+   "whyWrong": [
+    "Hash worst cases are attackable.",
+    "Amortized hides growth spikes.",
+    "Linear means proportional."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-030",
+   "stem": "Guarantee: naive string find. It is:",
+   "options": [
+    "Amortized O(1) (push_back growth)",
+    "O(log n) (balanced tree)",
+    "O(1) average, O(n) worst (hashing)",
+    "O(n) linear scan"
+   ],
+   "correct": 3,
+   "explanation": "Linear containers scan proportionally.",
+   "whyWrong": [
+    "Amortized hides growth spikes.",
+    "Tree depth bounded.",
+    "Hash worst cases are attackable."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-031",
+   "stem": "Access: map.at(missing_key) throws out_of_range. Semantics are:",
+   "options": [
+    "Default-inserting access (creates on miss)",
+    "Lazy/view access",
+    "Checked access (throws on miss/violation)",
+    "Unchecked access (UB if wrong)"
+   ],
+   "correct": 2,
+   "explanation": "at() and value() are checked: violations throw defined exceptions.",
+   "whyWrong": [
+    "operator[] on map mutates (inserts).",
+    "Views do not access until iterated.",
+    "Unchecked access never throws on state."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-032",
+   "stem": "Access: *opt on disengaged optional (UB). Semantics are:",
+   "options": [
+    "Lazy/view access",
+    "Checked access (throws on miss/violation)",
+    "Default-inserting access (creates on miss)",
+    "Unchecked access (UB if wrong)"
+   ],
+   "correct": 3,
+   "explanation": "operator[]/* on containers/optionals assume validity: violation is UB.",
+   "whyWrong": [
+    "Views do not access until iterated.",
+    "Checked access is [[nodiscard]]-style discipline, not optional.",
+    "operator[] on map mutates (inserts)."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-033",
+   "stem": "Access: map[missing_key] default-inserts value. Semantics are:",
+   "options": [
+    "Default-inserting access (creates on miss)",
+    "Lazy/view access",
+    "Checked access (throws on miss/violation)",
+    "Unchecked access (UB if wrong)"
+   ],
+   "correct": 0,
+   "explanation": "map::operator[] default-inserts on miss (side effect).",
+   "whyWrong": [
+    "Views do not access until iterated.",
+    "Checked access is [[nodiscard]]-style discipline, not optional.",
+    "Unchecked access never throws on state."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-034",
+   "stem": "Access: string_view subscript during iteration (lazy view). Semantics are:",
+   "options": [
+    "Lazy/view access",
+    "Default-inserting access (creates on miss)",
+    "Checked access (throws on miss/violation)",
+    "Unchecked access (UB if wrong)"
+   ],
+   "correct": 0,
+   "explanation": "Views/iterators defer access to iteration time.",
+   "whyWrong": [
+    "operator[] on map mutates (inserts).",
+    "Checked access is [[nodiscard]]-style discipline, not optional.",
+    "Unchecked access never throws on state."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-035",
+   "stem": "Access: vector.at(out_of_range_index) throws. Semantics are:",
+   "options": [
+    "Default-inserting access (creates on miss)",
+    "Checked access (throws on miss/violation)",
+    "Lazy/view access",
+    "Unchecked access (UB if wrong)"
+   ],
+   "correct": 1,
+   "explanation": "at() and value() are checked: violations throw defined exceptions.",
+   "whyWrong": [
+    "operator[] on map mutates (inserts).",
+    "Views do not access until iterated.",
+    "Unchecked access never throws on state."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-036",
+   "stem": "Access: unchecked v[i] with i == size (UB). Semantics are:",
+   "options": [
+    "Unchecked access (UB if wrong)",
+    "Lazy/view access",
+    "Default-inserting access (creates on miss)",
+    "Checked access (throws on miss/violation)"
+   ],
+   "correct": 0,
+   "explanation": "operator[]/* on containers/optionals assume validity: violation is UB.",
+   "whyWrong": [
+    "Views do not access until iterated.",
+    "operator[] on map mutates (inserts).",
+    "Checked access is [[nodiscard]]-style discipline, not optional."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-037",
+   "stem": "Access: mp[key]++ on absent key inserts then increments. Semantics are:",
+   "options": [
+    "Unchecked access (UB if wrong)",
+    "Lazy/view access",
+    "Default-inserting access (creates on miss)",
+    "Checked access (throws on miss/violation)"
+   ],
+   "correct": 2,
+   "explanation": "map::operator[] default-inserts on miss (side effect).",
+   "whyWrong": [
+    "Unchecked access never throws on state.",
+    "Views do not access until iterated.",
+    "Checked access is [[nodiscard]]-style discipline, not optional."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-038",
+   "stem": "Access: views element access during range-for. Semantics are:",
+   "options": [
+    "Default-inserting access (creates on miss)",
+    "Unchecked access (UB if wrong)",
+    "Checked access (throws on miss/violation)",
+    "Lazy/view access"
+   ],
+   "correct": 3,
+   "explanation": "Views/iterators defer access to iteration time.",
+   "whyWrong": [
+    "operator[] on map mutates (inserts).",
+    "Unchecked access never throws on state.",
+    "Checked access is [[nodiscard]]-style discipline, not optional."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-039",
+   "stem": "Access: optional::value() on nullopt throws bad_optional_access. Semantics are:",
+   "options": [
+    "Unchecked access (UB if wrong)",
+    "Lazy/view access",
+    "Checked access (throws on miss/violation)",
+    "Default-inserting access (creates on miss)"
+   ],
+   "correct": 2,
+   "explanation": "at() and value() are checked: violations throw defined exceptions.",
+   "whyWrong": [
+    "Unchecked access never throws on state.",
+    "Views do not access until iterated.",
+    "operator[] on map mutates (inserts)."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-040",
+   "stem": "Access: raw p[i] beyond allocation (UB). Semantics are:",
+   "options": [
+    "Checked access (throws on miss/violation)",
+    "Unchecked access (UB if wrong)",
+    "Default-inserting access (creates on miss)",
+    "Lazy/view access"
+   ],
+   "correct": 1,
+   "explanation": "operator[]/* on containers/optionals assume validity: violation is UB.",
+   "whyWrong": [
+    "Checked access is [[nodiscard]]-style discipline, not optional.",
+    "operator[] on map mutates (inserts).",
+    "Views do not access until iterated."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-041",
+   "stem": "Access: unordered_map operator[] default-insert. Semantics are:",
+   "options": [
+    "Checked access (throws on miss/violation)",
+    "Unchecked access (UB if wrong)",
+    "Lazy/view access",
+    "Default-inserting access (creates on miss)"
+   ],
+   "correct": 3,
+   "explanation": "map::operator[] default-inserts on miss (side effect).",
+   "whyWrong": [
+    "Checked access is [[nodiscard]]-style discipline, not optional.",
+    "Unchecked access never throws on state.",
+    "Views do not access until iterated."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-042",
+   "stem": "Access: span access via iterator increment (view). Semantics are:",
+   "options": [
+    "Lazy/view access",
+    "Default-inserting access (creates on miss)",
+    "Unchecked access (UB if wrong)",
+    "Checked access (throws on miss/violation)"
+   ],
+   "correct": 0,
+   "explanation": "Views/iterators defer access to iteration time.",
+   "whyWrong": [
+    "operator[] on map mutates (inserts).",
+    "Unchecked access never throws on state.",
+    "Checked access is [[nodiscard]]-style discipline, not optional."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-043",
+   "stem": "Capture: lambda [x] { use(x); } capturing x by copy. Behavior is:",
+   "options": [
+    "Copies values at capture time",
+    "References enclosing variables",
+    "Dangling risk (reference to dead storage)",
+    "Moves captured state into lambda (init-capture)"
+   ],
+   "correct": 0,
+   "explanation": "Default [=] copies accessed variables by value at lambda creation.",
+   "whyWrong": [
+    "Reference captures alias - lifetime is caller's problem.",
+    "Stored dangling lambdas are the async bug class.",
+    "Init-captures own moved state."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-044",
+   "stem": "Capture: lambda [&] { use(x); } used immediately in scope - still reference semantics (closest: references). Behavior is:",
+   "options": [
+    "References enclosing variables",
+    "Dangling risk (reference to dead storage)",
+    "Copies values at capture time",
+    "Moves captured state into lambda (init-capture)"
+   ],
+   "correct": 0,
+   "explanation": "Default [&] references enclosing variables (live binding).",
+   "whyWrong": [
+    "Stored dangling lambdas are the async bug class.",
+    "Value captures snapshot - cannot dangle.",
+    "Init-captures own moved state."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-045",
+   "stem": "Capture: lambda [p = std::move(up)] { sink } move init-capture. Behavior is:",
+   "options": [
+    "Moves captured state into lambda (init-capture)",
+    "References enclosing variables",
+    "Dangling risk (reference to dead storage)",
+    "Copies values at capture time"
+   ],
+   "correct": 0,
+   "explanation": "Init-captures move-initialize state (e.g. unique_ptr sinks).",
+   "whyWrong": [
+    "Reference captures alias - lifetime is caller's problem.",
+    "Stored dangling lambdas are the async bug class.",
+    "Value captures snapshot - cannot dangle."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-046",
+   "stem": "Capture: lambda [&] stored and invoked after loop variable dies. Behavior is:",
+   "options": [
+    "Dangling risk (reference to dead storage)",
+    "Copies values at capture time",
+    "References enclosing variables",
+    "Moves captured state into lambda (init-capture)"
+   ],
+   "correct": 0,
+   "explanation": "Reference captures overloop/dead storage dangle when invoked later.",
+   "whyWrong": [
+    "Value captures snapshot - cannot dangle.",
+    "Reference captures alias - lifetime is caller's problem.",
+    "Init-captures own moved state."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-047",
+   "stem": "Capture: lambda [=] snapshot of loop counter per iteration. Behavior is:",
+   "options": [
+    "Moves captured state into lambda (init-capture)",
+    "Copies values at capture time",
+    "Dangling risk (reference to dead storage)",
+    "References enclosing variables"
+   ],
+   "correct": 1,
+   "explanation": "Default [=] copies accessed variables by value at lambda creation.",
+   "whyWrong": [
+    "Init-captures own moved state.",
+    "Stored dangling lambdas are the async bug class.",
+    "Reference captures alias - lifetime is caller's problem."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-048",
+   "stem": "Capture: lambda [&] immediate call within iteration (reference). Behavior is:",
+   "options": [
+    "References enclosing variables",
+    "Copies values at capture time",
+    "Dangling risk (reference to dead storage)",
+    "Moves captured state into lambda (init-capture)"
+   ],
+   "correct": 0,
+   "explanation": "Default [&] references enclosing variables (live binding).",
+   "whyWrong": [
+    "Value captures snapshot - cannot dangle.",
+    "Stored dangling lambdas are the async bug class.",
+    "Init-captures own moved state."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-049",
+   "stem": "Capture: lambda [s = std::move(str)] owning init-capture. Behavior is:",
+   "options": [
+    "Dangling risk (reference to dead storage)",
+    "References enclosing variables",
+    "Moves captured state into lambda (init-capture)",
+    "Copies values at capture time"
+   ],
+   "correct": 2,
+   "explanation": "Init-captures move-initialize state (e.g. unique_ptr sinks).",
+   "whyWrong": [
+    "Stored dangling lambdas are the async bug class.",
+    "Reference captures alias - lifetime is caller's problem.",
+    "Value captures snapshot - cannot dangle."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-050",
+   "stem": "Capture: std::async capturing loop var by reference and running later. Behavior is:",
+   "options": [
+    "Dangling risk (reference to dead storage)",
+    "Moves captured state into lambda (init-capture)",
+    "References enclosing variables",
+    "Copies values at capture time"
+   ],
+   "correct": 0,
+   "explanation": "Reference captures overloop/dead storage dangle when invoked later.",
+   "whyWrong": [
+    "Init-captures own moved state.",
+    "Reference captures alias - lifetime is caller's problem.",
+    "Value captures snapshot - cannot dangle."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-051",
+   "stem": "Capture: generic lambda with [=] default capture. Behavior is:",
+   "options": [
+    "Copies values at capture time",
+    "References enclosing variables",
+    "Dangling risk (reference to dead storage)",
+    "Moves captured state into lambda (init-capture)"
+   ],
+   "correct": 0,
+   "explanation": "Default [=] copies accessed variables by value at lambda creation.",
+   "whyWrong": [
+    "Reference captures alias - lifetime is caller's problem.",
+    "Stored dangling lambdas are the async bug class.",
+    "Init-captures own moved state."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-052",
+   "stem": "Capture: capture-all-by-reference in same scope call. Behavior is:",
+   "options": [
+    "Copies values at capture time",
+    "References enclosing variables",
+    "Moves captured state into lambda (init-capture)",
+    "Dangling risk (reference to dead storage)"
+   ],
+   "correct": 1,
+   "explanation": "Default [&] references enclosing variables (live binding).",
+   "whyWrong": [
+    "Value captures snapshot - cannot dangle.",
+    "Init-captures own moved state.",
+    "Stored dangling lambdas are the async bug class."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-053",
+   "stem": "Capture: [up = make_unique<T>()] mutable lambda owning state. Behavior is:",
+   "options": [
+    "Moves captured state into lambda (init-capture)",
+    "Dangling risk (reference to dead storage)",
+    "Copies values at capture time",
+    "References enclosing variables"
+   ],
+   "correct": 0,
+   "explanation": "Init-captures move-initialize state (e.g. unique_ptr sinks).",
+   "whyWrong": [
+    "Stored dangling lambdas are the async bug class.",
+    "Value captures snapshot - cannot dangle.",
+    "Reference captures alias - lifetime is caller's problem."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-054",
+   "stem": "Capture: deferred [&] callback fired after scope exit. Behavior is:",
+   "options": [
+    "Moves captured state into lambda (init-capture)",
+    "References enclosing variables",
+    "Dangling risk (reference to dead storage)",
+    "Copies values at capture time"
+   ],
+   "correct": 2,
+   "explanation": "Reference captures overloop/dead storage dangle when invoked later.",
+   "whyWrong": [
+    "Init-captures own moved state.",
+    "Reference captures alias - lifetime is caller's problem.",
+    "Value captures snapshot - cannot dangle."
+   ],
+   "difficulty": "hard",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-055",
+   "stem": "vector reallocation invalidates all iterators/pointers/references.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-056",
+   "stem": "deque push_back invalidates iterators but not references.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-057",
+   "stem": "list/map/set inserts never invalidate iterators (node stability).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-058",
+   "stem": "unordered rehash invalidates iterators but not element references.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-059",
+   "stem": "string SSO allocates on heap for short strings.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "Specified rules govern here.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-060",
+   "stem": "value captures [=] capture loop variables by reference.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-061",
+   "stem": "reference captures [&] capture loop variables by value.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "Specified rules govern here.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-062",
+   "stem": "views materialize intermediate containers eagerly.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-063",
+   "stem": "vector<bool> operator[] returns real bool&.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-064",
+   "stem": "address-of vector<bool> element is bool*.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-065",
+   "stem": "map operator[] default-constructs on miss; at() throws on miss.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-066",
+   "stem": "unordered_map with weak hash is collision-attack vulnerable.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-067",
+   "stem": "string_view guarantees null termination.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-068",
+   "stem": "span elements are contiguous by contract.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-069",
+   "stem": "std::array size is part of the type.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-070",
+   "stem": "vector::reserve prevents reallocation until capacity hit.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-071",
+   "stem": "shrink_to_fit is a non-binding request (may not shrink).",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-072",
+   "stem": "emplace_back constructs in place (no temporary move).",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-073",
+   "stem": "assign() can reallocate like insert.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-074",
+   "stem": "ranges algorithms accept ranges where classic ones take iterator pairs.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-075",
+   "stem": "sort with throwing comparator: only basic guarantee survives.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-076",
+   "stem": "stable_sort preserves relative order of equal elements.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-077",
+   "stem": "make_heap/push_heap/pop_heap implement priority queues.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-078",
+   "stem": "accumulate over ints can signed-overflow (UB).",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-079",
+   "stem": "string self-append s += s is safe (handled).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-080",
+   "stem": "list splice transfers nodes without copies and invalidates nothing.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-081",
+   "stem": "set::extract detaches nodes for reinsertion elsewhere.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-082",
+   "stem": "multimap allows duplicate keys; map keys are unique.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-083",
+   "stem": "std::bitset size is compile-time fixed.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-084",
+   "stem": "optional disengaged dereference via * is UB.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-085",
+   "stem": "variant visitation must handle all alternatives or valueless state.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-086",
+   "stem": "any_cast<T> throws bad_any_cast on mismatch.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-087",
+   "stem": "std::function targets must be CopyConstructible (move-only callables fail).",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-088",
+   "stem": "views::take(n) over infinite sources stays lazy and bounded.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-089",
+   "stem": "views::iota produces values on demand.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-090",
+   "stem": "string::data() has been null-terminated since C++11.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-091",
+   "stem": "c_str() always null-terminates std::string.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-092",
+   "stem": "map ordering requires strict weak ordering.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-093",
+   "stem": "vector self-insert from its own iterators is always safe.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-094",
+   "stem": "std::stable_sort requires O(n log n) memory always.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-095",
+   "stem": "deque random access is O(1) amortized but non-contiguous.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-096",
+   "stem": "forward_list has no size() (O(n) walk instead).",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-097",
+   "stem": "set insert returns iterator+bool (novelty indicator).",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-098",
+   "stem": "multiset erase(key) erases all equivalent keys.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-099",
+   "stem": "ranges::sort takes a range directly.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  },
+  {
+   "id": "t10-100",
+   "stem": "std::sort requires only input iterators.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t10",
+   "topicName": "The Standard Library as a Toolkit"
+  }
+ ]
+}

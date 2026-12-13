@@ -1,0 +1,2007 @@
+{
+ "topic": "t11",
+ "name": "Threads and Shared Data",
+ "description": "Mutexes, condition variables, deadlock, futures",
+ "questions": [
+  {
+   "id": "t11-001",
+   "stem": "std::lock_guard vs std::unique_lock?",
+   "options": [
+    "lock_guard: minimal RAII lock (no re-lock/transfer). unique_lock: movable ownership for CV waits/deferred locks",
+    "Identical",
+    "lock_guard works with CV wait directly",
+    "unique_lock faster always"
+   ],
+   "correct": 0,
+   "explanation": "lock_guard for plain critical sections; unique_lock when ownership must move, unlock for CVs, or defer.",
+   "whyWrong": [
+    "Minimal RAII vs movable ownership",
+    "lock_guard cannot release for waits",
+    "unique_lock required for CVs"
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-002",
+   "stem": "condition_variable spurious wakeup handling?",
+   "options": [
+    "Always wait with predicate (wait(lock,pred)) - wakeups without the condition are legal",
+    "Wakeup implies condition",
+    "Notifications prevent spuriousness",
+    "Check predicate once"
+   ],
+   "correct": 0,
+   "explanation": "Spurious wakeups are permitted by the standard; predicate loops are the only correct pattern.",
+   "whyWrong": [
+    "Predicate loops",
+    "Notify does not fix spuriousness",
+    "Wakeup is not the condition"
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-003",
+   "stem": "Deadlock prevention via lock ordering?",
+   "options": [
+    "try_lock spin forever",
+    "Single thread all",
+    "Randomize order",
+    "Global consistent acquisition order, or std::scoped_lock acquiring multiple mutexes atomically (deadlock-avoiding)"
+   ],
+   "correct": 3,
+   "explanation": "Consistent ordering or all-or-nothing acquisition breaks circular wait.",
+   "whyWrong": [
+    "scoped_lock is atomic multi-acquire",
+    "Random order invites deadlock",
+    "Order breaks cycles"
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-004",
+   "stem": "std::async launch::async vs launch::deferred trap?",
+   "options": [
+    "deferred uses a pool",
+    "async may run inline",
+    "async = new thread; deferred = lazy on caller at get(). Unspecified policy may choose deferred, breaking thread assumptions",
+    "Identical"
+   ],
+   "correct": 2,
+   "explanation": "Specify the policy explicitly when thread affinity/blocking matters.",
+   "whyWrong": [
+    "deferred is caller-lazy",
+    "async guarantees thread",
+    "Policies differ fundamentally"
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-005",
+   "stem": "broken_promise occurs when?",
+   "options": [
+    "future destroyed early",
+    "deferred async get timing",
+    "second get() call (different error)",
+    "promise destroyed without setting value/exception: future.get() throws future_error(broken_promise)"
+   ],
+   "correct": 3,
+   "explanation": "Always satisfy promises (value or exception) on every path.",
+   "whyWrong": [
+    "Unset promise at destruction",
+    "Deferred is separate",
+    "get() consumes once"
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-006",
+   "stem": "Destroying a joinable std::thread without join/detach?",
+   "options": [
+    "Joins automatically",
+    "Detaches automatically",
+    "std::terminate - thread objects must be non-joinable at destruction",
+    "Leaks silently"
+   ],
+   "correct": 2,
+   "explanation": "Explicit join() or detach() exactly once per thread - jthread automates it.",
+   "whyWrong": [
+    "No auto behavior",
+    "terminate on joinable destruction",
+    "jthread RAII joins"
+   ],
+   "difficulty": "easy",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-007",
+   "stem": "Detached thread captured-reference hazard?",
+   "options": [
+    "Safe with [&]",
+    "Captures copy by default",
+    "Auto-joins at exit",
+    "Detached outlives scope: [&] captures/this dangle (classic UAF); prefer jthread or shared ownership"
+   ],
+   "correct": 3,
+   "explanation": "detach surrenders lifetime control; structured joins (jthread) are the default-safe pattern.",
+   "whyWrong": [
+    "jthread joins in dtor",
+    "References alias",
+    "Lifetime surrendered"
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-008",
+   "stem": "thread_local semantics?",
+   "options": [
+    "Main thread only",
+    "Program exit only",
+    "Uninitialized per thread",
+    "One instance per thread: first-use initialization per thread, destruction at thread exit in reverse completion order"
+   ],
+   "correct": 3,
+   "explanation": "Thread-private scratch without maps - init/fini are per-thread.",
+   "whyWrong": [
+    "Lazy per-thread init",
+    "Per-thread instances",
+    "Thread-exit destruction"
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-009",
+   "stem": "Sync: lock_guard around counter increment. Mechanism is:",
+   "options": [
+    "Condition-variable handshake",
+    "Lock-free atomic exchange",
+    "Mutex critical section (RAII)",
+    "Deadlock (circular wait)"
+   ],
+   "correct": 2,
+   "explanation": "RAII lock guards shared state for a scoped section.",
+   "whyWrong": [
+    "Predicate loops handle spurious wakeups.",
+    "Atomics do not guard compound state.",
+    "Consistent order breaks cycles."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-010",
+   "stem": "Sync: CV wait(lock, pred) loop pattern. Mechanism is:",
+   "options": [
+    "Deadlock (circular wait)",
+    "Mutex critical section (RAII)",
+    "Condition-variable handshake",
+    "Lock-free atomic exchange"
+   ],
+   "correct": 2,
+   "explanation": "CV predicate waits release the mutex and recheck on wakeup (spurious-safe loops).",
+   "whyWrong": [
+    "Consistent order breaks cycles.",
+    "CV waits need unique_lock ownership.",
+    "Atomics do not guard compound state."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-011",
+   "stem": "Sync: atomic fetch_add publication. Mechanism is:",
+   "options": [
+    "Lock-free atomic exchange",
+    "Deadlock (circular wait)",
+    "Condition-variable handshake",
+    "Mutex critical section (RAII)"
+   ],
+   "correct": 0,
+   "explanation": "Atomics publish/exchange lock-free (counters, flags, SPSC slots).",
+   "whyWrong": [
+    "Consistent order breaks cycles.",
+    "Predicate loops handle spurious wakeups.",
+    "CV waits need unique_lock ownership."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-012",
+   "stem": "Sync: threads locking A-then-B vs B-then-A. Mechanism is:",
+   "options": [
+    "Condition-variable handshake",
+    "Lock-free atomic exchange",
+    "Mutex critical section (RAII)",
+    "Deadlock (circular wait)"
+   ],
+   "correct": 3,
+   "explanation": "Inconsistent ordering or waiting while holding needed locks deadlocks.",
+   "whyWrong": [
+    "Predicate loops handle spurious wakeups.",
+    "Atomics do not guard compound state.",
+    "CV waits need unique_lock ownership."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-013",
+   "stem": "Sync: scoped_lock(m1,m2) atomic acquisition. Mechanism is:",
+   "options": [
+    "Condition-variable handshake",
+    "Deadlock (circular wait)",
+    "Mutex critical section (RAII)",
+    "Lock-free atomic exchange"
+   ],
+   "correct": 2,
+   "explanation": "RAII lock guards shared state for a scoped section.",
+   "whyWrong": [
+    "Predicate loops handle spurious wakeups.",
+    "Consistent order breaks cycles.",
+    "Atomics do not guard compound state."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-014",
+   "stem": "Sync: notify_all after setting predicate. Mechanism is:",
+   "options": [
+    "Deadlock (circular wait)",
+    "Mutex critical section (RAII)",
+    "Lock-free atomic exchange",
+    "Condition-variable handshake"
+   ],
+   "correct": 3,
+   "explanation": "CV predicate waits release the mutex and recheck on wakeup (spurious-safe loops).",
+   "whyWrong": [
+    "Consistent order breaks cycles.",
+    "CV waits need unique_lock ownership.",
+    "Atomics do not guard compound state."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-015",
+   "stem": "Sync: compare_exchange_weak publish loop. Mechanism is:",
+   "options": [
+    "Lock-free atomic exchange",
+    "Condition-variable handshake",
+    "Deadlock (circular wait)",
+    "Mutex critical section (RAII)"
+   ],
+   "correct": 0,
+   "explanation": "Atomics publish/exchange lock-free (counters, flags, SPSC slots).",
+   "whyWrong": [
+    "Predicate loops handle spurious wakeups.",
+    "Consistent order breaks cycles.",
+    "CV waits need unique_lock ownership."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-016",
+   "stem": "Sync: holding lock M while waiting on CV bound to M incorrectly (self-deadlock pattern). Mechanism is:",
+   "options": [
+    "Mutex critical section (RAII)",
+    "Lock-free atomic exchange",
+    "Condition-variable handshake",
+    "Deadlock (circular wait)"
+   ],
+   "correct": 3,
+   "explanation": "Inconsistent ordering or waiting while holding needed locks deadlocks.",
+   "whyWrong": [
+    "CV waits need unique_lock ownership.",
+    "Atomics do not guard compound state.",
+    "Predicate loops handle spurious wakeups."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-017",
+   "stem": "Sync: unique_lock defer_lock then lock(). Mechanism is:",
+   "options": [
+    "Deadlock (circular wait)",
+    "Mutex critical section (RAII)",
+    "Condition-variable handshake",
+    "Lock-free atomic exchange"
+   ],
+   "correct": 1,
+   "explanation": "RAII lock guards shared state for a scoped section.",
+   "whyWrong": [
+    "Consistent order breaks cycles.",
+    "Predicate loops handle spurious wakeups.",
+    "Atomics do not guard compound state."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-018",
+   "stem": "Sync: lock-free SPSC head/tail atomics. Mechanism is:",
+   "options": [
+    "Condition-variable handshake",
+    "Lock-free atomic exchange",
+    "Deadlock (circular wait)",
+    "Mutex critical section (RAII)"
+   ],
+   "correct": 0,
+   "explanation": "CV predicate waits release the mutex and recheck on wakeup (spurious-safe loops).",
+   "whyWrong": [
+    "Atomics do not guard compound state.",
+    "Consistent order breaks cycles.",
+    "CV waits need unique_lock ownership."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-019",
+   "stem": "Sync: single predicate check without loop (spurious bug). Mechanism is:",
+   "options": [
+    "Mutex critical section (RAII)",
+    "Deadlock (circular wait)",
+    "Lock-free atomic exchange",
+    "Condition-variable handshake"
+   ],
+   "correct": 2,
+   "explanation": "Atomics publish/exchange lock-free (counters, flags, SPSC slots).",
+   "whyWrong": [
+    "CV waits need unique_lock ownership.",
+    "Consistent order breaks cycles.",
+    "Predicate loops handle spurious wakeups."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-020",
+   "stem": "Sync: CV wait_for with predicate loop. Mechanism is:",
+   "options": [
+    "Deadlock (circular wait)",
+    "Lock-free atomic exchange",
+    "Mutex critical section (RAII)",
+    "Condition-variable handshake"
+   ],
+   "correct": 0,
+   "explanation": "Inconsistent ordering or waiting while holding needed locks deadlocks.",
+   "whyWrong": [
+    "Atomics do not guard compound state.",
+    "CV waits need unique_lock ownership.",
+    "Predicate loops handle spurious wakeups."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-021",
+   "stem": "Lifecycle: worker.join() after completion. Outcome is:",
+   "options": [
+    "Deadlock (join cycle/self-join)",
+    "Terminate (joinable destroyed)",
+    "Detached (unmanaged)",
+    "Joined cleanly"
+   ],
+   "correct": 3,
+   "explanation": "join()/jthread dtor synchronizes completion deterministically.",
+   "whyWrong": [
+    "Join graph must be acyclic.",
+    "Joinable destruction is fatal.",
+    "Detached captures dangle after scope."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-022",
+   "stem": "Lifecycle: detach capturing stack refs by reference. Outcome is:",
+   "options": [
+    "Terminate (joinable destroyed)",
+    "Joined cleanly",
+    "Detached (unmanaged)",
+    "Deadlock (join cycle/self-join)"
+   ],
+   "correct": 2,
+   "explanation": "detach() surrenders control; thread runs unmanaged (UAF risks).",
+   "whyWrong": [
+    "Joinable destruction is fatal.",
+    "Exactly-once join/detach required.",
+    "Join graph must be acyclic."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-023",
+   "stem": "Lifecycle: thread object destroyed while joinable. Outcome is:",
+   "options": [
+    "Terminate (joinable destroyed)",
+    "Detached (unmanaged)",
+    "Deadlock (join cycle/self-join)",
+    "Joined cleanly"
+   ],
+   "correct": 0,
+   "explanation": "Destroying a joinable std::thread terminates.",
+   "whyWrong": [
+    "Detached captures dangle after scope.",
+    "Join graph must be acyclic.",
+    "Exactly-once join/detach required."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-024",
+   "stem": "Lifecycle: thread joining itself. Outcome is:",
+   "options": [
+    "Terminate (joinable destroyed)",
+    "Detached (unmanaged)",
+    "Joined cleanly",
+    "Deadlock (join cycle/self-join)"
+   ],
+   "correct": 3,
+   "explanation": "Join cycles or self-join deadlock forever.",
+   "whyWrong": [
+    "Joinable destruction is fatal.",
+    "Detached captures dangle after scope.",
+    "Exactly-once join/detach required."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-025",
+   "stem": "Lifecycle: jthread auto-join at scope exit. Outcome is:",
+   "options": [
+    "Joined cleanly",
+    "Detached (unmanaged)",
+    "Deadlock (join cycle/self-join)",
+    "Terminate (joinable destroyed)"
+   ],
+   "correct": 0,
+   "explanation": "join()/jthread dtor synchronizes completion deterministically.",
+   "whyWrong": [
+    "Detached captures dangle after scope.",
+    "Join graph must be acyclic.",
+    "Joinable destruction is fatal."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-026",
+   "stem": "Lifecycle: detached thread capturing by value (owning). Outcome is:",
+   "options": [
+    "Detached (unmanaged)",
+    "Joined cleanly",
+    "Deadlock (join cycle/self-join)",
+    "Terminate (joinable destroyed)"
+   ],
+   "correct": 0,
+   "explanation": "detach() surrenders control; thread runs unmanaged (UAF risks).",
+   "whyWrong": [
+    "Exactly-once join/detach required.",
+    "Join graph must be acyclic.",
+    "Joinable destruction is fatal."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-027",
+   "stem": "Lifecycle: destroyed after successful join (non-joinable). Outcome is:",
+   "options": [
+    "Deadlock (join cycle/self-join)",
+    "Terminate (joinable destroyed)",
+    "Joined cleanly",
+    "Detached (unmanaged)"
+   ],
+   "correct": 1,
+   "explanation": "Destroying a joinable std::thread terminates.",
+   "whyWrong": [
+    "Join graph must be acyclic.",
+    "Exactly-once join/detach required.",
+    "Detached captures dangle after scope."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-028",
+   "stem": "Lifecycle: two threads each joining the other. Outcome is:",
+   "options": [
+    "Detached (unmanaged)",
+    "Deadlock (join cycle/self-join)",
+    "Joined cleanly",
+    "Terminate (joinable destroyed)"
+   ],
+   "correct": 1,
+   "explanation": "Join cycles or self-join deadlock forever.",
+   "whyWrong": [
+    "Detached captures dangle after scope.",
+    "Exactly-once join/detach required.",
+    "Joinable destruction is fatal."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-029",
+   "stem": "Lifecycle: async future dtor blocking (async policy). Outcome is:",
+   "options": [
+    "Terminate (joinable destroyed)",
+    "Joined cleanly",
+    "Deadlock (join cycle/self-join)",
+    "Detached (unmanaged)"
+   ],
+   "correct": 1,
+   "explanation": "join()/jthread dtor synchronizes completion deterministically.",
+   "whyWrong": [
+    "Joinable destruction is fatal.",
+    "Join graph must be acyclic.",
+    "Detached captures dangle after scope."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-030",
+   "stem": "Lifecycle: detached logger with shared ownership. Outcome is:",
+   "options": [
+    "Deadlock (join cycle/self-join)",
+    "Terminate (joinable destroyed)",
+    "Detached (unmanaged)",
+    "Joined cleanly"
+   ],
+   "correct": 2,
+   "explanation": "detach() surrenders control; thread runs unmanaged (UAF risks).",
+   "whyWrong": [
+    "Join graph must be acyclic.",
+    "Joinable destruction is fatal.",
+    "Exactly-once join/detach required."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-031",
+   "stem": "Lifecycle: premature thread-object destruction (terminate). Outcome is:",
+   "options": [
+    "Terminate (joinable destroyed)",
+    "Deadlock (join cycle/self-join)",
+    "Detached (unmanaged)",
+    "Joined cleanly"
+   ],
+   "correct": 0,
+   "explanation": "Destroying a joinable std::thread terminates.",
+   "whyWrong": [
+    "Join graph must be acyclic.",
+    "Detached captures dangle after scope.",
+    "Exactly-once join/detach required."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-032",
+   "stem": "Lifecycle: join() twice (throws system_error - lifecycle error family). Outcome is:",
+   "options": [
+    "Joined cleanly",
+    "Terminate (joinable destroyed)",
+    "Detached (unmanaged)",
+    "Deadlock (join cycle/self-join)"
+   ],
+   "correct": 3,
+   "explanation": "Join cycles or self-join deadlock forever.",
+   "whyWrong": [
+    "Exactly-once join/detach required.",
+    "Joinable destruction is fatal.",
+    "Detached captures dangle after scope."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-033",
+   "stem": "Future: promise set_value then future.get(). Semantics are:",
+   "options": [
+    "Value delivered via get()",
+    "Deferred execution (lazy on get)",
+    "Broken promise / future_error",
+    "Exception transported via future"
+   ],
+   "correct": 0,
+   "explanation": "get() returns the set value exactly once.",
+   "whyWrong": [
+    "Deferred dtor does not block-run like async.",
+    "Always satisfy promises.",
+    "async unspecified policy may defer."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-034",
+   "stem": "Future: worker throws, set_exception, get rethrows. Semantics are:",
+   "options": [
+    "Exception transported via future",
+    "Deferred execution (lazy on get)",
+    "Broken promise / future_error",
+    "Value delivered via get()"
+   ],
+   "correct": 0,
+   "explanation": "set_exception transports the thrown exception to get().",
+   "whyWrong": [
+    "Deferred dtor does not block-run like async.",
+    "Always satisfy promises.",
+    "Single-consumption get()."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-035",
+   "stem": "Future: async(launch::deferred) task runs at get() on caller. Semantics are:",
+   "options": [
+    "Broken promise / future_error",
+    "Deferred execution (lazy on get)",
+    "Value delivered via get()",
+    "Exception transported via future"
+   ],
+   "correct": 1,
+   "explanation": "launch::deferred runs the task lazily on the getting thread.",
+   "whyWrong": [
+    "Always satisfy promises.",
+    "Single-consumption get().",
+    "async unspecified policy may defer."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-036",
+   "stem": "Future: promise destroyed without set_value. Semantics are:",
+   "options": [
+    "Deferred execution (lazy on get)",
+    "Exception transported via future",
+    "Value delivered via get()",
+    "Broken promise / future_error"
+   ],
+   "correct": 3,
+   "explanation": "Unset promise destruction makes get() throw broken_promise.",
+   "whyWrong": [
+    "Deferred dtor does not block-run like async.",
+    "async unspecified policy may defer.",
+    "Single-consumption get()."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-037",
+   "stem": "Future: packaged_task invoked, future.get() returns result. Semantics are:",
+   "options": [
+    "Value delivered via get()",
+    "Broken promise / future_error",
+    "Exception transported via future",
+    "Deferred execution (lazy on get)"
+   ],
+   "correct": 0,
+   "explanation": "get() returns the set value exactly once.",
+   "whyWrong": [
+    "Always satisfy promises.",
+    "async unspecified policy may defer.",
+    "Deferred dtor does not block-run like async."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-038",
+   "stem": "Future: exception_ptr ferried via promise. Semantics are:",
+   "options": [
+    "Value delivered via get()",
+    "Deferred execution (lazy on get)",
+    "Exception transported via future",
+    "Broken promise / future_error"
+   ],
+   "correct": 2,
+   "explanation": "set_exception transports the thrown exception to get().",
+   "whyWrong": [
+    "Single-consumption get().",
+    "Deferred dtor does not block-run like async.",
+    "Always satisfy promises."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-039",
+   "stem": "Future: std::async without policy choosing deferred (lazy). Semantics are:",
+   "options": [
+    "Broken promise / future_error",
+    "Deferred execution (lazy on get)",
+    "Exception transported via future",
+    "Value delivered via get()"
+   ],
+   "correct": 1,
+   "explanation": "launch::deferred runs the task lazily on the getting thread.",
+   "whyWrong": [
+    "Always satisfy promises.",
+    "async unspecified policy may defer.",
+    "Single-consumption get()."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-040",
+   "stem": "Future: future_error on double set_value (closest: broken-promise family error). Semantics are:",
+   "options": [
+    "Exception transported via future",
+    "Deferred execution (lazy on get)",
+    "Broken promise / future_error",
+    "Value delivered via get()"
+   ],
+   "correct": 2,
+   "explanation": "Unset promise destruction makes get() throw broken_promise.",
+   "whyWrong": [
+    "async unspecified policy may defer.",
+    "Deferred dtor does not block-run like async.",
+    "Single-consumption get()."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-041",
+   "stem": "Future: shared_future multiple get() copies (value family). Semantics are:",
+   "options": [
+    "Deferred execution (lazy on get)",
+    "Value delivered via get()",
+    "Exception transported via future",
+    "Broken promise / future_error"
+   ],
+   "correct": 1,
+   "explanation": "get() returns the set value exactly once.",
+   "whyWrong": [
+    "Deferred dtor does not block-run like async.",
+    "async unspecified policy may defer.",
+    "Always satisfy promises."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-042",
+   "stem": "Future: wait_for timeout returns status without consuming. Semantics are:",
+   "options": [
+    "Exception transported via future",
+    "Value delivered via get()",
+    "Deferred execution (lazy on get)",
+    "Broken promise / future_error"
+   ],
+   "correct": 0,
+   "explanation": "set_exception transports the thrown exception to get().",
+   "whyWrong": [
+    "Single-consumption get().",
+    "Deferred dtor does not block-run like async.",
+    "Always satisfy promises."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-043",
+   "stem": "Future: broken promise from abandoned packaged_task. Semantics are:",
+   "options": [
+    "Value delivered via get()",
+    "Exception transported via future",
+    "Deferred execution (lazy on get)",
+    "Broken promise / future_error"
+   ],
+   "correct": 2,
+   "explanation": "launch::deferred runs the task lazily on the getting thread.",
+   "whyWrong": [
+    "Single-consumption get().",
+    "async unspecified policy may defer.",
+    "Always satisfy promises."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-044",
+   "stem": "Future: deferred task executed during get() call. Semantics are:",
+   "options": [
+    "Broken promise / future_error",
+    "Deferred execution (lazy on get)",
+    "Exception transported via future",
+    "Value delivered via get()"
+   ],
+   "correct": 0,
+   "explanation": "Unset promise destruction makes get() throw broken_promise.",
+   "whyWrong": [
+    "Deferred dtor does not block-run like async.",
+    "async unspecified policy may defer.",
+    "Single-consumption get()."
+   ],
+   "difficulty": "hard",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-045",
+   "stem": "lock_guard cannot be used with condition_variable wait directly.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-046",
+   "stem": "unique_lock supports deferred locking and unlocking for CVs.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-047",
+   "stem": "condition_variable allows spurious wakeups.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-048",
+   "stem": "wait with predicate is the correct CV idiom.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-049",
+   "stem": "scoped_lock acquires multiple mutexes deadlock-free.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-050",
+   "stem": "Inconsistent lock ordering can deadlock.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-051",
+   "stem": "Destroying a joinable thread calls terminate.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-052",
+   "stem": "std::thread destructor detaches joinable threads automatically.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-053",
+   "stem": "jthread joins automatically in its destructor (C++20).",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-054",
+   "stem": "Detached threads capture by value automatically.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "Specified rules govern here.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-055",
+   "stem": "future::get() may be called any number of times.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-056",
+   "stem": "A promise destroyed unset yields broken_promise at get().",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-057",
+   "stem": "launch::deferred may run on the calling thread at get().",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-058",
+   "stem": "launch::async guarantees execution on a new thread.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-059",
+   "stem": "Unspecified async policy may choose deferred.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-060",
+   "stem": "packaged_task transports exceptions through future.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-061",
+   "stem": "std::barrier (C++20) synchronizes phases with completion callbacks.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-062",
+   "stem": "std::latch counts down once (one-shot).",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-063",
+   "stem": "mutexes are not recursive by default (std::recursive_mutex is).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-064",
+   "stem": "Locking a non-recursive mutex twice from the same thread deadlocks.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-065",
+   "stem": "try_lock avoids blocking (false on contention).",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-066",
+   "stem": "CV notify without setting the predicate is a missed-wakeup bug pattern.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-067",
+   "stem": "Spurious wakeups are OS bugs.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-068",
+   "stem": "notify_one must necessarily be called with the lock held.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-069",
+   "stem": "RAII locks release during exception unwinding.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-070",
+   "stem": "std::thread cancellation is cooperative only.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-071",
+   "stem": "Detached threads are joined at program exit automatically.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-072",
+   "stem": "hardware_concurrency is a hint and may return 0.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-073",
+   "stem": "sleep_for yields briefly (not a synchronization primitive).",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-074",
+   "stem": "Busy-waiting on a plain bool flag is a data race (UB).",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-075",
+   "stem": "shared_mutex allows concurrent shared (reader) locks.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-076",
+   "stem": "call_once guarantees exactly-once thread-safe initialization.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-077",
+   "stem": "Setting promise value twice throws future_error.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-078",
+   "stem": "future::wait_for timeout is non-throwing (returns status).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-079",
+   "stem": "barrier arrive_and_wait is phase-synchronous.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-080",
+   "stem": "latch reaching zero releases all waiters permanently.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-081",
+   "stem": "unique_lock with defer_lock does not lock until lock() is called.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-082",
+   "stem": "lock_guard locks immediately at construction.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-083",
+   "stem": "std::async future destructor blocks for async-launched tasks.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-084",
+   "stem": "Deferred future destruction runs the task synchronously (like async).",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-085",
+   "stem": "unique_lock owns the mutex and unlocks in its destructor.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-086",
+   "stem": "lock_guard can be unlocked manually midway.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-087",
+   "stem": "condition_variable::wait requires a unique_lock (movable).",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-088",
+   "stem": "notify_one wakes at least one waiter (if any).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-089",
+   "stem": "Lost wakeup occurs when notify fires before wait with predicate false - avoided by predicate state under mutex.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-090",
+   "stem": "scoped_lock with std::adopt_lock does not lock.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-091",
+   "stem": "std::recursive_mutex allows same-thread relocking.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-092",
+   "stem": "std::timed_mutex try_lock_for supports timeouts.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-093",
+   "stem": "std::jthread requests stop via stop_token (cooperative).",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-094",
+   "stem": "Detaching a thread still requires the thread object to be non-joinable afterward.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-095",
+   "stem": "Hardware concurrency is a precise core count guarantee.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-096",
+   "stem": "Busy-wait spinning on atomics can starve SMT siblings (resource contention).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-097",
+   "stem": "barrier completion function runs on one thread per phase.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-098",
+   "stem": "latch::arrive_and_wait decrements and waits for zero.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-099",
+   "stem": "promise::set_exception satisfies the future with an error.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  },
+  {
+   "id": "t11-100",
+   "stem": "shared_future::get can be called repeatedly (shared state).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t11",
+   "topicName": "Threads and Shared Data"
+  }
+ ]
+}

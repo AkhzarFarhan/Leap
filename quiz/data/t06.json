@@ -1,0 +1,2007 @@
+{
+ "topic": "t06",
+ "name": "Move Semantics",
+ "description": "Value categories, Rule of 0/3/5, noexcept moves, forwarding",
+ "questions": [
+  {
+   "id": "t06-001",
+   "stem": "Operation: v2 = std::move(v1) vector move-assign. Semantics are:",
+   "options": [
+    "Move (source left valid-unspecified)",
+    "Elision (no copy/move at all)",
+    "Copy (source unchanged)",
+    "UB / ill-formed"
+   ],
+   "correct": 0,
+   "explanation": "Move construction/assignment transfers resources; source remains valid but unspecified.",
+   "whyWrong": [
+    "Elision eliminates the temporary entirely - no operation runs.",
+    "Moves are not observations - the source is consumed.",
+    "Legal moves/copies are well-defined."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-002",
+   "stem": "Operation: v2 = v1 vector copy-assign. Semantics are:",
+   "options": [
+    "UB / ill-formed",
+    "Elision (no copy/move at all)",
+    "Copy (source unchanged)",
+    "Move (source left valid-unspecified)"
+   ],
+   "correct": 2,
+   "explanation": "Copying duplicates resources; the source is untouched.",
+   "whyWrong": [
+    "Legal moves/copies are well-defined.",
+    "Elision eliminates the temporary entirely - no operation runs.",
+    "Copies leave the source intact - opposite of move semantics."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-003",
+   "stem": "Operation: Widget w = make_widget() prvalue-init. Semantics are:",
+   "options": [
+    "Elision (no copy/move at all)",
+    "Copy (source unchanged)",
+    "Move (source left valid-unspecified)",
+    "UB / ill-formed"
+   ],
+   "correct": 0,
+   "explanation": "Guaranteed prvalue elision (C++17) constructs directly in the destination.",
+   "whyWrong": [
+    "Moves are not observations - the source is consumed.",
+    "Copies leave the source intact - opposite of move semantics.",
+    "Legal moves/copies are well-defined."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-004",
+   "stem": "Operation: copying unique_ptr without std::move. Semantics are:",
+   "options": [
+    "Elision (no copy/move at all)",
+    "Copy (source unchanged)",
+    "UB / ill-formed",
+    "Move (source left valid-unspecified)"
+   ],
+   "correct": 2,
+   "explanation": "Ill-formed moves/copies (deleted ops, category misuse) are compile/runtime UB.",
+   "whyWrong": [
+    "Elision eliminates the temporary entirely - no operation runs.",
+    "Moves are not observations - the source is consumed.",
+    "Copies leave the source intact - opposite of move semantics."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-005",
+   "stem": "Operation: move-construct Widget from a named local via std::move. Semantics are:",
+   "options": [
+    "UB / ill-formed",
+    "Elision (no copy/move at all)",
+    "Move (source left valid-unspecified)",
+    "Copy (source unchanged)"
+   ],
+   "correct": 2,
+   "explanation": "Move construction/assignment transfers resources; source remains valid but unspecified.",
+   "whyWrong": [
+    "Legal moves/copies are well-defined.",
+    "Elision eliminates the temporary entirely - no operation runs.",
+    "Moves are not observations - the source is consumed."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-006",
+   "stem": "Operation: copy-construct Widget from a named lvalue. Semantics are:",
+   "options": [
+    "Copy (source unchanged)",
+    "UB / ill-formed",
+    "Elision (no copy/move at all)",
+    "Move (source left valid-unspecified)"
+   ],
+   "correct": 0,
+   "explanation": "Copying duplicates resources; the source is untouched.",
+   "whyWrong": [
+    "Legal moves/copies are well-defined.",
+    "Elision eliminates the temporary entirely - no operation runs.",
+    "Copies leave the source intact - opposite of move semantics."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-007",
+   "stem": "Operation: return make_widget() by value (prvalue return). Semantics are:",
+   "options": [
+    "UB / ill-formed",
+    "Copy (source unchanged)",
+    "Elision (no copy/move at all)",
+    "Move (source left valid-unspecified)"
+   ],
+   "correct": 2,
+   "explanation": "Guaranteed prvalue elision (C++17) constructs directly in the destination.",
+   "whyWrong": [
+    "Legal moves/copies are well-defined.",
+    "Moves are not observations - the source is consumed.",
+    "Copies leave the source intact - opposite of move semantics."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-008",
+   "stem": "Operation: Widget&& r = named_lvalue_widget (no cast). Semantics are:",
+   "options": [
+    "UB / ill-formed",
+    "Elision (no copy/move at all)",
+    "Copy (source unchanged)",
+    "Move (source left valid-unspecified)"
+   ],
+   "correct": 0,
+   "explanation": "Ill-formed moves/copies (deleted ops, category misuse) are compile/runtime UB.",
+   "whyWrong": [
+    "Elision eliminates the temporary entirely - no operation runs.",
+    "Moves are not observations - the source is consumed.",
+    "Copies leave the source intact - opposite of move semantics."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-009",
+   "stem": "Operation: std::move(w) sinked into vector via emplace_back(std::move(w)). Semantics are:",
+   "options": [
+    "Elision (no copy/move at all)",
+    "Move (source left valid-unspecified)",
+    "Copy (source unchanged)",
+    "UB / ill-formed"
+   ],
+   "correct": 1,
+   "explanation": "Move construction/assignment transfers resources; source remains valid but unspecified.",
+   "whyWrong": [
+    "Elision eliminates the temporary entirely - no operation runs.",
+    "Moves are not observations - the source is consumed.",
+    "Legal moves/copies are well-defined."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-010",
+   "stem": "Operation: by-value sink parameter taking an lvalue (copy-in). Semantics are:",
+   "options": [
+    "Move (source left valid-unspecified)",
+    "UB / ill-formed",
+    "Elision (no copy/move at all)",
+    "Copy (source unchanged)"
+   ],
+   "correct": 3,
+   "explanation": "Copying duplicates resources; the source is untouched.",
+   "whyWrong": [
+    "Copies leave the source intact - opposite of move semantics.",
+    "Legal moves/copies are well-defined.",
+    "Elision eliminates the temporary entirely - no operation runs."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-011",
+   "stem": "Operation: Widget w{make_widget()} prvalue list-init. Semantics are:",
+   "options": [
+    "UB / ill-formed",
+    "Copy (source unchanged)",
+    "Elision (no copy/move at all)",
+    "Move (source left valid-unspecified)"
+   ],
+   "correct": 2,
+   "explanation": "Guaranteed prvalue elision (C++17) constructs directly in the destination.",
+   "whyWrong": [
+    "Legal moves/copies are well-defined.",
+    "Moves are not observations - the source is consumed.",
+    "Copies leave the source intact - opposite of move semantics."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-012",
+   "stem": "Operation: moved-from vector read as if elements intact. Semantics are:",
+   "options": [
+    "Elision (no copy/move at all)",
+    "UB / ill-formed",
+    "Copy (source unchanged)",
+    "Move (source left valid-unspecified)"
+   ],
+   "correct": 1,
+   "explanation": "Ill-formed moves/copies (deleted ops, category misuse) are compile/runtime UB.",
+   "whyWrong": [
+    "Elision eliminates the temporary entirely - no operation runs.",
+    "Moves are not observations - the source is consumed.",
+    "Copies leave the source intact - opposite of move semantics."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-013",
+   "stem": "Guarantee: class with noexcept move ctor, memberwise moves. Classification:",
+   "options": [
+    "Throwing move: valid, growth falls back to copy",
+    "Copy-only (no move declared): implicit moves suppressed",
+    "noexcept move: strong + vector-growth moves",
+    "Deleted move: compile-time (move-only misuse guarded)"
+   ],
+   "correct": 2,
+   "explanation": "A noexcept move ctor/assign lets strong-guarantee containers move during growth/reallocation.",
+   "whyWrong": [
+    "Copy fallback preserves correctness, just slower.",
+    "Suppressed moves are legal - they just do not move.",
+    "Deleted moves are a feature (move-only types), not a bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-014",
+   "stem": "Guarantee: class with throwing move ctor used during vector growth. Classification:",
+   "options": [
+    "Copy-only (no move declared): implicit moves suppressed",
+    "Throwing move: valid, growth falls back to copy",
+    "Deleted move: compile-time (move-only misuse guarded)",
+    "noexcept move: strong + vector-growth moves"
+   ],
+   "correct": 1,
+   "explanation": "A potentially-throwing move is usable directly but containers may copy instead to preserve guarantees.",
+   "whyWrong": [
+    "Suppressed moves are legal - they just do not move.",
+    "Deleted moves are a feature (move-only types), not a bug.",
+    "Throwing moves never terminate (unless through noexcept scope)."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-015",
+   "stem": "Guarantee: class declaring copy-ctor but no move-ctor (Rule of 3 without 5). Classification:",
+   "options": [
+    "Deleted move: compile-time (move-only misuse guarded)",
+    "noexcept move: strong + vector-growth moves",
+    "Throwing move: valid, growth falls back to copy",
+    "Copy-only (no move declared): implicit moves suppressed"
+   ],
+   "correct": 3,
+   "explanation": "Declaring a copy operation (or dtor) suppresses implicit move generation - copies happen instead.",
+   "whyWrong": [
+    "Deleted moves are a feature (move-only types), not a bug.",
+    "Throwing moves never terminate (unless through noexcept scope).",
+    "Copy fallback preserves correctness, just slower."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-016",
+   "stem": "Guarantee: class with = delete move operations (sealed). Classification:",
+   "options": [
+    "noexcept move: strong + vector-growth moves",
+    "Deleted move: compile-time (move-only misuse guarded)",
+    "Throwing move: valid, growth falls back to copy",
+    "Copy-only (no move declared): implicit moves suppressed"
+   ],
+   "correct": 1,
+   "explanation": "=delete'd moves make accidental category loss a compile error (move-only types by design).",
+   "whyWrong": [
+    "Throwing moves never terminate (unless through noexcept scope).",
+    "Copy fallback preserves correctness, just slower.",
+    "Suppressed moves are legal - they just do not move."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-017",
+   "stem": "Guarantee: noexcept move-assign member swap. Classification:",
+   "options": [
+    "Deleted move: compile-time (move-only misuse guarded)",
+    "noexcept move: strong + vector-growth moves",
+    "Throwing move: valid, growth falls back to copy",
+    "Copy-only (no move declared): implicit moves suppressed"
+   ],
+   "correct": 1,
+   "explanation": "A noexcept move ctor/assign lets strong-guarantee containers move during growth/reallocation.",
+   "whyWrong": [
+    "Deleted moves are a feature (move-only types), not a bug.",
+    "Copy fallback preserves correctness, just slower.",
+    "Suppressed moves are legal - they just do not move."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-018",
+   "stem": "Guarantee: user-declared destructor only, moves expected (implicitly suppressed -> copy). Classification:",
+   "options": [
+    "Throwing move: valid, growth falls back to copy",
+    "Deleted move: compile-time (move-only misuse guarded)",
+    "Copy-only (no move declared): implicit moves suppressed",
+    "noexcept move: strong + vector-growth moves"
+   ],
+   "correct": 0,
+   "explanation": "A potentially-throwing move is usable directly but containers may copy instead to preserve guarantees.",
+   "whyWrong": [
+    "Deleted moves are a feature (move-only types), not a bug.",
+    "Suppressed moves are legal - they just do not move.",
+    "Throwing moves never terminate (unless through noexcept scope)."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-019",
+   "stem": "Guarantee: unique_ptr: copy deleted, move defaulted (move-only value). Classification:",
+   "options": [
+    "Throwing move: valid, growth falls back to copy",
+    "Deleted move: compile-time (move-only misuse guarded)",
+    "Copy-only (no move declared): implicit moves suppressed",
+    "noexcept move: strong + vector-growth moves"
+   ],
+   "correct": 2,
+   "explanation": "Declaring a copy operation (or dtor) suppresses implicit move generation - copies happen instead.",
+   "whyWrong": [
+    "Copy fallback preserves correctness, just slower.",
+    "Deleted moves are a feature (move-only types), not a bug.",
+    "Throwing moves never terminate (unless through noexcept scope)."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-020",
+   "stem": "Guarantee: move ctor marked noexcept but a member move actually throws (user error). Classification:",
+   "options": [
+    "Deleted move: compile-time (move-only misuse guarded)",
+    "Copy-only (no move declared): implicit moves suppressed",
+    "noexcept move: strong + vector-growth moves",
+    "Throwing move: valid, growth falls back to copy"
+   ],
+   "correct": 0,
+   "explanation": "=delete'd moves make accidental category loss a compile error (move-only types by design).",
+   "whyWrong": [
+    "Suppressed moves are legal - they just do not move.",
+    "Throwing moves never terminate (unless through noexcept scope).",
+    "Copy fallback preserves correctness, just slower."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-021",
+   "stem": "Guarantee: noexcept move ctor used in std::swap-by-move. Classification:",
+   "options": [
+    "Throwing move: valid, growth falls back to copy",
+    "noexcept move: strong + vector-growth moves",
+    "Copy-only (no move declared): implicit moves suppressed",
+    "Deleted move: compile-time (move-only misuse guarded)"
+   ],
+   "correct": 1,
+   "explanation": "A noexcept move ctor/assign lets strong-guarantee containers move during growth/reallocation.",
+   "whyWrong": [
+    "Copy fallback preserves correctness, just slower.",
+    "Suppressed moves are legal - they just do not move.",
+    "Deleted moves are a feature (move-only types), not a bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-022",
+   "stem": "Guarantee: throwing move ctor in a hand-rolled container. Classification:",
+   "options": [
+    "Copy-only (no move declared): implicit moves suppressed",
+    "Throwing move: valid, growth falls back to copy",
+    "noexcept move: strong + vector-growth moves",
+    "Deleted move: compile-time (move-only misuse guarded)"
+   ],
+   "correct": 1,
+   "explanation": "A potentially-throwing move is usable directly but containers may copy instead to preserve guarantees.",
+   "whyWrong": [
+    "Suppressed moves are legal - they just do not move.",
+    "Throwing moves never terminate (unless through noexcept scope).",
+    "Deleted moves are a feature (move-only types), not a bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-023",
+   "stem": "Guarantee: class with only a user-declared copy-assign (moves suppressed). Classification:",
+   "options": [
+    "Throwing move: valid, growth falls back to copy",
+    "Copy-only (no move declared): implicit moves suppressed",
+    "noexcept move: strong + vector-growth moves",
+    "Deleted move: compile-time (move-only misuse guarded)"
+   ],
+   "correct": 1,
+   "explanation": "Declaring a copy operation (or dtor) suppresses implicit move generation - copies happen instead.",
+   "whyWrong": [
+    "Copy fallback preserves correctness, just slower.",
+    "Throwing moves never terminate (unless through noexcept scope).",
+    "Deleted moves are a feature (move-only types), not a bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-024",
+   "stem": "Guarantee: type with deleted move-assign but defaulted move-ctor. Classification:",
+   "options": [
+    "Throwing move: valid, growth falls back to copy",
+    "noexcept move: strong + vector-growth moves",
+    "Copy-only (no move declared): implicit moves suppressed",
+    "Deleted move: compile-time (move-only misuse guarded)"
+   ],
+   "correct": 3,
+   "explanation": "=delete'd moves make accidental category loss a compile error (move-only types by design).",
+   "whyWrong": [
+    "Copy fallback preserves correctness, just slower.",
+    "Throwing moves never terminate (unless through noexcept scope).",
+    "Suppressed moves are legal - they just do not move."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-025",
+   "stem": "Sink: setter stores arg into member (generic T arg). Best parameter form is:",
+   "options": [
+    "const T& (borrow, copy on store)",
+    "Dangling-prone reference return (never sink this way)",
+    "T&& move-only parameter",
+    "By-value sink (move into member)"
+   ],
+   "correct": 3,
+   "explanation": "By-value: copy-in for lvalues, move-in for rvalues, then move to member - optimal in both.",
+   "whyWrong": [
+    "const& still copies when the callee stores.",
+    "Parameter category and return category are different axes.",
+    "By-value dominates for storing sinks."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-026",
+   "stem": "Sink: read-only borrow for immediate use (no store). Best parameter form is:",
+   "options": [
+    "T&& move-only parameter",
+    "const T& (borrow, copy on store)",
+    "Dangling-prone reference return (never sink this way)",
+    "By-value sink (move into member)"
+   ],
+   "correct": 1,
+   "explanation": "const& borrows efficiently but a storing setter still copies once - fine when no store happens.",
+   "whyWrong": [
+    "By-value dominates for storing sinks.",
+    "Parameter category and return category are different axes.",
+    "T&& cannot accept lvalues at all."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-027",
+   "stem": "Sink: API accepting only expiring temporaries by design. Best parameter form is:",
+   "options": [
+    "Dangling-prone reference return (never sink this way)",
+    "const T& (borrow, copy on store)",
+    "By-value sink (move into member)",
+    "T&& move-only parameter"
+   ],
+   "correct": 3,
+   "explanation": "T&& requires rvalue args; lvalue callers cannot use it - restrictive.",
+   "whyWrong": [
+    "Parameter category and return category are different axes.",
+    "const& still copies when the callee stores.",
+    "T&& cannot accept lvalues at all."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-028",
+   "stem": "Sink: function returning reference to a member buffer. Best parameter form is:",
+   "options": [
+    "By-value sink (move into member)",
+    "Dangling-prone reference return (never sink this way)",
+    "T&& move-only parameter",
+    "const T& (borrow, copy on store)"
+   ],
+   "correct": 1,
+   "explanation": "& forms are the borrow/dangle axis, not sink parameters.",
+   "whyWrong": [
+    "T&& cannot accept lvalues at all.",
+    "By-value dominates for storing sinks.",
+    "const& still copies when the callee stores."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-029",
+   "stem": "Sink: ctor storing a string argument. Best parameter form is:",
+   "options": [
+    "T&& move-only parameter",
+    "const T& (borrow, copy on store)",
+    "Dangling-prone reference return (never sink this way)",
+    "By-value sink (move into member)"
+   ],
+   "correct": 3,
+   "explanation": "By-value: copy-in for lvalues, move-in for rvalues, then move to member - optimal in both.",
+   "whyWrong": [
+    "By-value dominates for storing sinks.",
+    "const& still copies when the callee stores.",
+    "Parameter category and return category are different axes."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-030",
+   "stem": "Sink: observer callback taking const T&. Best parameter form is:",
+   "options": [
+    "Dangling-prone reference return (never sink this way)",
+    "const T& (borrow, copy on store)",
+    "T&& move-only parameter",
+    "By-value sink (move into member)"
+   ],
+   "correct": 1,
+   "explanation": "const& borrows efficiently but a storing setter still copies once - fine when no store happens.",
+   "whyWrong": [
+    "Parameter category and return category are different axes.",
+    "By-value dominates for storing sinks.",
+    "T&& cannot accept lvalues at all."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-031",
+   "stem": "Sink: factory consuming a unique_ptr by move. Best parameter form is:",
+   "options": [
+    "const T& (borrow, copy on store)",
+    "T&& move-only parameter",
+    "By-value sink (move into member)",
+    "Dangling-prone reference return (never sink this way)"
+   ],
+   "correct": 1,
+   "explanation": "T&& requires rvalue args; lvalue callers cannot use it - restrictive.",
+   "whyWrong": [
+    "const& still copies when the callee stores.",
+    "T&& cannot accept lvalues at all.",
+    "Parameter category and return category are different axes."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-032",
+   "stem": "Sink: getter returning const T& to internal state. Best parameter form is:",
+   "options": [
+    "const T& (borrow, copy on store)",
+    "T&& move-only parameter",
+    "By-value sink (move into member)",
+    "Dangling-prone reference return (never sink this way)"
+   ],
+   "correct": 3,
+   "explanation": "& forms are the borrow/dangle axis, not sink parameters.",
+   "whyWrong": [
+    "const& still copies when the callee stores.",
+    "By-value dominates for storing sinks.",
+    "T&& cannot accept lvalues at all."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-033",
+   "stem": "Sink: by-value sink ctor with move-in member. Best parameter form is:",
+   "options": [
+    "Dangling-prone reference return (never sink this way)",
+    "T&& move-only parameter",
+    "const T& (borrow, copy on store)",
+    "By-value sink (move into member)"
+   ],
+   "correct": 3,
+   "explanation": "By-value: copy-in for lvalues, move-in for rvalues, then move to member - optimal in both.",
+   "whyWrong": [
+    "Parameter category and return category are different axes.",
+    "By-value dominates for storing sinks.",
+    "const& still copies when the callee stores."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-034",
+   "stem": "Sink: borrow-and-process without retention. Best parameter form is:",
+   "options": [
+    "By-value sink (move into member)",
+    "const T& (borrow, copy on store)",
+    "Dangling-prone reference return (never sink this way)",
+    "T&& move-only parameter"
+   ],
+   "correct": 1,
+   "explanation": "const& borrows efficiently but a storing setter still copies once - fine when no store happens.",
+   "whyWrong": [
+    "T&& cannot accept lvalues at all.",
+    "Parameter category and return category are different axes.",
+    "By-value dominates for storing sinks."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-035",
+   "stem": "Sink: consume-once T&& API (documented). Best parameter form is:",
+   "options": [
+    "T&& move-only parameter",
+    "By-value sink (move into member)",
+    "const T& (borrow, copy on store)",
+    "Dangling-prone reference return (never sink this way)"
+   ],
+   "correct": 0,
+   "explanation": "T&& requires rvalue args; lvalue callers cannot use it - restrictive.",
+   "whyWrong": [
+    "T&& cannot accept lvalues at all.",
+    "const& still copies when the callee stores.",
+    "Parameter category and return category are different axes."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-036",
+   "stem": "Sink: returning ref to a local-derived member (dangle). Best parameter form is:",
+   "options": [
+    "By-value sink (move into member)",
+    "Dangling-prone reference return (never sink this way)",
+    "const T& (borrow, copy on store)",
+    "T&& move-only parameter"
+   ],
+   "correct": 1,
+   "explanation": "& forms are the borrow/dangle axis, not sink parameters.",
+   "whyWrong": [
+    "T&& cannot accept lvalues at all.",
+    "const& still copies when the callee stores.",
+    "By-value dominates for storing sinks."
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-037",
+   "stem": "Elision: Widget w = make_widget(); prvalue-init. Construct/copy/move count is:",
+   "options": [
+    "Zero (guaranteed prvalue elision)",
+    "Exactly one move (named local returned via move)",
+    "Exactly one copy (value semantics forced copy)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)"
+   ],
+   "correct": 0,
+   "explanation": "C++17 guarantees prvalue initialization materializes directly in the target: no copy/move operation exists.",
+   "whyWrong": [
+    "std::move on return defeats elision eligibility.",
+    "Value returns are safe regardless of elision luck.",
+    "Guaranteed elision applies to prvalues, not named locals."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-038",
+   "stem": "Elision: Widget make() { Widget local; return local; }. Construct/copy/move count is:",
+   "options": [
+    "Exactly one move (named local returned via move)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Exactly one copy (value semantics forced copy)",
+    "Zero (guaranteed prvalue elision)"
+   ],
+   "correct": 1,
+   "explanation": "Named-return elision (NRVO) is an allowed optimization: implementations may elide or move-construct - 0 or 1 moves.",
+   "whyWrong": [
+    "std::move on return defeats elision eligibility.",
+    "Value returns are safe regardless of elision luck.",
+    "NRVO is never guaranteed - counting on it is a bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-039",
+   "stem": "Elision: Widget make() { Widget local; return std::move(local); }. Construct/copy/move count is:",
+   "options": [
+    "Exactly one copy (value semantics forced copy)",
+    "Zero (guaranteed prvalue elision)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Exactly one move (named local returned via move)"
+   ],
+   "correct": 3,
+   "explanation": "return std::move(local) forces an xvalue return: move-construction into the result (NRVO pessimization).",
+   "whyWrong": [
+    "Value returns are safe regardless of elision luck.",
+    "NRVO is never guaranteed - counting on it is a bug.",
+    "Guaranteed elision applies to prvalues, not named locals."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-040",
+   "stem": "Elision: Widget f() { return external_widget_lvalue; }. Construct/copy/move count is:",
+   "options": [
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Exactly one copy (value semantics forced copy)",
+    "Zero (guaranteed prvalue elision)",
+    "Exactly one move (named local returned via move)"
+   ],
+   "correct": 1,
+   "explanation": "Returning an lvalue expression that cannot elide (e.g. member access) copy/move-constructs per category - value semantics with one operation.",
+   "whyWrong": [
+    "Guaranteed elision applies to prvalues, not named locals.",
+    "NRVO is never guaranteed - counting on it is a bug.",
+    "std::move on return defeats elision eligibility."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-041",
+   "stem": "Elision: return make_widget(); in Widget g() prvalue return. Construct/copy/move count is:",
+   "options": [
+    "Zero (guaranteed prvalue elision)",
+    "Exactly one copy (value semantics forced copy)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Exactly one move (named local returned via move)"
+   ],
+   "correct": 0,
+   "explanation": "C++17 guarantees prvalue initialization materializes directly in the target: no copy/move operation exists.",
+   "whyWrong": [
+    "Value returns are safe regardless of elision luck.",
+    "Guaranteed elision applies to prvalues, not named locals.",
+    "std::move on return defeats elision eligibility."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-042",
+   "stem": "Elision: return this->member_ by value from accessor (lvalue). Construct/copy/move count is:",
+   "options": [
+    "Exactly one copy (value semantics forced copy)",
+    "Exactly one move (named local returned via move)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Zero (guaranteed prvalue elision)"
+   ],
+   "correct": 2,
+   "explanation": "Named-return elision (NRVO) is an allowed optimization: implementations may elide or move-construct - 0 or 1 moves.",
+   "whyWrong": [
+    "Value returns are safe regardless of elision luck.",
+    "std::move on return defeats elision eligibility.",
+    "NRVO is never guaranteed - counting on it is a bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-043",
+   "stem": "Elision: fwd returns std::forward<Widget>(x) with rvalue x. Construct/copy/move count is:",
+   "options": [
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Zero (guaranteed prvalue elision)",
+    "Exactly one move (named local returned via move)",
+    "Exactly one copy (value semantics forced copy)"
+   ],
+   "correct": 2,
+   "explanation": "return std::move(local) forces an xvalue return: move-construction into the result (NRVO pessimization).",
+   "whyWrong": [
+    "Guaranteed elision applies to prvalues, not named locals.",
+    "NRVO is never guaranteed - counting on it is a bug.",
+    "Value returns are safe regardless of elision luck."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-044",
+   "stem": "Elision: sinked lvalue forcing copy-in. Construct/copy/move count is:",
+   "options": [
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Exactly one copy (value semantics forced copy)",
+    "Exactly one move (named local returned via move)",
+    "Zero (guaranteed prvalue elision)"
+   ],
+   "correct": 1,
+   "explanation": "Returning an lvalue expression that cannot elide (e.g. member access) copy/move-constructs per category - value semantics with one operation.",
+   "whyWrong": [
+    "Guaranteed elision applies to prvalues, not named locals.",
+    "std::move on return defeats elision eligibility.",
+    "NRVO is never guaranteed - counting on it is a bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-045",
+   "stem": "Elision: Widget w{make_widget()} prvalue list-init. Construct/copy/move count is:",
+   "options": [
+    "Exactly one copy (value semantics forced copy)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Exactly one move (named local returned via move)",
+    "Zero (guaranteed prvalue elision)"
+   ],
+   "correct": 3,
+   "explanation": "C++17 guarantees prvalue initialization materializes directly in the target: no copy/move operation exists.",
+   "whyWrong": [
+    "Value returns are safe regardless of elision luck.",
+    "Guaranteed elision applies to prvalues, not named locals.",
+    "std::move on return defeats elision eligibility."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-046",
+   "stem": "Elision: named return in recursive branch (NRVO unreliable). Construct/copy/move count is:",
+   "options": [
+    "Zero (guaranteed prvalue elision)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Exactly one move (named local returned via move)",
+    "Exactly one copy (value semantics forced copy)"
+   ],
+   "correct": 1,
+   "explanation": "Named-return elision (NRVO) is an allowed optimization: implementations may elide or move-construct - 0 or 1 moves.",
+   "whyWrong": [
+    "NRVO is never guaranteed - counting on it is a bug.",
+    "std::move on return defeats elision eligibility.",
+    "Value returns are safe regardless of elision luck."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-047",
+   "stem": "Elision: return static_cast<Widget&&>(local) explicit move. Construct/copy/move count is:",
+   "options": [
+    "Exactly one move (named local returned via move)",
+    "Exactly one copy (value semantics forced copy)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Zero (guaranteed prvalue elision)"
+   ],
+   "correct": 0,
+   "explanation": "return std::move(local) forces an xvalue return: move-construction into the result (NRVO pessimization).",
+   "whyWrong": [
+    "Value returns are safe regardless of elision luck.",
+    "Guaranteed elision applies to prvalues, not named locals.",
+    "NRVO is never guaranteed - counting on it is a bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-048",
+   "stem": "Elision: Widget copy = const_widget (const move degrades to copy). Construct/copy/move count is:",
+   "options": [
+    "Zero (guaranteed prvalue elision)",
+    "Zero-or-one-move (NRVO permitted, not guaranteed)",
+    "Exactly one copy (value semantics forced copy)",
+    "Exactly one move (named local returned via move)"
+   ],
+   "correct": 2,
+   "explanation": "Returning an lvalue expression that cannot elide (e.g. member access) copy/move-constructs per category - value semantics with one operation.",
+   "whyWrong": [
+    "NRVO is never guaranteed - counting on it is a bug.",
+    "Guaranteed elision applies to prvalues, not named locals.",
+    "std::move on return defeats elision eligibility."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-049",
+   "stem": "Rule: class { unique_ptr<X> p; string name; } no special members. Verdict is:",
+   "options": [
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 5 required (full ownership set)",
+    "Violation: partial set leaks/double-owns"
+   ],
+   "correct": 0,
+   "explanation": "Rule of 0: members own resources; no user-declared special members - compiler defaults are correct.",
+   "whyWrong": [
+    "Rule of 3 is incomplete without considering moves for your design.",
+    "Partial sets compile - they just misbehave.",
+    "Rule of 5 includes the Rule-of-3 trio."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-050",
+   "stem": "Rule: class with hand-written copy ctor/assign + dtor deep-copying a buffer. Verdict is:",
+   "options": [
+    "Rule of 5 required (full ownership set)",
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Violation: partial set leaks/double-owns"
+   ],
+   "correct": 1,
+   "explanation": "Rule of 3: user copy ctor/assign/dtor form a coherent trio (deep copy policy).",
+   "whyWrong": [
+    "Partial sets compile - they just misbehave.",
+    "Rule-of-0 classes declare NOTHING special.",
+    "Rule of 5 includes the Rule-of-3 trio."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-051",
+   "stem": "Rule: class with hand-written copy+move sets + dtor over a raw buffer. Verdict is:",
+   "options": [
+    "Violation: partial set leaks/double-owns",
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Rule of 5 required (full ownership set)"
+   ],
+   "correct": 3,
+   "explanation": "Rule of 5: adding self moves to the trio - each rule's members must agree.",
+   "whyWrong": [
+    "Rule of 5 includes the Rule-of-3 trio.",
+    "Rule of 3 is incomplete without considering moves for your design.",
+    "Rule-of-0 classes declare NOTHING special."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-052",
+   "stem": "Rule: class with user dtor but implicit copies sharing a raw pointer. Verdict is:",
+   "options": [
+    "Rule of 5 required (full ownership set)",
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Violation: partial set leaks/double-owns"
+   ],
+   "correct": 3,
+   "explanation": "Partial declaration sets (e.g. dtor without copies) suppress moves and break ownership invariants.",
+   "whyWrong": [
+    "Partial sets compile - they just misbehave.",
+    "Rule of 3 is incomplete without considering moves for your design.",
+    "Rule-of-0 classes declare NOTHING special."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-053",
+   "stem": "Rule: class { vector<int> data; } defaults only. Verdict is:",
+   "options": [
+    "Violation: partial set leaks/double-owns",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Rule of 5 required (full ownership set)",
+    "Rule of 3 required (copy trio coherent)"
+   ],
+   "correct": 1,
+   "explanation": "Rule of 0: members own resources; no user-declared special members - compiler defaults are correct.",
+   "whyWrong": [
+    "Rule of 5 includes the Rule-of-3 trio.",
+    "Partial sets compile - they just misbehave.",
+    "Rule of 3 is incomplete without considering moves for your design."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-054",
+   "stem": "Rule: class owning FILE* with copy trio but defaulted moves (shallow). Verdict is:",
+   "options": [
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Rule of 5 required (full ownership set)",
+    "Violation: partial set leaks/double-owns"
+   ],
+   "correct": 0,
+   "explanation": "Rule of 3: user copy ctor/assign/dtor form a coherent trio (deep copy policy).",
+   "whyWrong": [
+    "Rule-of-0 classes declare NOTHING special.",
+    "Partial sets compile - they just misbehave.",
+    "Rule of 5 includes the Rule-of-3 trio."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-055",
+   "stem": "Rule: class with full hand-written Rule-of-5 over raw buffer. Verdict is:",
+   "options": [
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Violation: partial set leaks/double-owns",
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 5 required (full ownership set)"
+   ],
+   "correct": 3,
+   "explanation": "Rule of 5: adding self moves to the trio - each rule's members must agree.",
+   "whyWrong": [
+    "Rule-of-0 classes declare NOTHING special.",
+    "Rule of 5 includes the Rule-of-3 trio.",
+    "Rule of 3 is incomplete without considering moves for your design."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-056",
+   "stem": "Rule: class declaring only move-assign (copies suppressed implicitly? moves+dtor asymmetry). Verdict is:",
+   "options": [
+    "Rule of 5 required (full ownership set)",
+    "Violation: partial set leaks/double-owns",
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)"
+   ],
+   "correct": 1,
+   "explanation": "Partial declaration sets (e.g. dtor without copies) suppress moves and break ownership invariants.",
+   "whyWrong": [
+    "Partial sets compile - they just misbehave.",
+    "Rule of 3 is incomplete without considering moves for your design.",
+    "Rule-of-0 classes declare NOTHING special."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-057",
+   "stem": "Rule: Rule-of-0 wrapper over unique_ptr member. Verdict is:",
+   "options": [
+    "Rule of 5 required (full ownership set)",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Violation: partial set leaks/double-owns",
+    "Rule of 3 required (copy trio coherent)"
+   ],
+   "correct": 1,
+   "explanation": "Rule of 0: members own resources; no user-declared special members - compiler defaults are correct.",
+   "whyWrong": [
+    "Partial sets compile - they just misbehave.",
+    "Rule of 5 includes the Rule-of-3 trio.",
+    "Rule of 3 is incomplete without considering moves for your design."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-058",
+   "stem": "Rule: copy-assign only (copy-ctor implicit? trio incomplete). Verdict is:",
+   "options": [
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 5 required (full ownership set)",
+    "Violation: partial set leaks/double-owns",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)"
+   ],
+   "correct": 0,
+   "explanation": "Rule of 3: user copy ctor/assign/dtor form a coherent trio (deep copy policy).",
+   "whyWrong": [
+    "Partial sets compile - they just misbehave.",
+    "Rule of 5 includes the Rule-of-3 trio.",
+    "Rule-of-0 classes declare NOTHING special."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-059",
+   "stem": "Rule: move-only class: copy deleted, move defaulted/hand-written coherent. Verdict is:",
+   "options": [
+    "Rule of 5 required (full ownership set)",
+    "Violation: partial set leaks/double-owns",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Rule of 3 required (copy trio coherent)"
+   ],
+   "correct": 0,
+   "explanation": "Rule of 5: adding self moves to the trio - each rule's members must agree.",
+   "whyWrong": [
+    "Rule of 5 includes the Rule-of-3 trio.",
+    "Rule-of-0 classes declare NOTHING special.",
+    "Rule of 3 is incomplete without considering moves for your design."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-060",
+   "stem": "Rule: class with dtor + copy-ctor but no copy-assign. Verdict is:",
+   "options": [
+    "Violation: partial set leaks/double-owns",
+    "Rule of 0 satisfied (compose RAII members, declare nothing)",
+    "Rule of 3 required (copy trio coherent)",
+    "Rule of 5 required (full ownership set)"
+   ],
+   "correct": 0,
+   "explanation": "Partial declaration sets (e.g. dtor without copies) suppress moves and break ownership invariants.",
+   "whyWrong": [
+    "Rule-of-0 classes declare NOTHING special.",
+    "Rule of 3 is incomplete without considering moves for your design.",
+    "Partial sets compile - they just misbehave."
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-061",
+   "stem": "std::move(x) actually does?",
+   "options": [
+    "Deletes x after the call",
+    "Moves the object / copies its guts",
+    "Sets a moved-from flag on x",
+    "Nothing at runtime: a cast to xvalue (unconditional cast to T&&), signaling 'treat as expiring'"
+   ],
+   "correct": 3,
+   "explanation": "std::move is just static_cast<T&&>(x): zero runtime effect. The move happens only if the receiving overload is selected and used.",
+   "whyWrong": [
+    "x remains fully valid",
+    "No runtime move occurs",
+    "No flag is set - only the category changes"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-062",
+   "stem": "Moved-from state guarantee?",
+   "options": [
+    "Guaranteed null/empty (0 size)",
+    "Guaranteed equal to a default-constructed object",
+    "Valid but unspecified: destructible, assignable, unspecified value (generally 'empty-ish')",
+    "UB to touch in any way"
+   ],
+   "correct": 2,
+   "explanation": "Standard only requires valid-but-unspecified: you may destroy or reassign a moved-from object, but must not rely on its value (except documented cases like libstdc++ vector size()==0 implementation detail).",
+   "whyWrong": [
+    "Value unspecified by the standard",
+    "Not necessarily default-equal",
+    "May be destroyed/reassigned safely"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-063",
+   "stem": "Rule of 0 / 3 / 5 in one line?",
+   "options": [
+    "Rule of 0 means zero objects allowed",
+    "Rule of 5 replaces RAII",
+    "Rule of 0: declare no special members (let members handle it). Rule of 3: if you declare copy-ctor/assignment/dtor, declare all three. Rule of 5: add move counterparts when you have resources of your own.",
+    "Rule of 3 means 3 copies of the class"
+   ],
+   "correct": 2,
+   "explanation": "Resource-owning classes must write the full set consistently; prefer Rule of 0 by composing RAII members (unique_ptr/vector/string).",
+   "whyWrong": [
+    "RAII by members IS Rule of 0",
+    "Rule of 5 completes it with moves",
+    "Copies: ctor+assign+dtor (Rule of 3)"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-064",
+   "stem": "Why must move ctor/assign be noexcept for std::vector growth?",
+   "options": [
+    "Throwing moves are faster",
+    "vector growth moves elements; if move can throw, it must fall back to copies to preserve the strong guarantee (or risk terminate during reallocation)",
+    "noexcept is cosmetic",
+    "vector requires all moves noexcept to compile"
+   ],
+   "correct": 1,
+   "explanation": "vector's reallocation chooses move-if-noexcept: a potentially-throwing move is treated as copy for exception safety during growth - noexcept moves are both faster and semantically required for the move path.",
+   "whyWrong": [
+    "Throwing moves cause copies, not speed wins",
+    "Performance + guarantee coupling",
+    "Compiles fine without noexcept"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-065",
+   "stem": "Copy elision: Widget w = make_widget(); (prvalue return) copies/moves executed?",
+   "options": [
+    "Zero (guaranteed elision since C++17 for prvalues initializing objects)",
+    "One copy",
+    "One move",
+    "Two moves"
+   ],
+   "correct": 0,
+   "explanation": "C++17 guarantees prvalue materialization directly initializes the target - make_widget's result IS w, no copy/move. (Named-return elision is an allowed optimization, not guaranteed.)",
+   "whyWrong": [
+    "No move needed",
+    "Guaranteed elision: 0",
+    "No copy occurs"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-066",
+   "stem": "Return x (named local) from Widget make() by value: what happens?",
+   "options": [
+    "Dangling ref risk (like return &x)",
+    "One copy always",
+    "Guaranteed elision like prvalues",
+    "NRVO is permitted but NOT guaranteed; worst case one move-construct into the return slot"
+   ],
+   "correct": 3,
+   "explanation": "Returning a named local may elide (NRVO as optimization) or move-construct; returning a prvalue (return make_widget()) IS guaranteed elision. Returning &local by ref/ptr is the dangling bug.",
+   "whyWrong": [
+    "Values, not refs, are returned",
+    "Move worst-case, never copy-required",
+    "NRVO not guaranteed"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-067",
+   "stem": "Perfect forwarding: template<T> void fwd(T&& x) passes to g - correct forwarding spelling?",
+   "options": [
+    "g(std::move(x))",
+    "g(x)",
+    "g(std::forward<T>(x))",
+    "g(static_cast<T&&>(x)) unconditionally"
+   ],
+   "correct": 2,
+   "explanation": "forward<T> restores the deduced category (lvalue stays lvalue, rvalue moves); move always rvalues (category loss); x alone is always an lvalue.",
+   "whyWrong": [
+    "move destroys lvalue-ness",
+    "x is a named lvalue",
+    "Unconditional cast loses lvalues"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-068",
+   "stem": "Universal (forwarding) reference vs rvalue reference distinction?",
+   "options": [
+    "Forwarding refs bind only rvalues",
+    "Rvalue refs deduce like auto&&",
+    "Identical always",
+    "auto&&/T&& in template deduction deduces lvalue-ness from the argument; a concrete T&& parameter is always an rvalue reference"
+   ],
+   "correct": 3,
+   "explanation": "Reference collapsing + deduction: template param T&& collapses per argument (lvalue -> T&, rvalue -> T&&); a non-template Widget&& parameter binds rvalues only.",
+   "whyWrong": [
+    "Forwarding refs bind lvalues too (as lvalue refs)",
+    "Concrete && never deduces",
+    "Deduction-dependent"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-069",
+   "stem": "Self move-assignment: w = std::move(w); with a typical unique_ptr member?",
+   "options": [
+    "Compile error",
+    "Guaranteed no-op",
+    "UB always",
+    "Unspecified-but-usually-safe: object ends valid-unspecified (often empty/destroyed); guard self-move if your invariant matters"
+   ],
+   "correct": 3,
+   "explanation": "Self-move-assignment is unspecified (valid state, unknown value): unique_ptr self-move leaves it null; containers may empty themselves. Never rely on self-move preserving the value.",
+   "whyWrong": [
+    "Value may be lost - guard if needed",
+    "No no-op guarantee exists",
+    "Compiles fine"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-070",
+   "stem": "noexcept move + throwing copy during vector growth interaction?",
+   "options": [
+    "Leaks like raw realloc",
+    "Terminates always",
+    "Growth requires BOTH copyable-or-noexcept-move: with noexcept move it moves; with only throwing move it copies to keep strong guarantee",
+    "Moves regardless of noexcept"
+   ],
+   "correct": 2,
+   "explanation": "move_if_noexcept encodes the choice: reallocation moves only when move is noexcept (or copy unavailable), else copies - preserving the strong exception guarantee.",
+   "whyWrong": [
+    "Containers manage lifetimes (no leak)",
+    "Termination only if operations throw through noexcept",
+    "noexcept is the deciding factor"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-071",
+   "stem": "Move-only type in std::function / callbacks pitfalls?",
+   "options": [
+    "Copies internally on assignment",
+    "Moves transparently",
+    "std::function requires CopyConstructible targets - move-only callables need wrapping or move_only_function (C++23)",
+    "Any callable works"
+   ],
+   "correct": 2,
+   "explanation": "function stores copies of targets (copy-constructible requirement); move-only lambdas fail to compile - use move_only_function or package_task-style adapters.",
+   "whyWrong": [
+    "Assignment of function copies target",
+    "Copy requirement enforced",
+    "Compile-time constraint"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-072",
+   "stem": "std::forward vs static_cast<T&&>: when do they differ?",
+   "options": [
+    "cast never compiles for lvalues",
+    "Identical always",
+    "forward adds runtime move",
+    "forward<T> is identity for lvalue-deduced T (preserves lvalue ref) and cast for rvalue T; a blind cast always rvalues"
+   ],
+   "correct": 3,
+   "explanation": "forward<T>(x) = static_cast<remove_reference_t<T>&&>(x) only when T deduced as rvalue ref; for lvalue deduction it returns T&.",
+   "whyWrong": [
+    "Blind cast compiles but loses category",
+    "Conditional on deduction",
+    "Zero runtime cost either way"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-073",
+   "stem": "Swap via move (typical three-move idiom) exception safety?",
+   "options": [
+    "No moves involved",
+    "Always strong",
+    "Always terminates",
+    "move-ctor + two move-assigns: strong only if all moves noexcept; otherwise basic guarantee"
+   ],
+   "correct": 3,
+   "explanation": "Classic swap-by-move inherits the strongest guarantee its moves support; noexcept swaps are strong, throwing swaps degrade to basic. (member swap idiom preferred.)",
+   "whyWrong": [
+    "Moves are the mechanism",
+    "Guarantee follows noexcept",
+    "No termination unless through noexcept"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-074",
+   "stem": "Passing by value + move-in parameter idiom (Sink T by value, member = std::move(t))?",
+   "options": [
+    "Dangling for lvalues",
+    "Two copies always",
+    "One move for rvalue args, one copy for lvalues - optimal for sinks regardless of category (classic 'sink' pattern)",
+    "Never copies"
+   ],
+   "correct": 2,
+   "explanation": "By-value sink collapses to move-in for rvalues and copy-in for lvalues, then moves into the member - minimal and category-correct.",
+   "whyWrong": [
+    "Values are owned - safe",
+    "Category-optimal",
+    "Copies only for lvalue inputs (unavoidable owned copy)"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-075",
+   "stem": "Defaulted move with a raw pointer member (Rule of 5 violation)?",
+   "options": [
+    "Moves null the source pointer",
+    "Safe: moves steal pointers automatically",
+    "Double-free/ownership duplication: defaulted moves copy the pointer value - two owners, one allocation",
+    "Moves are deleted implicitly"
+   ],
+   "correct": 2,
+   "explanation": "Defaulted special members are shallow: a move copies the pointer instead of stealing it. Resource-owning classes must hand-write moves (or compose RAII members - Rule of 0).",
+   "whyWrong": [
+    "No source nulling occurs",
+    "No stealing occurs by default for raw members",
+    "Moves are generated (memberwise) - wrongly"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-076",
+   "stem": "Member move order vs declaration order in a hand-written move ctor?",
+   "options": [
+    "Unspecified (even within one class)",
+    "Members initialize in DECLARATION order (not initializer-list order): moving 'b' before 'a' in the list still moves a first if declared first",
+    "Initializer-list order governs",
+    "Reverse declaration order"
+   ],
+   "correct": 1,
+   "explanation": "Member initialization order is declaration order always; list order mismatches only warn (-Wreorder). Design moves respecting dependencies.",
+   "whyWrong": [
+    "Specified: declaration order",
+    "List order is cosmetic here",
+    "Not reverse"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-077",
+   "stem": "std::move on a const object: T&& cast of const T&?",
+   "options": [
+    "Moves and un-consts",
+    "Compile error always",
+    "Moves the const object freely",
+    "move(const_obj) yields const T&& - binds only const move/copy ops (usually copies); does not strip const"
+   ],
+   "correct": 3,
+   "explanation": "std::move preserves constness: const T&& selects copy ctor (or const& move overloads) - const move sources effectively copy.",
+   "whyWrong": [
+    "Const is preserved by the cast",
+    "Compiles, but selects copies",
+    "No un-consting occurs"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-078",
+   "stem": "Returning std::move(local) vs return local: difference?",
+   "options": [
+    "move version guarantees move-ctor runs",
+    "Identical always",
+    "return local: NRVO-eligible (elision permitted); return std::move(local): forces xvalue, defeating NRVO in some cases (pessimization)",
+    "move version guarantees elision"
+   ],
+   "correct": 2,
+   "explanation": "Returning named locals: plain return permits NRVO optimization; std::move() pessimizes by forcing a move construction in cases NRVO would elide. Prefer plain return for locals.",
+   "whyWrong": [
+    "Move version FORCES move path",
+    "Not identical under NRVO",
+    "Plain return is the elidable form"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-079",
+   "stem": "auto&& deduced return vs decltype(auto) forwarding pitfall?",
+   "options": [
+    "auto return decays references/categories (prvalue copies/moves); decltype(auto) preserves the deduced reference category exactly",
+    "Identical",
+    "auto always forwards",
+    "decltype(auto) always copies"
+   ],
+   "correct": 0,
+   "explanation": "'auto f()' returns by value (decay); 'decltype(auto) f()' preserves lvalue/xvalue returns - choosing wrong silently copies or dangles.",
+   "whyWrong": [
+    "Decay vs preservation differ",
+    "auto decays",
+    "decltype(auto) preserves"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-080",
+   "stem": "Exchange idiom: T old = std::exchange(member, newval); purpose?",
+   "options": [
+    "Copies member twice",
+    "No-op syntactic sugar",
+    "Atomic-feeling replace-and-capture: returns old value (moved out) while installing new - exception-safe hand-off",
+    "Only for atomics"
+   ],
+   "correct": 2,
+   "explanation": "exchange moves the old value into the return while installing the new - the canonical safe-replacement primitive for unique_ptr-like members.",
+   "whyWrong": [
+    "Single move-out",
+    "Real move-out + install",
+    "Works for any movable type"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-081",
+   "stem": "Moved-from unique_ptr/vector/string typical observable state?",
+   "options": [
+    "UB to even destroy",
+    "Guaranteed null/empty by standard",
+    "Valid but unspecified (in practice null/empty in libstdc++/libc++ - implementation detail, not contract)",
+    "Guaranteed default-equal"
+   ],
+   "correct": 2,
+   "explanation": "Moved-from objects must remain destructible/assignable; only their value is unspecified. Practical emptiness is ubiquitous but relying on it is non-portable.",
+   "whyWrong": [
+    "Destruction is required-safe",
+    "Implementation detail, not guarantee",
+    "Not guaranteed default-equal"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-082",
+   "stem": "const T&& parameter: can it move-from?",
+   "options": [
+    "Moves strip const internally",
+    "Yes like T&&",
+    "Compile error",
+    "Effectively no: const T&& binds copy ops (or const-requiring moves); moves degrade to copies"
+   ],
+   "correct": 3,
+   "explanation": "const is preserved through moves: a const T&& argument selects copy construction. Design move APIs on non-const T&&.",
+   "whyWrong": [
+    "No const stripping occurs",
+    "Copies happen instead",
+    "Compiles fine"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-083",
+   "stem": "Does std::move ever 'actually move' bytes by itself?",
+   "options": [
+    "Moves only for heap types",
+    "Never: pure cast to xvalue; the chosen overload does any moving",
+    "Moves only under -O2",
+    "Yes, it invokes move ctor immediately"
+   ],
+   "correct": 1,
+   "explanation": "std::move(x) is static_cast<remove_reference_t<T>&&>(x) - an expression category change with zero runtime operations.",
+   "whyWrong": [
+    "Type-independent cast",
+    "Optimization-independent",
+    "No construction is triggered"
+   ],
+   "difficulty": "easy",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-084",
+   "stem": "Sink idiom alternative: const T& + copy vs T&& + move vs by-value for a storing setter?",
+   "options": [
+    "By-value sink wins generally: move-in for rvalues, copy-in for lvalues, then member move - minimal total work in both categories",
+    "const T& always best",
+    "By-value always copies twice",
+    "T&& always best"
+   ],
+   "correct": 0,
+   "explanation": "The sink idiom (parameter by value, member = std::move(param)) dominates across categories - the standard guidance for storing constructors/setters.",
+   "whyWrong": [
+    "const& copies on store anyway",
+    "By-value = 1 op in each category",
+    "T&& rejects lvalues"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-085",
+   "stem": "Memberwise-defaulted move ctor with a member whose move throws mid-move: exception safety of partial move?",
+   "options": [
+    "Compile error for throwing member moves",
+    "No destruction of constructed members",
+    "Object under construction: fully constructed members destroyed during unwinding; outer object never exists - but source members already moved-from stay moved-from (basic guarantee)",
+    "Strong guarantee by default"
+   ],
+   "correct": 2,
+   "explanation": "Exception during memberwise move construction unwinds built members; the object is not born, and the source is left partially consumed - basic, not strong, guarantee.",
+   "whyWrong": [
+    "Legal code, weak guarantee",
+    "Members ARE destroyed",
+    "Cleanup is automatic, guarantee is basic"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-086",
+   "stem": "Move assignment returning *this by value vs by reference?",
+   "options": [
+    "Return value is unspecified",
+    "By value (safety)",
+    "By reference (Type&): enables chaining a = b = c; returning by value would extra-move and break assignment-expression value category expectations",
+    "Void is correct"
+   ],
+   "correct": 2,
+   "explanation": "Convention (and expectations): move-assign returns Type& - chaining and expression semantics depend on it.",
+   "whyWrong": [
+    "By-value return adds a spurious move",
+    "Reference return is the contract",
+    "Void breaks chaining"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-087",
+   "stem": "vector::push_back(T&&) vs emplace_back(args): move count difference?",
+   "options": [
+    "push_back never moves",
+    "emplace always copies",
+    "emplace constructs in place (no move for fresh elements); push_back(T&&) moves once into storage - emplace preferred for construction-heavy types",
+    "Identical"
+   ],
+   "correct": 2,
+   "explanation": "emplace_back constructs the element directly in the buffer (zero moves for new elements); push_back(T&&) materializes a temporary then moves it in - fine for cheap moves, wasteful for expensive ctors.",
+   "whyWrong": [
+    "One move occurs",
+    "No temporary copy",
+    "In-place construction wins"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-088",
+   "stem": "Is std::move(x) on a non-movable type a compile error by itself?",
+   "options": [
+    "Yes, move itself checks movability",
+    "Undefined behavior",
+    "Compiles and moves bitwise",
+    "No: the cast compiles; error appears only if the selected overload doesn't exist"
+   ],
+   "correct": 3,
+   "explanation": "std::move is an unconditional cast - ill-formedness surfaces at the consuming overload resolution (deleted/no viable move ops).",
+   "whyWrong": [
+    "Cast always compiles",
+    "No bitwise fallback semantics",
+    "Overload failure is the error"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-089",
+   "stem": "noexcept specification on move assignment required for unordered_map rehash moves?",
+   "options": [
+    "Rehash strong guarantee: move-if-noexcept again decides move vs copy (rehash exception leaves table intact via copies when moves may throw)",
+    "Terminates without it",
+    "No effect on containers",
+    "noexcept required to compile"
+   ],
+   "correct": 0,
+   "explanation": "Associative containers follow the same policy: noexcept moves enable the strong path; throwing moves fall back to copies or basic guarantees.",
+   "whyWrong": [
+    "No termination absent noexcept-scope throws",
+    "Containers are affected",
+    "Policy, not requirement"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-090",
+   "stem": "Self-swap via three-move idiom: w = move(w) components?",
+   "options": [
+    "Catastrophic: self-move twice leaves w valid-unspecified (usually emptied) - swap must guard or use member swap",
+    "UB always",
+    "Safe identity",
+    "Compile error"
+   ],
+   "correct": 0,
+   "explanation": "Self-move-assignment is unspecified; three-move self-swap typically destroys the value. Use ADL/member swap for self-swap safety.",
+   "whyWrong": [
+    "Compiles fine",
+    "Value typically lost",
+    "Guard or member-swap idiom required"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-091",
+   "stem": "Rule of 5 completeness check for a class owning a FILE* member?",
+   "options": [
+    "Only dtor needed",
+    "Moves auto-generated correctly",
+    "All five: copy/move ctors+assigns+dtor must agree on ownership (close vs duplicate fd) - or Rule of 0 with unique_ptr<FILE> member",
+    "Only copy ops matter"
+   ],
+   "correct": 2,
+   "explanation": "Raw-owning members demand the full Rule-of-5 set with a coherent ownership policy; RAII members collapse it to Rule of 0.",
+   "whyWrong": [
+    "Partial sets compile but leak/double-close",
+    "Hand-write or compose RAII",
+    "Defaulted moves shallow-copy the FILE*"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-092",
+   "stem": "Move semantics and SSO strings: moving a short string?",
+   "options": [
+    "Always allocates",
+    "UB for SSO moves",
+    "Cheap: buffer lives inside the object, move copies bytes (no allocation, no pointer steal) - SSO makes short-string moves copies in effect",
+    "Heap steal always"
+   ],
+   "correct": 2,
+   "explanation": "Small-string optimization stores short strings inline; moving copies the inline bytes and resets the source - allocation-free but not a pointer steal.",
+   "whyWrong": [
+    "Behavior is defined",
+    "No allocation for short strings",
+    "SSO moves are byte copies"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-093",
+   "stem": "std::exchange on unique_ptr: T old = exchange(up, new_owner); old state?",
+   "options": [
+    "old is null",
+    "up deleted old immediately",
+    "Double-owns",
+    "old owns the previous object (to delete at scope exit); up owns new - safe hand-off"
+   ],
+   "correct": 3,
+   "explanation": "exchange moves the old value out into the return and installs the new in one sequenced operation - the old object's deletion is deferred to old's lifetime.",
+   "whyWrong": [
+    "Move-out + install",
+    "Old lives in the return value",
+    "Single ownership throughout"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-094",
+   "stem": "Forwarding reference deduction with const lvalue argument: T deduced as?",
+   "options": [
+    "const U& (reference collapsing: T = const U&) - binds lvalue, forwards as lvalue",
+    "const U&&",
+    "U& (const stripped)",
+    "U (value copy)"
+   ],
+   "correct": 0,
+   "explanation": "Deduction preserves cv: a const lvalue deduces T = const U&, collapsing T&& to const U&.",
+   "whyWrong": [
+    "Lvalue-ness preserved",
+    "No stripping occurs",
+    "Const preserved"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-095",
+   "stem": "Why does Widget&& f(Widget&& x) { return x; } return an lvalue (dangling risk when bound)?",
+   "options": [
+    "Returns prvalue copy",
+    "Returns xvalue correctly",
+    "Compile error",
+    "Named parameter x is an lvalue expression regardless of && type - return binds as lvalue ref, dangling if caller expects value"
+   ],
+   "correct": 3,
+   "explanation": "Returning a named entity yields an lvalue; forwarding requires return std::forward<Widget>(x) (or move).",
+   "whyWrong": [
+    "Needs explicit forward",
+    "Named = lvalue",
+    "Compiles; lifetime bug if misbound"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-096",
+   "stem": "Cheap-move guarantee for fundamental types in containers?",
+   "options": [
+    "Trivially copyable types move = copy (bitwise): move_if_noexcept true, growth is efficient",
+    "Growth always copies (slow)",
+    "Moves always allocate",
+    "Fundamental moves are deleted"
+   ],
+   "correct": 0,
+   "explanation": "Scalars' move is copy; containers exploit it. Expensive-move types need care in growth paths.",
+   "whyWrong": [
+    "Moves are allowed",
+    "Copy-as-move is efficient",
+    "No allocation for scalars"
+   ],
+   "difficulty": "easy",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-097",
+   "stem": "Move ctor declared but NOT noexcept in a hot container path: cost class?",
+   "options": [
+    "Silent fallback to copies during growth (correct but potentially O(n) deep copies) - a performance bug class, not correctness",
+    "Compile error",
+    "Termination",
+    "Leak"
+   ],
+   "correct": 0,
+   "explanation": "Checker: move_if_noexcept false forces copy-based reallocation - invisible correctness, visible perf collapse. Profile move counts.",
+   "whyWrong": [
+    "No leak",
+    "Copies preserve correctness silently",
+    "No termination (not noexcept scope)"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-098",
+   "stem": "const Widget w; Widget v = std::move(w); overload selected?",
+   "options": [
+    "Move ctor (steals)",
+    "Move with const stripped",
+    "Copy ctor (const Widget&& cannot bind move ctor) - deep copy, w unchanged",
+    "Compile error"
+   ],
+   "correct": 2,
+   "explanation": "const preservation: move(const) selects const& copy overloads. const objects never move-from in practice.",
+   "whyWrong": [
+    "Copies, no steal",
+    "Const preserved",
+    "Compiles fine"
+   ],
+   "difficulty": "medium",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-099",
+   "stem": "Is a moved-from object safe to destroy and reassign?",
+   "options": [
+    "Yes: valid-but-unspecified means destructible and assignable - never read its old value",
+    "Reading old value is portable",
+    "No: any use is UB",
+    "No: only destruction allowed"
+   ],
+   "correct": 0,
+   "explanation": "The standard's moved-from contract: valid (destroy/reassign), unspecified value. Reading the pre-move value is the forbidden reliance.",
+   "whyWrong": [
+    "Portable reads of old state do not exist",
+    "Destruction + reassignment are safe",
+    "Value reliance is the bug"
+   ],
+   "difficulty": "easy",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  },
+  {
+   "id": "t06-100",
+   "stem": "Why is Widget(Widget&&) declared noexcept usually preferred even when members might throw on copy?",
+   "options": [
+    "noexcept speeds ctor syntax",
+    "noexcept is required to compile",
+    "Move path in containers requires it for strong guarantees; member moves that merely pointer-steal never throw in well-formed types",
+    "noexcept disables move checks"
+   ],
+   "correct": 2,
+   "explanation": "Well-formed resource moves (pointer steals, size resets) cannot throw; declaring noexcept unlocks container strong-guarantee moves. A lying noexcept terminates - audit members.",
+   "whyWrong": [
+    "No syntax effect",
+    "Policy unlock, not compile need",
+    "Lying noexcept terminates on throw"
+   ],
+   "difficulty": "hard",
+   "topic": "t06",
+   "topicName": "Move Semantics"
+  }
+ ]
+}

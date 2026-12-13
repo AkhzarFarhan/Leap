@@ -1,0 +1,2007 @@
+{
+ "topic": "t15",
+ "name": "Debugging and the Tools That Find Bugs",
+ "description": "Sanitizers, gdb, perf, valgrind, fuzzing",
+ "questions": [
+  {
+   "id": "t15-001",
+   "stem": "Tool: heap-buffer-overflow write. Catches primarily:",
+   "options": [
+    "Data races",
+    "Undefined behavior (overflow/misalign)",
+    "Memory errors (overflow/UAF)",
+    "Uninitialized reads"
+   ],
+   "correct": 2,
+   "explanation": "ASan shadow poisoning catches spatial/temporal errors.",
+   "whyWrong": [
+    "TSan owns races.",
+    "UBSan owns language UB.",
+    "MSan owns uninit."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-002",
+   "stem": "Tool: two threads racing plain counter. Catches primarily:",
+   "options": [
+    "Uninitialized reads",
+    "Data races",
+    "Undefined behavior (overflow/misalign)",
+    "Memory errors (overflow/UAF)"
+   ],
+   "correct": 1,
+   "explanation": "TSan vector-clock race detection.",
+   "whyWrong": [
+    "MSan owns uninit.",
+    "UBSan owns language UB.",
+    "ASan owns memory errors."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-003",
+   "stem": "Tool: read of uninitialized slot. Catches primarily:",
+   "options": [
+    "Uninitialized reads",
+    "Data races",
+    "Memory errors (overflow/UAF)",
+    "Undefined behavior (overflow/misalign)"
+   ],
+   "correct": 0,
+   "explanation": "MSan definedness tracking.",
+   "whyWrong": [
+    "TSan owns races.",
+    "ASan owns memory errors.",
+    "UBSan owns language UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-004",
+   "stem": "Tool: signed overflow in prod. Catches primarily:",
+   "options": [
+    "Memory errors (overflow/UAF)",
+    "Data races",
+    "Uninitialized reads",
+    "Undefined behavior (overflow/misalign)"
+   ],
+   "correct": 3,
+   "explanation": "UBSan compile-time UB instrumentation.",
+   "whyWrong": [
+    "ASan owns memory errors.",
+    "TSan owns races.",
+    "MSan owns uninit."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-005",
+   "stem": "Tool: use-after-free read. Catches primarily:",
+   "options": [
+    "Data races",
+    "Undefined behavior (overflow/misalign)",
+    "Memory errors (overflow/UAF)",
+    "Uninitialized reads"
+   ],
+   "correct": 2,
+   "explanation": "ASan shadow poisoning catches spatial/temporal errors.",
+   "whyWrong": [
+    "TSan owns races.",
+    "UBSan owns language UB.",
+    "MSan owns uninit."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-006",
+   "stem": "Tool: concurrent map mutation race. Catches primarily:",
+   "options": [
+    "Memory errors (overflow/UAF)",
+    "Data races",
+    "Uninitialized reads",
+    "Undefined behavior (overflow/misalign)"
+   ],
+   "correct": 1,
+   "explanation": "TSan vector-clock race detection.",
+   "whyWrong": [
+    "ASan owns memory errors.",
+    "MSan owns uninit.",
+    "UBSan owns language UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-007",
+   "stem": "Tool: branch on uninit garbage. Catches primarily:",
+   "options": [
+    "Data races",
+    "Undefined behavior (overflow/misalign)",
+    "Memory errors (overflow/UAF)",
+    "Uninitialized reads"
+   ],
+   "correct": 3,
+   "explanation": "MSan definedness tracking.",
+   "whyWrong": [
+    "TSan owns races.",
+    "UBSan owns language UB.",
+    "ASan owns memory errors."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-008",
+   "stem": "Tool: misaligned double via cast. Catches primarily:",
+   "options": [
+    "Data races",
+    "Memory errors (overflow/UAF)",
+    "Undefined behavior (overflow/misalign)",
+    "Uninitialized reads"
+   ],
+   "correct": 2,
+   "explanation": "UBSan compile-time UB instrumentation.",
+   "whyWrong": [
+    "TSan owns races.",
+    "ASan owns memory errors.",
+    "MSan owns uninit."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-009",
+   "stem": "Tool: stack-buffer-underflow. Catches primarily:",
+   "options": [
+    "Uninitialized reads",
+    "Undefined behavior (overflow/misalign)",
+    "Data races",
+    "Memory errors (overflow/UAF)"
+   ],
+   "correct": 3,
+   "explanation": "ASan shadow poisoning catches spatial/temporal errors.",
+   "whyWrong": [
+    "MSan owns uninit.",
+    "UBSan owns language UB.",
+    "TSan owns races."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-010",
+   "stem": "Tool: race on shared vector. Catches primarily:",
+   "options": [
+    "Undefined behavior (overflow/misalign)",
+    "Memory errors (overflow/UAF)",
+    "Uninitialized reads",
+    "Data races"
+   ],
+   "correct": 3,
+   "explanation": "TSan vector-clock race detection.",
+   "whyWrong": [
+    "UBSan owns language UB.",
+    "ASan owns memory errors.",
+    "MSan owns uninit."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-011",
+   "stem": "Tool: uninit heap branch. Catches primarily:",
+   "options": [
+    "Undefined behavior (overflow/misalign)",
+    "Data races",
+    "Uninitialized reads",
+    "Memory errors (overflow/UAF)"
+   ],
+   "correct": 2,
+   "explanation": "MSan definedness tracking.",
+   "whyWrong": [
+    "UBSan owns language UB.",
+    "TSan owns races.",
+    "ASan owns memory errors."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-012",
+   "stem": "Tool: shift >= width UB. Catches primarily:",
+   "options": [
+    "Undefined behavior (overflow/misalign)",
+    "Data races",
+    "Memory errors (overflow/UAF)",
+    "Uninitialized reads"
+   ],
+   "correct": 0,
+   "explanation": "UBSan compile-time UB instrumentation.",
+   "whyWrong": [
+    "TSan owns races.",
+    "ASan owns memory errors.",
+    "MSan owns uninit."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-013",
+   "stem": "Symptom: heap overflow corrupting neighbor. Tool of choice is:",
+   "options": [
+    "ASan (rebuild + run)",
+    "perf profile (hotspots)",
+    "TSan (race hunt)",
+    "gdb on core/backtrace"
+   ],
+   "correct": 0,
+   "explanation": "Rebuilt ASan pinpoints the invalid access site.",
+   "whyWrong": [
+    "perf needs sampling windows.",
+    "TSan needs instrumented concurrency.",
+    "Cores need debuginfo."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-014",
+   "stem": "Symptom: lost-update counter under threads. Tool of choice is:",
+   "options": [
+    "ASan (rebuild + run)",
+    "TSan (race hunt)",
+    "gdb on core/backtrace",
+    "perf profile (hotspots)"
+   ],
+   "correct": 1,
+   "explanation": "TSan reports both racing stacks + HB gaps.",
+   "whyWrong": [
+    "ASan needs rebuild (fast in CI).",
+    "Cores need debuginfo.",
+    "perf needs sampling windows."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-015",
+   "stem": "Symptom: segfault core, no locals shown. Tool of choice is:",
+   "options": [
+    "ASan (rebuild + run)",
+    "gdb on core/backtrace",
+    "perf profile (hotspots)",
+    "TSan (race hunt)"
+   ],
+   "correct": 1,
+   "explanation": "Cores + gdb reconstruct crashes (bt, locals).",
+   "whyWrong": [
+    "ASan needs rebuild (fast in CI).",
+    "perf needs sampling windows.",
+    "TSan needs instrumented concurrency."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-016",
+   "stem": "Symptom: 60pct time in codec kernel. Tool of choice is:",
+   "options": [
+    "ASan (rebuild + run)",
+    "gdb on core/backtrace",
+    "perf profile (hotspots)",
+    "TSan (race hunt)"
+   ],
+   "correct": 2,
+   "explanation": "perf samples attribute costs/counters.",
+   "whyWrong": [
+    "ASan needs rebuild (fast in CI).",
+    "Cores need debuginfo.",
+    "TSan needs instrumented concurrency."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-017",
+   "stem": "Symptom: intermittent UAF crash. Tool of choice is:",
+   "options": [
+    "ASan (rebuild + run)",
+    "TSan (race hunt)",
+    "gdb on core/backtrace",
+    "perf profile (hotspots)"
+   ],
+   "correct": 0,
+   "explanation": "Rebuilt ASan pinpoints the invalid access site.",
+   "whyWrong": [
+    "TSan needs instrumented concurrency.",
+    "Cores need debuginfo.",
+    "perf needs sampling windows."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-018",
+   "stem": "Symptom: TSan warning stacks on flag. Tool of choice is:",
+   "options": [
+    "TSan (race hunt)",
+    "ASan (rebuild + run)",
+    "perf profile (hotspots)",
+    "gdb on core/backtrace"
+   ],
+   "correct": 0,
+   "explanation": "TSan reports both racing stacks + HB gaps.",
+   "whyWrong": [
+    "ASan needs rebuild (fast in CI).",
+    "perf needs sampling windows.",
+    "Cores need debuginfo."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-019",
+   "stem": "Symptom: hang: attach gdb live. Tool of choice is:",
+   "options": [
+    "perf profile (hotspots)",
+    "ASan (rebuild + run)",
+    "TSan (race hunt)",
+    "gdb on core/backtrace"
+   ],
+   "correct": 3,
+   "explanation": "Cores + gdb reconstruct crashes (bt, locals).",
+   "whyWrong": [
+    "perf needs sampling windows.",
+    "ASan needs rebuild (fast in CI).",
+    "TSan needs instrumented concurrency."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-020",
+   "stem": "Symptom: throughput plateau unexplained. Tool of choice is:",
+   "options": [
+    "gdb on core/backtrace",
+    "TSan (race hunt)",
+    "ASan (rebuild + run)",
+    "perf profile (hotspots)"
+   ],
+   "correct": 3,
+   "explanation": "perf samples attribute costs/counters.",
+   "whyWrong": [
+    "Cores need debuginfo.",
+    "TSan needs instrumented concurrency.",
+    "ASan needs rebuild (fast in CI)."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-021",
+   "stem": "Symptom: double-free abort at exit. Tool of choice is:",
+   "options": [
+    "gdb on core/backtrace",
+    "ASan (rebuild + run)",
+    "perf profile (hotspots)",
+    "TSan (race hunt)"
+   ],
+   "correct": 1,
+   "explanation": "Rebuilt ASan pinpoints the invalid access site.",
+   "whyWrong": [
+    "Cores need debuginfo.",
+    "perf needs sampling windows.",
+    "TSan needs instrumented concurrency."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-022",
+   "stem": "Symptom: bool flag race report. Tool of choice is:",
+   "options": [
+    "TSan (race hunt)",
+    "ASan (rebuild + run)",
+    "perf profile (hotspots)",
+    "gdb on core/backtrace"
+   ],
+   "correct": 0,
+   "explanation": "TSan reports both racing stacks + HB gaps.",
+   "whyWrong": [
+    "ASan needs rebuild (fast in CI).",
+    "perf needs sampling windows.",
+    "Cores need debuginfo."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-023",
+   "stem": "Symptom: release crash bisect via symbols. Tool of choice is:",
+   "options": [
+    "perf profile (hotspots)",
+    "gdb on core/backtrace",
+    "ASan (rebuild + run)",
+    "TSan (race hunt)"
+   ],
+   "correct": 1,
+   "explanation": "Cores + gdb reconstruct crashes (bt, locals).",
+   "whyWrong": [
+    "perf needs sampling windows.",
+    "ASan needs rebuild (fast in CI).",
+    "TSan needs instrumented concurrency."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-024",
+   "stem": "Symptom: cache-miss bound loop profile. Tool of choice is:",
+   "options": [
+    "TSan (race hunt)",
+    "perf profile (hotspots)",
+    "ASan (rebuild + run)",
+    "gdb on core/backtrace"
+   ],
+   "correct": 1,
+   "explanation": "perf samples attribute costs/counters.",
+   "whyWrong": [
+    "TSan needs instrumented concurrency.",
+    "ASan needs rebuild (fast in CI).",
+    "Cores need debuginfo."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-025",
+   "stem": "ASan vs MSan vs TSan division?",
+   "options": [
+    "TSan catches overflows",
+    "Identical coverage",
+    "ASan: memory errors (overflow/UAF). MSan: uninitialized reads. TSan: data races. UBSan: language UB",
+    "ASan catches races"
+   ],
+   "correct": 2,
+   "explanation": "Sanitizers partition bug classes; CI runs all of them.",
+   "whyWrong": [
+    "MSan owns uninit",
+    "Disjoint-ish coverage",
+    "TSan owns races"
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-026",
+   "stem": "UBSan catches?",
+   "options": [
+    "Signed overflow, misaligned access, null deref checks, invalid enum/bool, bad shifts",
+    "All memory errors",
+    "Only overflows",
+    "Races"
+   ],
+   "correct": 0,
+   "explanation": "UBSan instruments UB checks; ASan handles spatial/temporal memory errors.",
+   "whyWrong": [
+    "ASan for memory",
+    "Broad UB checks",
+    "TSan for races"
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-027",
+   "stem": "TSan false positives?",
+   "options": [
+    "Uninstrumented third-party code + hand-rolled sync TSan cannot model + inline asm; suppress narrowly with justification",
+    "Never false-positive",
+    "All reports real",
+    "Blanket suppressions fine"
+   ],
+   "correct": 0,
+   "explanation": "Modeling gaps hide happens-before edges; suppressions must be scoped/documented.",
+   "whyWrong": [
+    "Gaps exist",
+    "Narrow suppressions",
+    "Blanket hides races"
+   ],
+   "difficulty": "hard",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-028",
+   "stem": "valgrind memcheck vs ASan?",
+   "options": [
+    "ASan needs no rebuild",
+    "Memcheck: no recompile, 20-50x slow, uninit+leaks. ASan: fast (~2x), UAF/overflow, needs rebuild",
+    "Memcheck faster",
+    "Identical speed"
+   ],
+   "correct": 1,
+   "explanation": "ASan in CI; memcheck for legacy/unrebuildable binaries.",
+   "whyWrong": [
+    "LSan/memcheck leaks",
+    "No-recompile edge (memcheck)",
+    "Speed differs hugely"
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-029",
+   "stem": "gdb core essentials?",
+   "options": [
+    "bt full, info locals/registers/args; -O2 inlining hides locals; debuginfo + symbolization required",
+    "-O2 preserves locals",
+    "Cores have full info",
+    "bt always enough"
+   ],
+   "correct": 0,
+   "explanation": "Release cores need debuginfo; inlined frames hide values.",
+   "whyWrong": [
+    "Debug info required",
+    "Inlining complicates",
+    "Optimized frames lose locals"
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-030",
+   "stem": "perf workflow?",
+   "options": [
+    "perf auto-fixes",
+    "perf record -g samples; perf report attributes hotspots; perf stat counters explain stalls - measure, fix top, re-measure",
+    "No permissions issues",
+    "Guesses suffice"
+   ],
+   "correct": 1,
+   "explanation": "Numbers-first: top functions, then targeted opts verified by benchmarks.",
+   "whyWrong": [
+    "Measure-fix loop",
+    "Env varies",
+    "Counters explain stalls"
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-031",
+   "stem": "ASan catches use-after-free and buffer overflows.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-032",
+   "stem": "TSan catches data races.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-033",
+   "stem": "MSan catches uninitialized reads.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-034",
+   "stem": "UBSan catches signed overflow and misalignment.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-035",
+   "stem": "LSan reports leaks at exit (part of ASan).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-036",
+   "stem": "Sanitizers have runtime overhead (2-20x).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-037",
+   "stem": "TSan false-positives on uninstrumented code happen.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-038",
+   "stem": "valgrind memcheck needs no recompilation.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-039",
+   "stem": "gdb bt shows backtraces.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-040",
+   "stem": "perf stat gives hardware counter summaries.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-041",
+   "stem": "perf record samples stacks with -g.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-042",
+   "stem": "Core dumps need debuginfo to symbolize.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-043",
+   "stem": "-O2 inlining hides locals in debuggers.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-044",
+   "stem": "AddressSanitizer poisons freed/redzone memory.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-045",
+   "stem": "Race detectors use happens-before vector clocks (TSan).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-046",
+   "stem": "Fuzzers need sanitizers for crash depth.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-047",
+   "stem": "Coverage-guided fuzzing uses SanitizerCoverage.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-048",
+   "stem": "Corpora should be committed as regression seeds.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-049",
+   "stem": "Minimizers shrink crash inputs.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-050",
+   "stem": "Deterministic repro needs seeds/request logs (record/replay).",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-051",
+   "stem": "git bisect finds guilty commits binary-search style.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-052",
+   "stem": "ASan halts on first error by default.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-053",
+   "stem": "UBSan recover mode logs and continues (triage).",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-054",
+   "stem": "Hardware watchpoints catch writes (few slots, slow).",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-055",
+   "stem": "rr record-replay gives deterministic reverse debugging.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-056",
+   "stem": "perf c2c detects false sharing/contended lines.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-057",
+   "stem": "False sharing is invisible to ASan.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-058",
+   "stem": "Sanitizer builds belong in CI from day one.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-059",
+   "stem": "Suppressions scope known library noise narrowly.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-060",
+   "stem": "ThreadSanitizer needs instrumented code for completeness.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-061",
+   "stem": "MemorySanitizer origins track uninit sources.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-062",
+   "stem": "Fuzzer findings need minimization + regression tests.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-063",
+   "stem": "Stack traces under ASan include alloc/free sites.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-064",
+   "stem": "Optimized builds degrade debug experience (inlining).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-065",
+   "stem": "HWASan/MTE tag-based checking catches more (arch-dependent).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-066",
+   "stem": "KASAN is the kernel ASan analogue.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-067",
+   "stem": "ASan options: halt_on_error=1 aborts on first error (CI).",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-068",
+   "stem": "detect_leaks=1 (LSan) reports still-reachable separately.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-069",
+   "stem": "TSan options: history_size/thread_limit tune reports.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-070",
+   "stem": "UBSan print_stacktrace aids triage in recover mode.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-071",
+   "stem": "Fuzzer dictionaries improve structured input mutation.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-072",
+   "stem": "Seed corpora cover hand-crafted valid inputs.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-073",
+   "stem": "Coverage feedback steers mutations to new paths.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-074",
+   "stem": "ASan quarantine delays reuse to expose UAF reliably.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-075",
+   "stem": "Redzones catch overflows at allocation edges.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-076",
+   "stem": "Stack-use-after-scope detection needs -fsanitize-address-use-after-scope.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-077",
+   "stem": "Global-buffer-overflow checks guard globals with redzones.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-078",
+   "stem": "ThreadSanitizer reports race pairs with full stacks.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-079",
+   "stem": "Race reports need happens-before analysis, not just stacks.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-080",
+   "stem": "Suppressions for benign library races must cite upstream issues.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-081",
+   "stem": "Perf probe/uprobe traces arbitrary points dynamically.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-082",
+   "stem": "perf script export feeds offline analysis (flame graphs).",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-083",
+   "stem": "Flame graphs visualize stack-time proportions.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-084",
+   "stem": "Off-CPU profiles show blocking (sleep) time.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-085",
+   "stem": "eBPF tracing observes kernel/userspace without rebuilds.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-086",
+   "stem": "Strace shows syscall behavior (slow, distortive).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-087",
+   "stem": "ltrace/strace distort timing (observer effect).",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-088",
+   "stem": "gdb attach to live process inspects hung threads.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-089",
+   "stem": "Backtraces of all threads reveal deadlock cycles.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-090",
+   "stem": "Watchpoints on shared state catch rogue writers.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-091",
+   "stem": "Deterministic replay (rr) records inputs + schedules.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-092",
+   "stem": "Record/replay logs nondeterministic inputs by slot.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-093",
+   "stem": "Bisection needs a reliable repro (flaky = bisect poison).",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-094",
+   "stem": "Delta debugging minimizes failing inputs automatically.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-095",
+   "stem": "Property-based testing checks invariants over generated inputs.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-096",
+   "stem": "Golden-file tests freeze expected outputs (trace hashes).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-097",
+   "stem": "Soak tests run sanitizers for hours to shake out rares.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-098",
+   "stem": "CI sanitizer jobs run the full suite per preset.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-099",
+   "stem": "Leak reports at exit distinguish lost vs still-reachable.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  },
+  {
+   "id": "t15-100",
+   "stem": "Uninitialized reads are UB even if value looks sensible.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t15",
+   "topicName": "Debugging and the Tools That Find Bugs"
+  }
+ ]
+}

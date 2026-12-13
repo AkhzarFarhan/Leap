@@ -1,0 +1,2007 @@
+{
+ "topic": "t09",
+ "name": "Templates and Generic Programming",
+ "description": "Deduction, two-phase lookup, concepts, CRTP, ADL",
+ "questions": [
+  {
+   "id": "t09-001",
+   "stem": "Dispatch: enable_if false in immediate context. Resolution is:",
+   "options": [
+    "Selected overload (viable)",
+    "Discarded by substitution (SFINAE)",
+    "Dependent lookup at instantiation",
+    "Hard error (ill-formed instantiation)"
+   ],
+   "correct": 1,
+   "explanation": "Immediate-context substitution failure makes the candidate non-viable silently.",
+   "whyWrong": [
+    "Viable candidates are not errors.",
+    "Dependent lookup is phase two.",
+    "Hard errors are not SFINAE."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-002",
+   "stem": "Dispatch: viable f(int) called with int. Resolution is:",
+   "options": [
+    "Hard error (ill-formed instantiation)",
+    "Selected overload (viable)",
+    "Dependent lookup at instantiation",
+    "Discarded by substitution (SFINAE)"
+   ],
+   "correct": 1,
+   "explanation": "Successful substitution makes the candidate viable normally.",
+   "whyWrong": [
+    "Hard errors are not SFINAE.",
+    "Dependent lookup is phase two.",
+    "SFINAE only prunes the immediate context."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-003",
+   "stem": "Dispatch: body accesses missing member on T. Resolution is:",
+   "options": [
+    "Selected overload (viable)",
+    "Hard error (ill-formed instantiation)",
+    "Discarded by substitution (SFINAE)",
+    "Dependent lookup at instantiation"
+   ],
+   "correct": 1,
+   "explanation": "Failures inside the body (beyond immediate context) are hard errors.",
+   "whyWrong": [
+    "Viable candidates are not errors.",
+    "SFINAE only prunes the immediate context.",
+    "Dependent lookup is phase two."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-004",
+   "stem": "Dispatch: dependent method call via obj.method() with T-typed obj. Resolution is:",
+   "options": [
+    "Dependent lookup at instantiation",
+    "Hard error (ill-formed instantiation)",
+    "Discarded by substitution (SFINAE)",
+    "Selected overload (viable)"
+   ],
+   "correct": 0,
+   "explanation": "Dependent names resolve at instantiation when the type is known.",
+   "whyWrong": [
+    "Hard errors are not SFINAE.",
+    "SFINAE only prunes the immediate context.",
+    "Viable candidates are not errors."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-005",
+   "stem": "Dispatch: unsatisfied requires-clause. Resolution is:",
+   "options": [
+    "Discarded by substitution (SFINAE)",
+    "Dependent lookup at instantiation",
+    "Selected overload (viable)",
+    "Hard error (ill-formed instantiation)"
+   ],
+   "correct": 0,
+   "explanation": "Immediate-context substitution failure makes the candidate non-viable silently.",
+   "whyWrong": [
+    "Dependent lookup is phase two.",
+    "Viable candidates are not errors.",
+    "Hard errors are not SFINAE."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-006",
+   "stem": "Dispatch: successful deduction overload. Resolution is:",
+   "options": [
+    "Hard error (ill-formed instantiation)",
+    "Selected overload (viable)",
+    "Discarded by substitution (SFINAE)",
+    "Dependent lookup at instantiation"
+   ],
+   "correct": 1,
+   "explanation": "Successful substitution makes the candidate viable normally.",
+   "whyWrong": [
+    "Hard errors are not SFINAE.",
+    "SFINAE only prunes the immediate context.",
+    "Dependent lookup is phase two."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-007",
+   "stem": "Dispatch: static_assert in instantiated body fires. Resolution is:",
+   "options": [
+    "Hard error (ill-formed instantiation)",
+    "Discarded by substitution (SFINAE)",
+    "Selected overload (viable)",
+    "Dependent lookup at instantiation"
+   ],
+   "correct": 0,
+   "explanation": "Failures inside the body (beyond immediate context) are hard errors.",
+   "whyWrong": [
+    "SFINAE only prunes the immediate context.",
+    "Viable candidates are not errors.",
+    "Dependent lookup is phase two."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-008",
+   "stem": "Dispatch: unqualified dependent name found via ADL at instantiation. Resolution is:",
+   "options": [
+    "Discarded by substitution (SFINAE)",
+    "Selected overload (viable)",
+    "Dependent lookup at instantiation",
+    "Hard error (ill-formed instantiation)"
+   ],
+   "correct": 2,
+   "explanation": "Dependent names resolve at instantiation when the type is known.",
+   "whyWrong": [
+    "SFINAE only prunes the immediate context.",
+    "Viable candidates are not errors.",
+    "Hard errors are not SFINAE."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-009",
+   "stem": "Dispatch: nested immediate-context trait substitution fails. Resolution is:",
+   "options": [
+    "Hard error (ill-formed instantiation)",
+    "Selected overload (viable)",
+    "Dependent lookup at instantiation",
+    "Discarded by substitution (SFINAE)"
+   ],
+   "correct": 3,
+   "explanation": "Immediate-context substitution failure makes the candidate non-viable silently.",
+   "whyWrong": [
+    "Hard errors are not SFINAE.",
+    "Viable candidates are not errors.",
+    "Dependent lookup is phase two."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-010",
+   "stem": "Dispatch: clean deduction succeeds. Resolution is:",
+   "options": [
+    "Dependent lookup at instantiation",
+    "Discarded by substitution (SFINAE)",
+    "Selected overload (viable)",
+    "Hard error (ill-formed instantiation)"
+   ],
+   "correct": 2,
+   "explanation": "Successful substitution makes the candidate viable normally.",
+   "whyWrong": [
+    "Dependent lookup is phase two.",
+    "SFINAE only prunes the immediate context.",
+    "Hard errors are not SFINAE."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-011",
+   "stem": "Dispatch: deep nested instantiation error. Resolution is:",
+   "options": [
+    "Hard error (ill-formed instantiation)",
+    "Dependent lookup at instantiation",
+    "Selected overload (viable)",
+    "Discarded by substitution (SFINAE)"
+   ],
+   "correct": 0,
+   "explanation": "Failures inside the body (beyond immediate context) are hard errors.",
+   "whyWrong": [
+    "Dependent lookup is phase two.",
+    "Viable candidates are not errors.",
+    "SFINAE only prunes the immediate context."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-012",
+   "stem": "Dispatch: this->dependent_base_member() at instantiation. Resolution is:",
+   "options": [
+    "Dependent lookup at instantiation",
+    "Selected overload (viable)",
+    "Discarded by substitution (SFINAE)",
+    "Hard error (ill-formed instantiation)"
+   ],
+   "correct": 0,
+   "explanation": "Dependent names resolve at instantiation when the type is known.",
+   "whyWrong": [
+    "Viable candidates are not errors.",
+    "SFINAE only prunes the immediate context.",
+    "Hard errors are not SFINAE."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-013",
+   "stem": "Pattern: std::function<int(int)> holding a lambda. Classification is:",
+   "options": [
+    "Compile-time computation",
+    "Static polymorphism (compile-time dispatch)",
+    "Tag/policy selection",
+    "Type erasure (runtime polymorphism)"
+   ],
+   "correct": 3,
+   "explanation": "std::function/variant/any erase the concrete type behind runtime tables.",
+   "whyWrong": [
+    "Metaprogramming computes values, not calls.",
+    "Static dispatch has zero runtime cost.",
+    "Tags are empty-type selectors."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-014",
+   "stem": "Pattern: CRTP Base<T> calling via static_cast. Classification is:",
+   "options": [
+    "Tag/policy selection",
+    "Compile-time computation",
+    "Static polymorphism (compile-time dispatch)",
+    "Type erasure (runtime polymorphism)"
+   ],
+   "correct": 2,
+   "explanation": "CRTP/concepts dispatch entirely at compile time.",
+   "whyWrong": [
+    "Tags are empty-type selectors.",
+    "Metaprogramming computes values, not calls.",
+    "Erasure pays indirection; static dispatch pays code size."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-015",
+   "stem": "Pattern: consteval lookup table generation. Classification is:",
+   "options": [
+    "Compile-time computation",
+    "Static polymorphism (compile-time dispatch)",
+    "Type erasure (runtime polymorphism)",
+    "Tag/policy selection"
+   ],
+   "correct": 0,
+   "explanation": "consteval/constexpr evaluate values during compilation.",
+   "whyWrong": [
+    "Static dispatch has zero runtime cost.",
+    "Erasure pays indirection; static dispatch pays code size.",
+    "Tags are empty-type selectors."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-016",
+   "stem": "Pattern: true_type/false_type tag dispatch. Classification is:",
+   "options": [
+    "Compile-time computation",
+    "Tag/policy selection",
+    "Type erasure (runtime polymorphism)",
+    "Static polymorphism (compile-time dispatch)"
+   ],
+   "correct": 1,
+   "explanation": "Tag types/policy templates select behavior at compile time.",
+   "whyWrong": [
+    "Metaprogramming computes values, not calls.",
+    "Erasure pays indirection; static dispatch pays code size.",
+    "Static dispatch has zero runtime cost."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-017",
+   "stem": "Pattern: std::variant visitation. Classification is:",
+   "options": [
+    "Type erasure (runtime polymorphism)",
+    "Static polymorphism (compile-time dispatch)",
+    "Compile-time computation",
+    "Tag/policy selection"
+   ],
+   "correct": 0,
+   "explanation": "std::function/variant/any erase the concrete type behind runtime tables.",
+   "whyWrong": [
+    "Static dispatch has zero runtime cost.",
+    "Metaprogramming computes values, not calls.",
+    "Tags are empty-type selectors."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-018",
+   "stem": "Pattern: concept-constrained algorithm. Classification is:",
+   "options": [
+    "Type erasure (runtime polymorphism)",
+    "Compile-time computation",
+    "Tag/policy selection",
+    "Static polymorphism (compile-time dispatch)"
+   ],
+   "correct": 3,
+   "explanation": "CRTP/concepts dispatch entirely at compile time.",
+   "whyWrong": [
+    "Erasure pays indirection; static dispatch pays code size.",
+    "Metaprogramming computes values, not calls.",
+    "Tags are empty-type selectors."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-019",
+   "stem": "Pattern: constexpr table built by consteval. Classification is:",
+   "options": [
+    "Type erasure (runtime polymorphism)",
+    "Static polymorphism (compile-time dispatch)",
+    "Tag/policy selection",
+    "Compile-time computation"
+   ],
+   "correct": 3,
+   "explanation": "consteval/constexpr evaluate values during compilation.",
+   "whyWrong": [
+    "Erasure pays indirection; static dispatch pays code size.",
+    "Static dispatch has zero runtime cost.",
+    "Tags are empty-type selectors."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-020",
+   "stem": "Pattern: policy param choosing allocator. Classification is:",
+   "options": [
+    "Compile-time computation",
+    "Type erasure (runtime polymorphism)",
+    "Static polymorphism (compile-time dispatch)",
+    "Tag/policy selection"
+   ],
+   "correct": 3,
+   "explanation": "Tag types/policy templates select behavior at compile time.",
+   "whyWrong": [
+    "Metaprogramming computes values, not calls.",
+    "Erasure pays indirection; static dispatch pays code size.",
+    "Static dispatch has zero runtime cost."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-021",
+   "stem": "Pattern: virtual interface (vtable erasure family). Classification is:",
+   "options": [
+    "Tag/policy selection",
+    "Type erasure (runtime polymorphism)",
+    "Static polymorphism (compile-time dispatch)",
+    "Compile-time computation"
+   ],
+   "correct": 1,
+   "explanation": "std::function/variant/any erase the concrete type behind runtime tables.",
+   "whyWrong": [
+    "Tags are empty-type selectors.",
+    "Static dispatch has zero runtime cost.",
+    "Metaprogramming computes values, not calls."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-022",
+   "stem": "Pattern: template static dispatch. Classification is:",
+   "options": [
+    "Static polymorphism (compile-time dispatch)",
+    "Type erasure (runtime polymorphism)",
+    "Compile-time computation",
+    "Tag/policy selection"
+   ],
+   "correct": 0,
+   "explanation": "CRTP/concepts dispatch entirely at compile time.",
+   "whyWrong": [
+    "Erasure pays indirection; static dispatch pays code size.",
+    "Metaprogramming computes values, not calls.",
+    "Tags are empty-type selectors."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-023",
+   "stem": "Pattern: consteval string processing. Classification is:",
+   "options": [
+    "Tag/policy selection",
+    "Type erasure (runtime polymorphism)",
+    "Static polymorphism (compile-time dispatch)",
+    "Compile-time computation"
+   ],
+   "correct": 3,
+   "explanation": "consteval/constexpr evaluate values during compilation.",
+   "whyWrong": [
+    "Tags are empty-type selectors.",
+    "Erasure pays indirection; static dispatch pays code size.",
+    "Static dispatch has zero runtime cost."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-024",
+   "stem": "Pattern: priority_tag overload selection. Classification is:",
+   "options": [
+    "Compile-time computation",
+    "Static polymorphism (compile-time dispatch)",
+    "Type erasure (runtime polymorphism)",
+    "Tag/policy selection"
+   ],
+   "correct": 3,
+   "explanation": "Tag types/policy templates select behavior at compile time.",
+   "whyWrong": [
+    "Metaprogramming computes values, not calls.",
+    "Static dispatch has zero runtime cost.",
+    "Erasure pays indirection; static dispatch pays code size."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-025",
+   "stem": "Two-phase lookup: dependent name in template body resolved when?",
+   "options": [
+    "Always at instantiation",
+    "Always at definition",
+    "At instantiation (second phase); non-dependent names at definition",
+    "Never (link time)"
+   ],
+   "correct": 2,
+   "explanation": "Dependent names hide until the concrete type is known; ordinary lookup happens at definition.",
+   "whyWrong": [
+    "Instantiation lookup finds dependents",
+    "Definition-time lookup finds non-dependent names",
+    "Link time never resolves names"
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-026",
+   "stem": "ADL (argument-dependent lookup / Koenig lookup) finds functions through argument types' namespaces automatically.",
+   "options": [
+    "False: ADL is manual",
+    "True",
+    "ADL only for operators",
+    "ADL needs using namespace"
+   ],
+   "correct": 1,
+   "explanation": "ADL searches associated namespaces of argument types at unqualified call sites.",
+   "whyWrong": [
+    "ADL is implicit in unqualified calls",
+    "No using-directive needed",
+    "Operators included but not only operators"
+   ],
+   "difficulty": "easy",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-027",
+   "stem": "SFINAE removes candidates silently when substitution fails in the immediate context.",
+   "options": [
+    "False: always hard error",
+    "True (immediate context only)",
+    "Only for enable_if",
+    "Pre-C++20 only"
+   ],
+   "correct": 1,
+   "explanation": "Immediate-context failures prune candidates; deeper failures are hard errors.",
+   "whyWrong": [
+    "Pruned candidates never diagnose",
+    "Body errors still hard-error",
+    "enable_if/concepts exploit this"
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-028",
+   "stem": "C++20 concepts vs SFINAE-era constraints?",
+   "options": [
+    "Concepts replaced templates",
+    "SFINAE banned",
+    "Concepts are runtime checks",
+    "Concepts constrain parameters directly with subsumption + readable diagnostics; SFINAE remains a fallback"
+   ],
+   "correct": 3,
+   "explanation": "requires/concepts express constraints in declarations; satisfaction and subsumption govern overloads.",
+   "whyWrong": [
+    "Templates remain",
+    "SFINAE legal",
+    "Constraints are compile-time"
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-029",
+   "stem": "CRTP: Base<T> calls Derived behavior how?",
+   "options": [
+    "Runtime vtable dispatch",
+    "Via static_cast<T*>(this) at compile time: static polymorphism, zero dispatch cost, no vptr",
+    "Macro rewriting",
+    "Virtual inheritance"
+   ],
+   "correct": 1,
+   "explanation": "CRTP gets polymorphic interfaces with compile-time dispatch.",
+   "whyWrong": [
+    "All dispatch compile-time",
+    "Pure template mechanism",
+    "No diamond involved"
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-030",
+   "stem": "Fold expressions: direction matters for?",
+   "options": [
+    "Non-commutative operators and empty packs (identity element needed)",
+    "Never - direction irrelevant",
+    "Empty packs always fold to zero",
+    "Only left folds exist"
+   ],
+   "correct": 0,
+   "explanation": "Fold direction + init determine semantics; empty packs need an identity for most ops.",
+   "whyWrong": [
+    "Left: ((i op a) op b)",
+    "Empty-pack rules differ per operator",
+    "Right: (a op (b op i))"
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-031",
+   "stem": "Explicit instantiation generates in one TU; extern template suppresses elsewhere.",
+   "options": [
+    "False",
+    "Never works",
+    "Class-only",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-032",
+   "stem": "f(T) deduction from f(int&) deduces T=int.",
+   "options": [
+    "Deduction fails",
+    "True",
+    "T=const int",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "The standard rule is as stated."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-033",
+   "stem": "C++20 non-type template params must be structural types.",
+   "options": [
+    "Integrals only, ever",
+    "Any type allowed",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "The standard rule is as stated."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-034",
+   "stem": "More specialized concept wins via subsumption in overload resolution.",
+   "options": [
+    "Always ambiguous",
+    "True",
+    "First declared wins",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "The standard rule is as stated."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-035",
+   "stem": "requires-expression checks satisfiability without instantiating.",
+   "options": [
+    "Runtime check",
+    "True",
+    "Definitions only",
+    "False (instantiates)"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "Phase confusion is the classic trap.",
+    "The standard rule is as stated."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-036",
+   "stem": "ADL finds associated-namespace functions in unqualified calls.",
+   "options": [
+    "False",
+    "Operators never",
+    "True",
+    "Needs using-directive"
+   ],
+   "correct": 2,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-037",
+   "stem": "CTAD deduces class templates from initializer lists.",
+   "options": [
+    "Explicit args required",
+    "True",
+    "False",
+    "C++23 only"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-038",
+   "stem": "Variable templates instantiate per-type statics lazily.",
+   "options": [
+    "False",
+    "True",
+    "Runtime values",
+    "Always shared"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-039",
+   "stem": "Dependent base members need this-> qualification.",
+   "options": [
+    "True",
+    "False (style only)",
+    "Non-template too",
+    "Virtuals exempt"
+   ],
+   "correct": 0,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-040",
+   "stem": "enable_if in return type and in default param both enable SFINAE.",
+   "options": [
+    "True",
+    "Different eras",
+    "False",
+    "enable_if IS a concept"
+   ],
+   "correct": 0,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-041",
+   "stem": "Empty-pack fold without identity is ill-formed for most operators.",
+   "options": [
+    "True",
+    "False",
+    "Silently true",
+    "Defaults to zero"
+   ],
+   "correct": 0,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-042",
+   "stem": "CRTP cannot call Derived ctor from Base ctor safely (object not yet Derived).",
+   "options": [
+    "False (safe)",
+    "Works via cast",
+    "True",
+    "Use virtuals instead"
+   ],
+   "correct": 2,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-043",
+   "stem": "Returning by value from templated function decays references (auto).",
+   "options": [
+    "False",
+    "decltype same",
+    "Preserves refs",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-044",
+   "stem": "forward<T> on lvalue-deduced T returns lvalue.",
+   "options": [
+    "True",
+    "Only for auto&&",
+    "False (always rvalue)",
+    "move same"
+   ],
+   "correct": 0,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-045",
+   "stem": "Concepts can constrain return types and variables, not only params.",
+   "options": [
+    "Runtime only",
+    "True",
+    "C++26 only",
+    "False (params only)"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "Phase confusion is the classic trap.",
+    "The standard rule is as stated."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-046",
+   "stem": "Deduction failure in immediate context is SFINAE, not hard error.",
+   "options": [
+    "Hard error always",
+    "True",
+    "Link error",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "Phase confusion is the classic trap.",
+    "The standard rule is as stated."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-047",
+   "stem": "Specialization must be declared before use in the TU.",
+   "options": [
+    "False",
+    "True",
+    "Link-time fix",
+    "Any order fine"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-048",
+   "stem": "Partial specialization ordering by specificity, ambiguity errors otherwise.",
+   "options": [
+    "Declaration order wins",
+    "First wins",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Phase confusion is the classic trap.",
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "The standard rule is as stated."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-049",
+   "stem": "sizeof...(args) gives pack size at compile time.",
+   "options": [
+    "Only in folds",
+    "Needs instantiation",
+    "True",
+    "False (runtime)"
+   ],
+   "correct": 2,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "Phase confusion is the classic trap.",
+    "The standard rule is as stated."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-050",
+   "stem": "requires on a concept definition composes with && and negation.",
+   "options": [
+    "False",
+    "True",
+    "Single classes only",
+    "Runtime logic"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "The standard rule is as stated.",
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "Phase confusion is the classic trap."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-051",
+   "stem": "ADL does not find non-associated namespaces.",
+   "options": [
+    "Finds globals always",
+    "True",
+    "False (finds all)",
+    "Needs using"
+   ],
+   "correct": 1,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Phase confusion is the classic trap.",
+    "The standard rule is as stated.",
+    "Opposite behaviours belong to other phases or mechanisms."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-052",
+   "stem": "Template default arguments are instantiated lazily too.",
+   "options": [
+    "True",
+    "Always eager",
+    "False",
+    "Runtime defaults"
+   ],
+   "correct": 0,
+   "explanation": "As stated by the standard template rules (phases, deduction, constraints).",
+   "whyWrong": [
+    "Opposite behaviours belong to other phases or mechanisms.",
+    "The standard rule is as stated.",
+    "Phase confusion is the classic trap."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-053",
+   "stem": "Two-phase lookup resolves dependent names at instantiation.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-054",
+   "stem": "ADL finds only associated namespaces automatically.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-055",
+   "stem": "SFINAE prunes candidates only in the immediate context.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-056",
+   "stem": "Concepts are runtime checks.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-057",
+   "stem": "CRTP dispatch uses the vtable.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-058",
+   "stem": "Empty-pack folds always yield zero.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-059",
+   "stem": "Deduction failure in immediate context is silently discarded.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-060",
+   "stem": "Deep instantiation errors are SFINAE.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-061",
+   "stem": "extern template prevents implicit instantiation in other TUs.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-062",
+   "stem": "Class template argument deduction needs explicit arguments.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-063",
+   "stem": "Variable templates are instantiated eagerly for all types.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-064",
+   "stem": "Dependent base members need this-> to be found.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-065",
+   "stem": "auto return preserves reference category.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-066",
+   "stem": "decltype(auto) preserves reference category.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-067",
+   "stem": "Concepts can constrain variables and return types.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-068",
+   "stem": "Specializations can be declared after first use freely.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-069",
+   "stem": "Partial specialization picks the most specialized viable.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-070",
+   "stem": "sizeof...(pack) is a runtime value.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-071",
+   "stem": "requires-expressions require instantiation to check.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-072",
+   "stem": "ADL searches all visible namespaces.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-073",
+   "stem": "Template defaults are instantiated eagerly.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "Specified rules govern here.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-074",
+   "stem": "forward<T> on lvalue T returns an lvalue.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-075",
+   "stem": "move(x) actually moves bytes at runtime.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-076",
+   "stem": "Concepts subsume via logical AND of constraints.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-077",
+   "stem": "Tag dispatch is a runtime switch.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-078",
+   "stem": "std::function type-erases callables.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-079",
+   "stem": "CRTP can safely call Derived ctor from Base ctor.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-080",
+   "stem": "enable_if is a C++20 concept.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-081",
+   "stem": "Fold direction never matters.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-082",
+   "stem": "constexpr evaluation is lazy by default.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-083",
+   "stem": "consteval forces compile-time evaluation.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-084",
+   "stem": "Dependent names are found at definition time only.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-085",
+   "stem": "Substitution into nested immediate contexts can SFINAE.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-086",
+   "stem": "CRTP incurs a vtable per class.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-087",
+   "stem": "Concepts participate in overload ranking via subsumption.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "medium",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-088",
+   "stem": "Explicit instantiation definition must appear before use in that TU.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-089",
+   "stem": "extern template declaration alone generates code.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-090",
+   "stem": "Concept satisfaction is checked at compile time.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-091",
+   "stem": "requires-clauses participate in SFINAE-style pruning.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-092",
+   "stem": "Dependent bases hide members in two-phase lookup.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-093",
+   "stem": "this-> is needed only for virtual dependent members.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-094",
+   "stem": "ADL is disabled by qualified calls (std::func()).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No such qualification applies."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-095",
+   "stem": "Qualified calls still consider ADL candidates? No - qualification suppresses ADL.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-096",
+   "stem": "Fold expressions require at least one pack element always.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "Specified rules govern here.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-097",
+   "stem": "Unary right fold needs no init only for suitable operators.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No such qualification applies.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-098",
+   "stem": "Binary folds take an init expression.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-099",
+   "stem": "sizeof... works on function parameter packs.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No such qualification applies.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  },
+  {
+   "id": "t09-100",
+   "stem": "Template argument deduction prefers exact matches over conversions.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No such qualification applies.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t09",
+   "topicName": "Templates and Generic Programming"
+  }
+ ]
+}

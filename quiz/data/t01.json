@@ -1,0 +1,2007 @@
+{
+ "topic": "t01",
+ "name": "How a Program Comes to Life",
+ "description": "Compilation, linking, translation units, ODR, initialization order",
+ "questions": [
+  {
+   "id": "t01-001",
+   "stem": "What is a translation unit (TU)?",
+   "options": [
+    "One source file expanded by preprocessing (headers inlined textually) and compiled independently before linking",
+    "A .cpp file that includes no headers",
+    "The final executable after linking all object files",
+    "One function plus every function it calls"
+   ],
+   "correct": 0,
+   "explanation": "A TU is one source file plus everything its #includes splice in, compiled on its own. The compiler never sees other .cpp files, so cross-file calls resolve at link time.",
+   "whyWrong": [
+    "A TU almost always includes headers; preprocessing splices them in.",
+    "That is the linked program image - the linker's output, not a TU.",
+    "Functions are not the unit of compilation; a TU may hold many functions."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-002",
+   "stem": "Build fails: 'undefined reference to foo()'. Which stage reports this, and what does it mean?",
+   "options": [
+    "Assembler: the call instruction encoding is invalid",
+    "Compiler: foo() is not declared in this file",
+    "Linker: a call to foo() was compiled, but no definition of foo() was linked into the program",
+    "Preprocessor: the header declaring foo() was not found"
+   ],
+   "correct": 2,
+   "explanation": "The compiler emits a call stub expecting a definition later; merging object files found none - typically a missing .cpp in the build or a signature mismatch changing the mangled name.",
+   "whyWrong": [
+    "The assembler does not resolve cross-file symbols; the linker does.",
+    "An undeclared name fails at compile time, before object code exists.",
+    "A missing header fails in preprocessing, much earlier."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-003",
+   "stem": "A header defines one ordinary (non-inline, non-template) function; two .cpp files include it.",
+   "options": [
+    "Crash the first time the second copy is called",
+    "Link error: multiple definition - each TU emits its own strong copy of the function",
+    "The compiler silently keeps only the first copy",
+    "It works: the linker deduplicates identical functions automatically"
+   ],
+   "correct": 1,
+   "explanation": "Each TU emits a strong global symbol with the same mangled name. The linker refuses to merge strong duplicates - the ODR allows exactly one definition per function program-wide.",
+   "whyWrong": [
+    "The failure occurs at link time, before the program runs.",
+    "Compilers do not silently discard strong definitions; merging applies only to inline/template (COMDAT) symbols.",
+    "Deduplication applies to inline and template code, not ordinary functions."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-004",
+   "stem": "Global g1's constructor (a.cpp) reads global g2 (b.cpp); sometimes g2 is still zero. Why?",
+   "options": [
+    "A data race between the two constructors",
+    "g2 was destroyed before g1 was constructed",
+    "The linker discarded g2 because main() never references it",
+    "Static initialization order fiasco: cross-TU dynamic initialization order is unspecified, so g2 may not exist yet"
+   ],
+   "correct": 3,
+   "explanation": "Within one TU order is definition order; across TUs it is unspecified. Reading g2 before its initialization uses an object whose lifetime has not begun. Fix: construct-on-first-use (function-local static).",
+   "whyWrong": [
+    "Pre-main initialization is single-threaded; there is no race.",
+    "Destruction runs after main, in reverse order of completed construction.",
+    "Unreferenced status does not drop globals with dynamic initializers."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-005",
+   "stem": "Why does an inline variable (C++17) in a header exist? What does it guarantee?",
+   "options": [
+    "One shared instance program-wide although the definition appears in many TUs (merged by the linker)",
+    "The variable becomes usable in constant expressions everywhere",
+    "Storage is eliminated and every access is inlined",
+    "Each TU gets its own copy, like internal linkage"
+   ],
+   "correct": 0,
+   "explanation": "Inline variables may be defined in many TUs (ODR-exempt) yet denote one entity: the linker merges the weak copies into a single instance. It is the modern header-global idiom.",
+   "whyWrong": [
+    "That is constexpr's promise; inline alone does not imply it.",
+    "Inline here governs linkage identity, not access optimization; one object remains.",
+    "A per-TU copy is internal linkage (static) - the opposite guarantee."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-006",
+   "stem": "Omitting extern \"C\" breaks a C/C++ boundary. Why?",
+   "options": [
+    "C++ mangling encodes signature into the symbol name; extern \"C\" suppresses it so the symbol is the plain name C expects",
+    "Mangling encrypts symbols against reverse engineering",
+    "Mangling resolves overloads at link time via register matching",
+    "extern \"C\" makes the function thread-safe without synchronization"
+   ],
+   "correct": 0,
+   "explanation": "C++ needs distinct symbols per overload, so the compiler encodes the signature (e.g. _Z3fooi). C expects plain 'foo'; extern \"C\" disables mangling on both sides.",
+   "whyWrong": [
+    "Mangling is a reversible, vendor-specific encoding - not encryption.",
+    "Overload choice happens at compile time; mangling only names the winner.",
+    "Language linkage is unrelated to thread-safety."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-007",
+   "stem": "A .cpp includes a header that does not exist. What fails FIRST?",
+   "options": [
+    "Nothing: the include is silently skipped",
+    "Linking: undefined reference to the header's symbols",
+    "The compiler proper: syntax error inside the missing header",
+    "Preprocessing: fatal error, header not found - compilation never starts"
+   ],
+   "correct": 3,
+   "explanation": "Stages run in order: preprocessing splices #include files first. A missing file stops everything; compiler proper and linker never run.",
+   "whyWrong": [
+    "Missing includes are fatal (unless guarded by __has_include).",
+    "Linking happens last, after every TU compiles.",
+    "There is no header to parse, so no syntax error inside it exists."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-008",
+   "stem": "Header H defines class Widget. Two TUs compiled it with different macros changing a member's type. No compile/link error. Real problem?",
+   "options": [
+    "Nothing: the linker selects the wider definition",
+    "Safe: each TU uses only its own layout consistently",
+    "A harmless macro-redefinition warning",
+    "ODR violation (ill-formed, NDR): two definitions of Widget, so member offsets differ per TU - silent UB when objects cross TU boundaries"
+   ],
+   "correct": 3,
+   "explanation": "The ODR demands one definition per entity program-wide. Two class definitions are ill-formed NDR; in practice members land at different offsets depending on which TU touches the object.",
+   "whyWrong": [
+    "Linkers match symbol names, not layouts; they cannot reconcile this.",
+    "Objects routinely cross TU boundaries (returned by one TU, used in another).",
+    "The consequence is UB, not a benign warning."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-009",
+   "stem": "Two function-local statics guarded by C++11 magic statics: 'static Cache c = build();' first accessed concurrently by two threads.",
+   "options": [
+    "It was initialized before main on the main thread",
+    "Both threads may run build() concurrently; one result wins",
+    "It data-races unless you add your own mutex",
+    "build() runs exactly once; the second thread blocks until initialization finishes"
+   ],
+   "correct": 3,
+   "explanation": "Since C++11, function-local static initialization is thread-safe: a compiler guard serializes first access. This underpins construct-on-first-use singletons.",
+   "whyWrong": [
+    "Function-local statics initialize lazily on first use, not at startup.",
+    "Double initialization is exactly what the guard prevents.",
+    "Unsynchronized first access was pre-C++11 behavior, not current."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-010",
+   "stem": "Template definition lives in a .cpp; header only declares it; another TU calls it. Result?",
+   "options": [
+    "Works: the linker finds the definition in the .cpp",
+    "Compile error inside the defining TU",
+    "Works, but only at -O0",
+    "Link error: undefined reference - the caller TU cannot see the definition, so it cannot instantiate"
+   ],
+   "correct": 3,
+   "explanation": "Instantiation is per-TU from visible definitions. The defining TU compiled only the pattern; no concrete symbol exists for the caller to link against. Hence definitions live in headers or are explicitly instantiated.",
+   "whyWrong": [
+    "The linker resolves symbols, not templates; no body exists to find.",
+    "The defining TU is fine; failure surfaces at link in the caller.",
+    "Optimization level does not affect instantiation visibility."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-011",
+   "stem": "Calling an un-mangled C library function from C++ without extern \"C\" gives 'undefined reference to _Z1fv...'. Cause?",
+   "options": [
+    "The CPU lacks a hardware instruction for the operation",
+    "sqrt-style functions are macros and never reach the linker",
+    "Linkage mismatch: mangling produced a different symbol name than the library exports",
+    "The library was compiled without optimization"
+   ],
+   "correct": 2,
+   "explanation": "Symbol names must match exactly across the boundary. A missing extern \"C\" mangles the caller's reference while the library exports the plain name.",
+   "whyWrong": [
+    "x86-64 SSE always provides the instruction; this is a naming issue.",
+    "A macro would expand away; here a real symbol reference exists but mismatches.",
+    "Optimization level never changes symbol names."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-012",
+   "stem": "What distinguishes constant initialization from dynamic initialization of a namespace-scope object?",
+   "options": [
+    "Two names for the same mechanism",
+    "Constant happens inside main's first line; dynamic at exit",
+    "Constant: done at compile/load time from a constant expression, no user code; dynamic: constructors run before main in unspecified cross-TU order",
+    "Dynamic is performed by the linker; constant by the loader"
+   ],
+   "correct": 2,
+   "explanation": "Constantly-initialized objects are ready before any dynamic initialization and are safe to touch during other globals' construction. Dynamic initialization calls constructors - where init-order bugs live.",
+   "whyWrong": [
+    "They differ in timing and cross-TU safety guarantees.",
+    "Both run before main; exit-time work is destruction.",
+    "Initialization order is a language/runtime matter, not linker merging."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-013",
+   "stem": "Same code: -O0 sensible, -O2 garbage. Most likely cause?",
+   "options": [
+    "Undefined behavior in the source (uninitialized read, signed overflow, dangling reference) exploited by the optimizer at -O2",
+    "The -O2 optimizer corrupts random variables",
+    "UB exists only at -O2 by definition",
+    "The program is correct; -O0 miscompiles"
+   ],
+   "correct": 0,
+   "explanation": "UB means no requirements are imposed; optimizers assume it never happens and transform accordingly. Garbage-at-O2/clean-at-O0 is the classic UB signature, not an optimizer bug.",
+   "whyWrong": [
+    "Battle-tested optimizers rarely err; source UB is the usual cause.",
+    "UB is a property of the program; flags only change its visibility.",
+    "Conforming programs must behave identically at both levels."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-014",
+   "stem": "Main downside of a unity (jumbo) build merging many .cpp files into few TUs?",
+   "options": [
+    "The linker is bypassed",
+    "Executables are always smaller",
+    "Cross-file macro/name collisions (shared using-directives, anonymous namespaces) and whole-TU rebuilds on any single-file edit",
+    "Optimization is disabled in unity builds"
+   ],
+   "correct": 2,
+   "explanation": "Unity builds concatenate sources: macros and using-directives leak between files, causing order-dependent collisions, and incremental rebuild granularity is lost.",
+   "whyWrong": [
+    "The linker still runs; fewer TUs is the benefit.",
+    "Size is incidental, not the defining trade-off.",
+    "Optimization is unaffected; the costs are coupling and rebuild size."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-015",
+   "stem": "A precompiled header (PCH) is stale after a popular header changes. Typical symptom?",
+   "options": [
+    "No downside; PCHs perfectly self-invalidate always",
+    "Only multiple-definition link errors",
+    "Bizarre errors or silent miscompiles until PCH rebuild: TUs compile against yesterday's serialized declarations",
+    "The compiler refuses PCHs after the first edit"
+   ],
+   "correct": 2,
+   "explanation": "A PCH snapshots compiler state; missed invalidation means TUs trust stale declarations. Proper build systems hash PCH inputs; hand-rolled setups are the footgun.",
+   "whyWrong": [
+    "Stale-PCH bugs are well known; tracking mitigates, not eliminates by magic.",
+    "Multiple definitions are linkage, not PCH freshness.",
+    "Compilers accept PCHs; freshness is the build system's responsibility."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-016",
+   "stem": "'void f(int);' declared identically in TU1 and TU2, defined once in TU3. Same entity?",
+   "options": [
+    "No: each TU owns a private f",
+    "No: shared functions must be declared in headers",
+    "Only if both TUs include the same header path",
+    "Yes: identical declarations in the same scope denote one function program-wide"
+   ],
+   "correct": 3,
+   "explanation": "Entity identity is by scope+signature, not file. Headers are a consistency convention; hand-copied declarations risk drift (link-time mangled-name mismatch).",
+   "whyWrong": [
+    "Per-TU copies apply only to internal-linkage entities.",
+    "Headers help humans; the language rule is signature-based.",
+    "File paths are irrelevant to identity."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-017",
+   "stem": "What does --no-undefined protect when linking a shared library?",
+   "options": [
+    "Link fails immediately if the .so references undefined symbols, instead of deferring errors to consumers at load",
+    "Faster linking by skipping symbol resolution",
+    "Every symbol becomes weak automatically",
+    "Undefined symbols resolve from any loaded library at runtime"
+   ],
+   "correct": 0,
+   "explanation": "Shared libraries may link with undefined symbols by default (resolved from the main program at load). --no-undefined turns missing dependencies into link-time errors where introduced.",
+   "whyWrong": [
+    "It adds strictness; nothing is skipped.",
+    "Weak conversion is unrelated to requiring definitions.",
+    "That permissive resolution is the default being disabled."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-018",
+   "stem": "Compiled with -fvisibility=hidden; client link fails on a public API function lacking attributes. Why?",
+   "options": [
+    "Visibility strips only debug symbols; exports remain",
+    "The symbol is absent from the .so's dynamic exports, so clients cannot bind to it",
+    "Clients should receive an inlined copy automatically",
+    "Library global constructors stop running"
+   ],
+   "correct": 1,
+   "explanation": "Hidden visibility keeps symbols out of dynamic exports unless annotated visibility(\"default\"). Public APIs need an export macro; unannotated ones vanish.",
+   "whyWrong": [
+    "It governs the dynamic symbol table, not debug info.",
+    "No automatic cross-library inlining occurs.",
+    "Initializers still run via .init_array regardless of visibility."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-019",
+   "stem": "New .cpp forgotten in CMakeLists: compiles fine, link fails. Why no compiler warning?",
+   "options": [
+    "CMake tells the compiler to ignore symbols from unlisted files",
+    "Undefined references are runtime errors",
+    "The compiler suppresses warnings about missing files",
+    "Separate compilation: each TU is compiled against declarations only, blind to other files; only the linker sees the whole program"
+   ],
+   "correct": 3,
+   "explanation": "Each TU compiles in isolation. Missing definitions are detectable only when object files merge - the link error is the model working as designed.",
+   "whyWrong": [
+    "CMake lists files; it does not hide link errors.",
+    "Undefined reference is a static link-time error, caught before the program exists.",
+    "Nothing is suppressed; the compiler lacks the information entirely."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-020",
+   "stem": "Linker meets 5 identical COMDAT copies of an inline function. What happens?",
+   "options": [
+    "Multiple-definition error without --allow-multiple-definition",
+    "Winner randomized per run, changing semantics",
+    "Copies are concatenated into one longer function",
+    "One copy kept, duplicates discarded; all references bind to the single surviving instance"
+   ],
+   "correct": 3,
+   "explanation": "Inline/template/inline-variable symbols are weak COMDAT; the linker merges duplicates by design - that makes header definitions legal across TUs.",
+   "whyWrong": [
+    "That error is for strong symbols; weak duplicates merge silently.",
+    "Choice is arbitrary but semantically irrelevant under the ODR.",
+    "Identical copies are deduplicated, not concatenated."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-021",
+   "stem": "Destruction order of namespace-scope objects across TUs is:",
+   "options": [
+    "Exact reverse of the order their constructors completed initialization",
+    "Unspecified, unrelated to construction; each TU destroys independently",
+    "Definition order in the alphabetically first TU",
+    "Always identical to construction order"
+   ],
+   "correct": 0,
+   "explanation": "Construction order across TUs is unspecified, but destruction deterministically unwinds it in reverse completion order - code may rely on that, never on cross-TU construction order.",
+   "whyWrong": [
+    "Teardown is strictly ordered; arbitrary order would make safe teardown impossible.",
+    "No alphabetical/filename rule exists in the language.",
+    "Construction is unspecified across TUs; destruction is its exact reverse."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-022",
+   "stem": "'int a = f(); int b = g();' where f() reads b. Within one TU. Result?",
+   "options": [
+    "a initializes before b (definition order); f() reads b before its lifetime begins - UB, masked in practice by zero-initialization",
+    "Defined: reading the zero-initialized value is harmless",
+    "A link-time error only",
+    "Defined: TUs initialize in reverse definition order, so b is ready"
+   ],
+   "correct": 0,
+   "explanation": "Within a TU, order is definition order: a then b. Reading b during a's initialization is UB; value-initialization merely masks it until you reorder or change types.",
+   "whyWrong": [
+    "Zero storage guarantees bytes exist, not that lifetime has begun.",
+    "It compiles and links; the failure is runtime UB.",
+    "Reverse order applies to destruction, not initialization."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-023",
+   "stem": "A build error reads: 'magic' is not replaced: #define NAME get_name() then writing NAME2 left unexpanded because expansion only applies to whole tokens. Which stage produces it?",
+   "options": [
+    "Assembler",
+    "Linker",
+    "Preprocessor",
+    "Compiler proper"
+   ],
+   "correct": 2,
+   "explanation": "Textual stage: #include splicing, macro expansion, conditional inclusion - before any parsing.",
+   "whyWrong": [
+    "The assembler encodes instructions; definition-vs-reference resolution belongs to the linker.",
+    "Linking is the final stage; it never sees source text or expands macros.",
+    "The compiler proper works per TU; cross-TU symbol resolution is not its job."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-024",
+   "stem": "A build error reads: 'no matching function for call': argument types do not match any visible declaration. Which stage produces it?",
+   "options": [
+    "Compiler proper",
+    "Assembler",
+    "Preprocessor",
+    "Linker"
+   ],
+   "correct": 0,
+   "explanation": "Parses, checks types, generates code per TU - it never sees other .cpp files.",
+   "whyWrong": [
+    "The assembler encodes instructions; definition-vs-reference resolution belongs to the linker.",
+    "Preprocessing is purely textual and runs before parsing; it cannot check types or links.",
+    "Linking is the final stage; it never sees source text or expands macros."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-025",
+   "stem": "A build error reads: 'Error: junk at end of line' from the .s file: invalid assembly text produced for an exotic instruction. Which stage produces it?",
+   "options": [
+    "Linker",
+    "Preprocessor",
+    "Assembler",
+    "Compiler proper"
+   ],
+   "correct": 2,
+   "explanation": "Turns assembly text into machine code and relocatable object files; it does not resolve cross-file symbols.",
+   "whyWrong": [
+    "Linking is the final stage; it never sees source text or expands macros.",
+    "Preprocessing is purely textual and runs before parsing; it cannot check types or links.",
+    "The compiler proper works per TU; cross-TU symbol resolution is not its job."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-026",
+   "stem": "A build error reads: warning: relocation against a discarded section / 'undefined reference' while merging objects. Which stage produces it?",
+   "options": [
+    "Assembler",
+    "Compiler proper",
+    "Preprocessor",
+    "Linker"
+   ],
+   "correct": 3,
+   "explanation": "Merges all object files, resolves symbol definitions/references, lays out the final image.",
+   "whyWrong": [
+    "The assembler encodes instructions; definition-vs-reference resolution belongs to the linker.",
+    "The compiler proper works per TU; cross-TU symbol resolution is not its job.",
+    "Preprocessing is purely textual and runs before parsing; it cannot check types or links."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-027",
+   "stem": "A build error reads: '#include <missing.hpp>' -> fatal error: No such file or directory. Which stage produces it?",
+   "options": [
+    "Compiler proper",
+    "Assembler",
+    "Linker",
+    "Preprocessor"
+   ],
+   "correct": 3,
+   "explanation": "Textual stage: #include splicing, macro expansion, conditional inclusion - before any parsing.",
+   "whyWrong": [
+    "The compiler proper works per TU; cross-TU symbol resolution is not its job.",
+    "The assembler encodes instructions; definition-vs-reference resolution belongs to the linker.",
+    "Linking is the final stage; it never sees source text or expands macros."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-028",
+   "stem": "A build error reads: 'cannot convert int to Widget*': type checking during code generation. Which stage produces it?",
+   "options": [
+    "Assembler",
+    "Preprocessor",
+    "Linker",
+    "Compiler proper"
+   ],
+   "correct": 3,
+   "explanation": "Parses, checks types, generates code per TU - it never sees other .cpp files.",
+   "whyWrong": [
+    "The assembler encodes instructions; definition-vs-reference resolution belongs to the linker.",
+    "Preprocessing is purely textual and runs before parsing; it cannot check types or links.",
+    "Linking is the final stage; it never sees source text or expands macros."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-029",
+   "stem": "A build error reads: 'undefined reference to Widget::draw() const': every TU compiled, but no definition exists. Which stage produces it?",
+   "options": [
+    "Preprocessor",
+    "Assembler",
+    "Linker",
+    "Compiler proper"
+   ],
+   "correct": 2,
+   "explanation": "Merges all object files, resolves symbol definitions/references, lays out the final image.",
+   "whyWrong": [
+    "Preprocessing is purely textual and runs before parsing; it cannot check types or links.",
+    "The assembler encodes instructions; definition-vs-reference resolution belongs to the linker.",
+    "The compiler proper works per TU; cross-TU symbol resolution is not its job."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-030",
+   "stem": "A build error reads: macro arity error: 'macro \"MAX\" passed 3 arguments, but takes just 2'. Which stage produces it?",
+   "options": [
+    "Assembler",
+    "Preprocessor",
+    "Compiler proper",
+    "Linker"
+   ],
+   "correct": 1,
+   "explanation": "Textual stage: #include splicing, macro expansion, conditional inclusion - before any parsing.",
+   "whyWrong": [
+    "The assembler encodes instructions; definition-vs-reference resolution belongs to the linker.",
+    "The compiler proper works per TU; cross-TU symbol resolution is not its job.",
+    "Linking is the final stage; it never sees source text or expands macros."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-031",
+   "stem": "What linkage does namespace-scope 'int counter;' in a header, not static/inline have?",
+   "options": [
+    "No linkage",
+    "Inline (external, ODR-exempt)",
+    "Internal linkage",
+    "External linkage"
+   ],
+   "correct": 3,
+   "explanation": "Visible program-wide by mangled name; exactly one definition may exist.",
+   "whyWrong": [
+    "Block-scope names vanish at scope exit; they are not TU- or program-visible.",
+    "Inline only deduplicates external entities; it does not make them private or scopeless.",
+    "Internal entities are TU-private - no cross-TU sharing occurs."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-032",
+   "stem": "What linkage does namespace-scope 'static int counter;' in a header have?",
+   "options": [
+    "External linkage",
+    "Internal linkage",
+    "Inline (external, ODR-exempt)",
+    "No linkage"
+   ],
+   "correct": 1,
+   "explanation": "Visible only in its TU; each TU including it gets a distinct entity.",
+   "whyWrong": [
+    "External entities are shared program-wide and cannot be duplicated.",
+    "Inline only deduplicates external entities; it does not make them private or scopeless.",
+    "Block-scope names vanish at scope exit; they are not TU- or program-visible."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-033",
+   "stem": "What linkage does namespace-scope 'inline int counter;' in a header have?",
+   "options": [
+    "No linkage",
+    "External linkage",
+    "Internal linkage",
+    "Inline (external, ODR-exempt)"
+   ],
+   "correct": 3,
+   "explanation": "External identity but definitions may repeat in every TU; the linker merges them into one instance.",
+   "whyWrong": [
+    "Block-scope names vanish at scope exit; they are not TU- or program-visible.",
+    "External entities are shared program-wide and cannot be duplicated.",
+    "Internal entities are TU-private - no cross-TU sharing occurs."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-034",
+   "stem": "What linkage does function parameter 'int retries' of void connect(int retries) have?",
+   "options": [
+    "Internal linkage",
+    "No linkage",
+    "External linkage",
+    "Inline (external, ODR-exempt)"
+   ],
+   "correct": 1,
+   "explanation": "Visible only within its scope; storage is typically automatic and the name perishes at scope exit.",
+   "whyWrong": [
+    "Internal entities are TU-private - no cross-TU sharing occurs.",
+    "External entities are shared program-wide and cannot be duplicated.",
+    "Inline only deduplicates external entities; it does not make them private or scopeless."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-035",
+   "stem": "What linkage does local variable 'int local_count' inside a member function body have?",
+   "options": [
+    "No linkage",
+    "Internal linkage",
+    "Inline (external, ODR-exempt)",
+    "External linkage"
+   ],
+   "correct": 0,
+   "explanation": "Visible only within its scope; storage is typically automatic and the name perishes at scope exit.",
+   "whyWrong": [
+    "Internal entities are TU-private - no cross-TU sharing occurs.",
+    "Inline only deduplicates external entities; it does not make them private or scopeless.",
+    "External entities are shared program-wide and cannot be duplicated."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-036",
+   "stem": "What linkage does namespace-scope 'const int limits[] = {...};' in a header (const at namespace scope implies internal linkage) have?",
+   "options": [
+    "No linkage",
+    "Internal linkage",
+    "Inline (external, ODR-exempt)",
+    "External linkage"
+   ],
+   "correct": 1,
+   "explanation": "Visible only in its TU; each TU including it gets a distinct entity.",
+   "whyWrong": [
+    "Block-scope names vanish at scope exit; they are not TU- or program-visible.",
+    "Inline only deduplicates external entities; it does not make them private or scopeless.",
+    "External entities are shared program-wide and cannot be duplicated."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-037",
+   "stem": "What linkage does an ordinary function definition 'void draw() {}' appearing in one .cpp only have?",
+   "options": [
+    "No linkage",
+    "External linkage",
+    "Inline (external, ODR-exempt)",
+    "Internal linkage"
+   ],
+   "correct": 1,
+   "explanation": "Visible program-wide by mangled name; exactly one definition may exist.",
+   "whyWrong": [
+    "Block-scope names vanish at scope exit; they are not TU- or program-visible.",
+    "Inline only deduplicates external entities; it does not make them private or scopeless.",
+    "Internal entities are TU-private - no cross-TU sharing occurs."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-038",
+   "stem": "What linkage does 'inline constexpr int kMax = 4096;' in a header have?",
+   "options": [
+    "No linkage",
+    "Inline (external, ODR-exempt)",
+    "Internal linkage",
+    "External linkage"
+   ],
+   "correct": 1,
+   "explanation": "External identity but definitions may repeat in every TU; the linker merges them into one instance.",
+   "whyWrong": [
+    "Block-scope names vanish at scope exit; they are not TU- or program-visible.",
+    "Internal entities are TU-private - no cross-TU sharing occurs.",
+    "External entities are shared program-wide and cannot be duplicated."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-039",
+   "stem": "Scenario: 'void helper() {}' (ordinary function) defined in a header included by 3 TUs. What happens at link time?",
+   "options": [
+    "Link error: multiple definition",
+    "Silent ODR-violation UB",
+    "Works, one definition per TU copy",
+    "Merged into one entity (COMDAT)"
+   ],
+   "correct": 0,
+   "explanation": "Strong duplicate symbols are rejected by the linker - exactly the ODR enforcement you see.",
+   "whyWrong": [
+    "UB requires differing definitions of the same entity; identical strong duplicates error out instead.",
+    "That requires internal linkage; external entities are shared, not per-TU.",
+    "Merging applies only to weak/inline/template symbols, not strong ones."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-040",
+   "stem": "Scenario: 'inline void helper() {}' defined in a header included by 3 TUs. What happens at link time?",
+   "options": [
+    "Works, one definition per TU copy",
+    "Link error: multiple definition",
+    "Merged into one entity (COMDAT)",
+    "Silent ODR-violation UB"
+   ],
+   "correct": 2,
+   "explanation": "Weak/inline symbols are deduplicated by the linker into a single instance.",
+   "whyWrong": [
+    "That requires internal linkage; external entities are shared, not per-TU.",
+    "Strong-symbol duplicates are precisely what the linker rejects.",
+    "UB requires differing definitions of the same entity; identical strong duplicates error out instead."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-041",
+   "stem": "Scenario: 'namespace { void helper() {} }' (anonymous namespace) in a header included by 3 TUs. What happens at link time?",
+   "options": [
+    "Works, one definition per TU copy",
+    "Silent ODR-violation UB",
+    "Merged into one entity (COMDAT)",
+    "Link error: multiple definition"
+   ],
+   "correct": 0,
+   "explanation": "Internal linkage makes each TU's copy a distinct entity, which is legal.",
+   "whyWrong": [
+    "UB requires differing definitions of the same entity; identical strong duplicates error out instead.",
+    "Merging applies only to weak/inline/template symbols, not strong ones.",
+    "Strong-symbol duplicates are precisely what the linker rejects."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-042",
+   "stem": "Scenario: class Widget defined differently in two TUs via a macro (member type differs). What happens at link time?",
+   "options": [
+    "Link error: multiple definition",
+    "Works, one definition per TU copy",
+    "Merged into one entity (COMDAT)",
+    "Silent ODR-violation UB"
+   ],
+   "correct": 3,
+   "explanation": "Differing definitions of one entity across TUs are ill-formed NDR - no diagnostic, layouts diverge.",
+   "whyWrong": [
+    "Strong-symbol duplicates are precisely what the linker rejects.",
+    "That requires internal linkage; external entities are shared, not per-TU.",
+    "Merging applies only to weak/inline/template symbols, not strong ones."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-043",
+   "stem": "Scenario: 'int table[] = {1,2,3};' (non-const, non-inline) at namespace scope in a header. What happens at link time?",
+   "options": [
+    "Works, one definition per TU copy",
+    "Link error: multiple definition",
+    "Merged into one entity (COMDAT)",
+    "Silent ODR-violation UB"
+   ],
+   "correct": 1,
+   "explanation": "Strong duplicate symbols are rejected by the linker - exactly the ODR enforcement you see.",
+   "whyWrong": [
+    "That requires internal linkage; external entities are shared, not per-TU.",
+    "Merging applies only to weak/inline/template symbols, not strong ones.",
+    "UB requires differing definitions of the same entity; identical strong duplicates error out instead."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-044",
+   "stem": "Scenario: template 'template<class T> T twice(T v){...}' definition in a header, instantiated in 3 TUs. What happens at link time?",
+   "options": [
+    "Silent ODR-violation UB",
+    "Works, one definition per TU copy",
+    "Merged into one entity (COMDAT)",
+    "Link error: multiple definition"
+   ],
+   "correct": 2,
+   "explanation": "Weak/inline symbols are deduplicated by the linker into a single instance.",
+   "whyWrong": [
+    "UB requires differing definitions of the same entity; identical strong duplicates error out instead.",
+    "That requires internal linkage; external entities are shared, not per-TU.",
+    "Strong-symbol duplicates are precisely what the linker rejects."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-045",
+   "stem": "Scenario: 'static int table[] = {1,2,3};' in a header included by 3 TUs. What happens at link time?",
+   "options": [
+    "Works, one definition per TU copy",
+    "Merged into one entity (COMDAT)",
+    "Link error: multiple definition",
+    "Silent ODR-violation UB"
+   ],
+   "correct": 0,
+   "explanation": "Internal linkage makes each TU's copy a distinct entity, which is legal.",
+   "whyWrong": [
+    "Merging applies only to weak/inline/template symbols, not strong ones.",
+    "Strong-symbol duplicates are precisely what the linker rejects.",
+    "UB requires differing definitions of the same entity; identical strong duplicates error out instead."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-046",
+   "stem": "Scenario: 'inline int table[] = {1,2,3};' in a header included by 3 TUs. What happens at link time?",
+   "options": [
+    "Link error: multiple definition",
+    "Merged into one entity (COMDAT)",
+    "Works, one definition per TU copy",
+    "Silent ODR-violation UB"
+   ],
+   "correct": 1,
+   "explanation": "Weak/inline symbols are deduplicated by the linker into a single instance.",
+   "whyWrong": [
+    "Strong-symbol duplicates are precisely what the linker rejects.",
+    "That requires internal linkage; external entities are shared, not per-TU.",
+    "UB requires differing definitions of the same entity; identical strong duplicates error out instead."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-047",
+   "stem": "Symptom: error: undefined reference to `Config::load()'. Most likely root cause?",
+   "options": [
+    "Missing definition at link",
+    "Static init order fiasco",
+    "ODR violation (differing definitions)",
+    "Name lookup failure at compile"
+   ],
+   "correct": 0,
+   "explanation": "The declaration was visible and calls compiled, but no definition was linked - a linker-stage absence.",
+   "whyWrong": [
+    "Init-order bugs involve objects that all exist but initialize in the wrong sequence.",
+    "ODR violations involve two different definitions, not a missing one or an ordering issue.",
+    "Lookup failures are compile-stage; they never reach the linker."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-048",
+   "stem": "Symptom: error: 'parse' was not declared in this scope. Most likely root cause?",
+   "options": [
+    "Missing definition at link",
+    "Static init order fiasco",
+    "Name lookup failure at compile",
+    "ODR violation (differing definitions)"
+   ],
+   "correct": 2,
+   "explanation": "No declaration was visible where the name was used; compilation stops before any symbol exists.",
+   "whyWrong": [
+    "A missing definition is a link-stage symptom; lookup succeeded or compilation would have stopped.",
+    "Init-order bugs involve objects that all exist but initialize in the wrong sequence.",
+    "ODR violations involve two different definitions, not a missing one or an ordering issue."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-049",
+   "stem": "Symptom: program corrupts memory only when -DUSE_WIDE differs between two TUs. Most likely root cause?",
+   "options": [
+    "Static init order fiasco",
+    "ODR violation (differing definitions)",
+    "Missing definition at link",
+    "Name lookup failure at compile"
+   ],
+   "correct": 1,
+   "explanation": "Two incompatible definitions of one entity slipped past both stages - ill-formed NDR, no diagnostic required.",
+   "whyWrong": [
+    "Init-order bugs involve objects that all exist but initialize in the wrong sequence.",
+    "A missing definition is a link-stage symptom; lookup succeeded or compilation would have stopped.",
+    "Lookup failures are compile-stage; they never reach the linker."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-050",
+   "stem": "Symptom: global registry is empty when a global logger constructor registers itself. Most likely root cause?",
+   "options": [
+    "Static init order fiasco",
+    "Name lookup failure at compile",
+    "Missing definition at link",
+    "ODR violation (differing definitions)"
+   ],
+   "correct": 0,
+   "explanation": "Cross-TU dynamic initialization order is unspecified; one object's constructor ran before another existed.",
+   "whyWrong": [
+    "Lookup failures are compile-stage; they never reach the linker.",
+    "A missing definition is a link-stage symptom; lookup succeeded or compilation would have stopped.",
+    "ODR violations involve two different definitions, not a missing one or an ordering issue."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-051",
+   "stem": "Symptom: undefined reference to `vtable for Plugin'. Most likely root cause?",
+   "options": [
+    "Static init order fiasco",
+    "ODR violation (differing definitions)",
+    "Name lookup failure at compile",
+    "Missing definition at link"
+   ],
+   "correct": 3,
+   "explanation": "The declaration was visible and calls compiled, but no definition was linked - a linker-stage absence.",
+   "whyWrong": [
+    "Init-order bugs involve objects that all exist but initialize in the wrong sequence.",
+    "ODR violations involve two different definitions, not a missing one or an ordering issue.",
+    "Lookup failures are compile-stage; they never reach the linker."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-052",
+   "stem": "Symptom: error: 'Logger' has not been declared (missing include). Most likely root cause?",
+   "options": [
+    "Static init order fiasco",
+    "Name lookup failure at compile",
+    "Missing definition at link",
+    "ODR violation (differing definitions)"
+   ],
+   "correct": 1,
+   "explanation": "No declaration was visible where the name was used; compilation stops before any symbol exists.",
+   "whyWrong": [
+    "Init-order bugs involve objects that all exist but initialize in the wrong sequence.",
+    "A missing definition is a link-stage symptom; lookup succeeded or compilation would have stopped.",
+    "ODR violations involve two different definitions, not a missing one or an ordering issue."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-053",
+   "stem": "Symptom: two TUs disagree on sizeof(Widget); objects returned across the boundary corrupt fields. Most likely root cause?",
+   "options": [
+    "Name lookup failure at compile",
+    "ODR violation (differing definitions)",
+    "Static init order fiasco",
+    "Missing definition at link"
+   ],
+   "correct": 1,
+   "explanation": "Two incompatible definitions of one entity slipped past both stages - ill-formed NDR, no diagnostic required.",
+   "whyWrong": [
+    "Lookup failures are compile-stage; they never reach the linker.",
+    "Init-order bugs involve objects that all exist but initialize in the wrong sequence.",
+    "A missing definition is a link-stage symptom; lookup succeeded or compilation would have stopped."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-054",
+   "stem": "Symptom: a global's constructor reads another global that is still zero-initialized. Most likely root cause?",
+   "options": [
+    "Name lookup failure at compile",
+    "Missing definition at link",
+    "Static init order fiasco",
+    "ODR violation (differing definitions)"
+   ],
+   "correct": 2,
+   "explanation": "Cross-TU dynamic initialization order is unspecified; one object's constructor ran before another existed.",
+   "whyWrong": [
+    "Lookup failures are compile-stage; they never reach the linker.",
+    "A missing definition is a link-stage symptom; lookup succeeded or compilation would have stopped.",
+    "ODR violations involve two different definitions, not a missing one or an ordering issue."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-055",
+   "stem": "Judge the statement: 'Initialization order of globals within one TU follows definition order'.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only if consistently applied in every TU"
+   ],
+   "correct": 0,
+   "explanation": "The statement holds unconditionally under the standard's rules.",
+   "whyWrong": [
+    "Flatly false statements stay false regardless of consistency or vendor.",
+    "Vendor latitude covers representation choices, never basic linkage/ordering guarantees.",
+    "Consistency matters only where the rules make it matter (ODR-visible definitions)."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-056",
+   "stem": "Judge the statement: 'Link order (order of .o files on the command line) determines cross-TU global initialization order'.",
+   "options": [
+    "True",
+    "True only if consistently applied in every TU",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "The statement is simply wrong - the opposite (or no such guarantee) applies.",
+   "whyWrong": [
+    "An unconditional truth - no TU-consistency caveat rescues a false claim.",
+    "Consistency matters only where the rules make it matter (ODR-visible definitions).",
+    "Vendor latitude covers representation choices, never basic linkage/ordering guarantees."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-057",
+   "stem": "Judge the statement: 'A class layout influenced by a macro must be identical in every TU or the program has UB'.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only if consistently applied in every TU"
+   ],
+   "correct": 3,
+   "explanation": "ODR makes cross-TU consistency the programmer's burden; flip it in one TU and behavior is undefined.",
+   "whyWrong": [
+    "An unconditional truth - no TU-consistency caveat rescues a false claim.",
+    "Flatly false statements stay false regardless of consistency or vendor.",
+    "Vendor latitude covers representation choices, never basic linkage/ordering guarantees."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-058",
+   "stem": "Judge the statement: 'Whether a given compiler mangles names with a leading underscore on this platform'.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only if consistently applied in every TU",
+    "True"
+   ],
+   "correct": 0,
+   "explanation": "The standard allows vendors to choose; correct answers here vary by compiler/ABI.",
+   "whyWrong": [
+    "Flatly false statements stay false regardless of consistency or vendor.",
+    "Consistency matters only where the rules make it matter (ODR-visible definitions).",
+    "An unconditional truth - no TU-consistency caveat rescues a false claim."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-059",
+   "stem": "Judge the statement: 'Function-local statics initialize thread-safely exactly once (C++11 and later)'.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only if consistently applied in every TU",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "The statement holds unconditionally under the standard's rules.",
+   "whyWrong": [
+    "Vendor latitude covers representation choices, never basic linkage/ordering guarantees.",
+    "Consistency matters only where the rules make it matter (ODR-visible definitions).",
+    "Flatly false statements stay false regardless of consistency or vendor."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-060",
+   "stem": "Judge the statement: 'Inline variables in a header denote distinct instances in each TU'.",
+   "options": [
+    "False",
+    "True only if consistently applied in every TU",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 0,
+   "explanation": "The statement is simply wrong - the opposite (or no such guarantee) applies.",
+   "whyWrong": [
+    "Consistency matters only where the rules make it matter (ODR-visible definitions).",
+    "Vendor latitude covers representation choices, never basic linkage/ordering guarantees.",
+    "An unconditional truth - no TU-consistency caveat rescues a false claim."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-061",
+   "stem": "Judge the statement: 'Exception ABI (Itanium vs MSVC) is guaranteed identical across all compilers'.",
+   "options": [
+    "False",
+    "True",
+    "True only if consistently applied in every TU",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "The statement is simply wrong - the opposite (or no such guarantee) applies.",
+   "whyWrong": [
+    "An unconditional truth - no TU-consistency caveat rescues a false claim.",
+    "Consistency matters only where the rules make it matter (ODR-visible definitions).",
+    "Vendor latitude covers representation choices, never basic linkage/ordering guarantees."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-062",
+   "stem": "Judge the statement: 'Whether 'int' is 32 bits on this platform is guaranteed by the standard to be always true'.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only if consistently applied in every TU"
+   ],
+   "correct": 0,
+   "explanation": "The statement is simply wrong - the opposite (or no such guarantee) applies.",
+   "whyWrong": [
+    "An unconditional truth - no TU-consistency caveat rescues a false claim.",
+    "Vendor latitude covers representation choices, never basic linkage/ordering guarantees.",
+    "Consistency matters only where the rules make it matter (ODR-visible definitions)."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-063",
+   "stem": "extern template class Registry<int>; in a header + explicit instantiation in one .cpp achieves what?",
+   "options": [
+    "Turns the template into a plain class",
+    "Suppresses implicit instantiation elsewhere; definitions come from the one TU - smaller build, less bloat",
+    "Forces inlining at every call site",
+    "Makes Registry<int> unusable elsewhere"
+   ],
+   "correct": 1,
+   "explanation": "extern template says 'definition exists; do not instantiate here.' With an explicit instantiation definition in one TU, others just reference it - a classic compile-time optimization.",
+   "whyWrong": [
+    "It remains a template instantiation, just not implicitly generated here.",
+    "No local body is generated, so there is nothing to inline.",
+    "Uses remain legal; they reference the external copy."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-064",
+   "stem": "What is the primary reason template definitions usually live in headers?",
+   "options": [
+    "The linker cannot mangle template names",
+    "Instantiation is per-TU at compile time from the visible definition; without it the compiler cannot generate specializations",
+    "Template bodies are too large for object files",
+    "Templates are expanded by the preprocessor"
+   ],
+   "correct": 1,
+   "explanation": "The compiler pattern-matches the definition against concrete arguments during each TU's compilation. No visible body means no instantiation - hence header definitions or explicit instantiation.",
+   "whyWrong": [
+    "Instantiation symbols mangle like ordinary symbols.",
+    "Size is irrelevant; visibility is the constraint.",
+    "Templates are a compiler feature with full type checking, not macro expansion."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-065",
+   "stem": "Technique: Unity/jumbobuilds merging many .cpp files into a few TUs. Its primary trade-off is:",
+   "options": [
+    "Smaller binary, slower link",
+    "Faster builds, worse isolation",
+    "Better optimization, more memory",
+    "No measurable effect"
+   ],
+   "correct": 1,
+   "explanation": "You trade compile parallelism/isolation for fewer, bigger TUs - classic build-speed techniques move work, they do not delete it.",
+   "whyWrong": [
+    "Shrinking is a link-stage effect, not a compile-isolation trade.",
+    "That describes LTO, not TU-merging build tricks.",
+    "These techniques exist because the effects are measurable."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-066",
+   "stem": "Technique: Using precompiled headers for stable system headers. Its primary trade-off is:",
+   "options": [
+    "Smaller binary, slower link",
+    "No measurable effect",
+    "Better optimization, more memory",
+    "Faster builds, worse isolation"
+   ],
+   "correct": 3,
+   "explanation": "You trade compile parallelism/isolation for fewer, bigger TUs - classic build-speed techniques move work, they do not delete it.",
+   "whyWrong": [
+    "Shrinking is a link-stage effect, not a compile-isolation trade.",
+    "These techniques exist because the effects are measurable.",
+    "That describes LTO, not TU-merging build tricks."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-067",
+   "stem": "Technique: Enabling identical-code folding at link (e.g. --icf=all). Its primary trade-off is:",
+   "options": [
+    "Faster builds, worse isolation",
+    "Better optimization, more memory",
+    "Smaller binary, slower link",
+    "No measurable effect"
+   ],
+   "correct": 2,
+   "explanation": "Link-time deduplication (ICF/COMDAT) can shrink output but costs link time.",
+   "whyWrong": [
+    "Throughput gains here come with coupling - they are not 'no effect'.",
+    "That describes LTO, not TU-merging build tricks.",
+    "These techniques exist because the effects are measurable."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-068",
+   "stem": "Technique: Enabling LTO (-flto) for release builds. Its primary trade-off is:",
+   "options": [
+    "No measurable effect",
+    "Better optimization, more memory",
+    "Faster builds, worse isolation",
+    "Smaller binary, slower link"
+   ],
+   "correct": 1,
+   "explanation": "LTO-style cross-TU optimization improves codegen at the cost of memory/time.",
+   "whyWrong": [
+    "These techniques exist because the effects are measurable.",
+    "Throughput gains here come with coupling - they are not 'no effect'.",
+    "Shrinking is a link-stage effect, not a compile-isolation trade."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-069",
+   "stem": "Technique: Splitting huge TUs to restore incremental rebuilds. Its primary trade-off is:",
+   "options": [
+    "No measurable effect",
+    "Smaller binary, slower link",
+    "Faster builds, worse isolation",
+    "Better optimization, more memory"
+   ],
+   "correct": 2,
+   "explanation": "You trade compile parallelism/isolation for fewer, bigger TUs - classic build-speed techniques move work, they do not delete it.",
+   "whyWrong": [
+    "These techniques exist because the effects are measurable.",
+    "Shrinking is a link-stage effect, not a compile-isolation trade.",
+    "That describes LTO, not TU-merging build tricks."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-070",
+   "stem": "Technique: Link-time symbol stripping of unused COMDAT copies. Its primary trade-off is:",
+   "options": [
+    "Smaller binary, slower link",
+    "Faster builds, worse isolation",
+    "No measurable effect",
+    "Better optimization, more memory"
+   ],
+   "correct": 0,
+   "explanation": "Link-time deduplication (ICF/COMDAT) can shrink output but costs link time.",
+   "whyWrong": [
+    "Throughput gains here come with coupling - they are not 'no effect'.",
+    "These techniques exist because the effects are measurable.",
+    "That describes LTO, not TU-merging build tricks."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-071",
+   "stem": "Scenario: calling an undeclared function 'frobnicate()'. Outcome?",
+   "options": [
+    "Runtime failure/UB",
+    "Link-time error",
+    "No error - well-formed",
+    "Compile-time error"
+   ],
+   "correct": 3,
+   "explanation": "Detected in the TU where the declaration is seen; no object code is produced.",
+   "whyWrong": [
+    "Runtime failure presupposes successful compile and link.",
+    "Link errors presuppose successful compilation of every TU.",
+    "Well-formed programs produce no diagnostic at any stage."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-072",
+   "stem": "Scenario: calling declared-but-never-defined 'frobnicate()'. Outcome?",
+   "options": [
+    "No error - well-formed",
+    "Runtime failure/UB",
+    "Compile-time error",
+    "Link-time error"
+   ],
+   "correct": 3,
+   "explanation": "Each TU compiled fine; the failure appears only when symbols are merged.",
+   "whyWrong": [
+    "Well-formed programs produce no diagnostic at any stage.",
+    "Runtime failure presupposes successful compile and link.",
+    "Compile detects it before linking could ever run."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-073",
+   "stem": "Scenario: two TUs with different sizeof(Widget) exchanging Widget objects. Outcome?",
+   "options": [
+    "Link-time error",
+    "Runtime failure/UB",
+    "Compile-time error",
+    "No error - well-formed"
+   ],
+   "correct": 1,
+   "explanation": "Builds and links cleanly; behavior is wrong or crashes at execution.",
+   "whyWrong": [
+    "Link errors presuppose successful compilation of every TU.",
+    "Compile detects it before linking could ever run.",
+    "Well-formed programs produce no diagnostic at any stage."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-074",
+   "stem": "Scenario: identical 'void f(int);' declarations in two TUs, one definition. Outcome?",
+   "options": [
+    "Runtime failure/UB",
+    "No error - well-formed",
+    "Link-time error",
+    "Compile-time error"
+   ],
+   "correct": 1,
+   "explanation": "The construct is legal and defined; expectations of an error are the trap.",
+   "whyWrong": [
+    "Runtime failure presupposes successful compile and link.",
+    "Link errors presuppose successful compilation of every TU.",
+    "Compile detects it before linking could ever run."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-075",
+   "stem": "Scenario: using a variable before its declaration in the same function. Outcome?",
+   "options": [
+    "No error - well-formed",
+    "Runtime failure/UB",
+    "Compile-time error",
+    "Link-time error"
+   ],
+   "correct": 2,
+   "explanation": "Detected in the TU where the declaration is seen; no object code is produced.",
+   "whyWrong": [
+    "Well-formed programs produce no diagnostic at any stage.",
+    "Runtime failure presupposes successful compile and link.",
+    "Link errors presuppose successful compilation of every TU."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-076",
+   "stem": "Scenario: ordinary (non-inline) function defined in a header included by 2 TUs. Outcome?",
+   "options": [
+    "Compile-time error",
+    "No error - well-formed",
+    "Link-time error",
+    "Runtime failure/UB"
+   ],
+   "correct": 2,
+   "explanation": "Each TU compiled fine; the failure appears only when symbols are merged.",
+   "whyWrong": [
+    "Compile detects it before linking could ever run.",
+    "Well-formed programs produce no diagnostic at any stage.",
+    "Runtime failure presupposes successful compile and link."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-077",
+   "stem": "Scenario: dereferencing a dangling pointer returned by a freed allocation. Outcome?",
+   "options": [
+    "Link-time error",
+    "Runtime failure/UB",
+    "Compile-time error",
+    "No error - well-formed"
+   ],
+   "correct": 1,
+   "explanation": "Builds and links cleanly; behavior is wrong or crashes at execution.",
+   "whyWrong": [
+    "Link errors presuppose successful compilation of every TU.",
+    "Compile detects it before linking could ever run.",
+    "Well-formed programs produce no diagnostic at any stage."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-078",
+   "stem": "Scenario: an inline function defined in a header included by 5 TUs. Outcome?",
+   "options": [
+    "Runtime failure/UB",
+    "Link-time error",
+    "Compile-time error",
+    "No error - well-formed"
+   ],
+   "correct": 3,
+   "explanation": "The construct is legal and defined; expectations of an error are the trap.",
+   "whyWrong": [
+    "Runtime failure presupposes successful compile and link.",
+    "Link errors presuppose successful compilation of every TU.",
+    "Compile detects it before linking could ever run."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-079",
+   "stem": "Object: 'constexpr int kMaxNodes = 4096;' at namespace scope. How is it initialized?",
+   "options": [
+    "Thread-safe dynamic (magic static)",
+    "Dynamic, order unspecified across TUs",
+    "Constant initialization",
+    "Zero initialization only"
+   ],
+   "correct": 2,
+   "explanation": "Initialized by a constant expression before any dynamic initialization; safe to read during other globals' construction.",
+   "whyWrong": [
+    "Magic statics are function-local; namespace-scope objects do not get this treatment.",
+    "Unspecifed-order dynamic init is namespace-scope behavior, not function-local.",
+    "Zero-init alone applies to trivially-initialized storage, not objects with constructors."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-080",
+   "stem": "Object: 'static Logger& log() { static Logger l; return l; }'. How is it initialized?",
+   "options": [
+    "Dynamic, order unspecified across TUs",
+    "Thread-safe dynamic (magic static)",
+    "Constant initialization",
+    "Zero initialization only"
+   ],
+   "correct": 1,
+   "explanation": "Function-local statics initialize lazily, exactly once, thread-safely (C++11).",
+   "whyWrong": [
+    "Unspecifed-order dynamic init is namespace-scope behavior, not function-local.",
+    "Constant init needs a constant expression; runtime constructors do not qualify.",
+    "Zero-init alone applies to trivially-initialized storage, not objects with constructors."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-081",
+   "stem": "Object: 'Registry g_registry;' (user-provided ctor) at namespace scope in a.cpp. How is it initialized?",
+   "options": [
+    "Thread-safe dynamic (magic static)",
+    "Constant initialization",
+    "Dynamic, order unspecified across TUs",
+    "Zero initialization only"
+   ],
+   "correct": 2,
+   "explanation": "Constructor runs before main; cross-TU sequencing is unspecified - the fiasco zone.",
+   "whyWrong": [
+    "Magic statics are function-local; namespace-scope objects do not get this treatment.",
+    "Constant init needs a constant expression; runtime constructors do not qualify.",
+    "Zero-init alone applies to trivially-initialized storage, not objects with constructors."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-082",
+   "stem": "Object: 'int g_error_code;' at namespace scope (trivial type, no initializer). How is it initialized?",
+   "options": [
+    "Constant initialization",
+    "Thread-safe dynamic (magic static)",
+    "Zero initialization only",
+    "Dynamic, order unspecified across TUs"
+   ],
+   "correct": 2,
+   "explanation": "Storage is zeroed; no constructor or user code runs (trivial types).",
+   "whyWrong": [
+    "Constant init needs a constant expression; runtime constructors do not qualify.",
+    "Magic statics are function-local; namespace-scope objects do not get this treatment.",
+    "Unspecifed-order dynamic init is namespace-scope behavior, not function-local."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-083",
+   "stem": "Object: 'inline constexpr std::size_t kBuf = 8192;' in a header. How is it initialized?",
+   "options": [
+    "Dynamic, order unspecified across TUs",
+    "Zero initialization only",
+    "Thread-safe dynamic (magic static)",
+    "Constant initialization"
+   ],
+   "correct": 3,
+   "explanation": "Initialized by a constant expression before any dynamic initialization; safe to read during other globals' construction.",
+   "whyWrong": [
+    "Unspecifed-order dynamic init is namespace-scope behavior, not function-local.",
+    "Zero-init alone applies to trivially-initialized storage, not objects with constructors.",
+    "Magic statics are function-local; namespace-scope objects do not get this treatment."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-084",
+   "stem": "Object: 'static Cache& cache() { static Cache c; return c; }'. How is it initialized?",
+   "options": [
+    "Constant initialization",
+    "Zero initialization only",
+    "Thread-safe dynamic (magic static)",
+    "Dynamic, order unspecified across TUs"
+   ],
+   "correct": 2,
+   "explanation": "Function-local statics initialize lazily, exactly once, thread-safely (C++11).",
+   "whyWrong": [
+    "Constant init needs a constant expression; runtime constructors do not qualify.",
+    "Zero-init alone applies to trivially-initialized storage, not objects with constructors.",
+    "Unspecifed-order dynamic init is namespace-scope behavior, not function-local."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-085",
+   "stem": "Object: 'Config g_config = load_config();' at namespace scope. How is it initialized?",
+   "options": [
+    "Zero initialization only",
+    "Thread-safe dynamic (magic static)",
+    "Constant initialization",
+    "Dynamic, order unspecified across TUs"
+   ],
+   "correct": 3,
+   "explanation": "Constructor runs before main; cross-TU sequencing is unspecified - the fiasco zone.",
+   "whyWrong": [
+    "Zero-init alone applies to trivially-initialized storage, not objects with constructors.",
+    "Magic statics are function-local; namespace-scope objects do not get this treatment.",
+    "Constant init needs a constant expression; runtime constructors do not qualify."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-086",
+   "stem": "Object: 'double g_gain_db;' namespace-scope, default-initialized POD. How is it initialized?",
+   "options": [
+    "Thread-safe dynamic (magic static)",
+    "Dynamic, order unspecified across TUs",
+    "Constant initialization",
+    "Zero initialization only"
+   ],
+   "correct": 3,
+   "explanation": "Storage is zeroed; no constructor or user code runs (trivial types).",
+   "whyWrong": [
+    "Magic statics are function-local; namespace-scope objects do not get this treatment.",
+    "Unspecifed-order dynamic init is namespace-scope behavior, not function-local.",
+    "Constant init needs a constant expression; runtime constructors do not qualify."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-087",
+   "stem": "Program built fine yesterday; today 'undefined reference' appears although no source changed. Likely cause?",
+   "options": [
+    "Undefined references appear only after source edits",
+    "Build graph changed: a .cpp dropped from the target, a library lost from the link line, or a stale object masked the missing definition until a clean build",
+    "The linker randomly drops symbols",
+    "Headers retroactively changed meaning"
+   ],
+   "correct": 1,
+   "explanation": "Link inputs are part of the program definition. A removed source, renamed target, or broken cache changes what the linker sees even when sources are untouched - clean builds are the diagnostic.",
+   "whyWrong": [
+    "Input changes (files, flags, libraries) suffice; source edits are not required.",
+    "Linkers are deterministic given identical inputs.",
+    "Headers do not change on their own; check build inputs first."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-088",
+   "stem": "Why can two .cpp files both define 'static int helper()' without a clash?",
+   "options": [
+    "They are actually the same function shared program-wide",
+    "static at file scope is ignored by the linker",
+    "The linker merges them as COMDAT",
+    "Internal linkage: each is a distinct TU-private entity with its own (mangled, local) identity"
+   ],
+   "correct": 3,
+   "explanation": "static (and anonymous namespaces) give internal linkage. Symbols are local to their TU; no cross-TU identity exists to clash.",
+   "whyWrong": [
+    "Internal linkage means the opposite: separate entities per TU.",
+    "static is honored precisely by making the symbol TU-local.",
+    "COMDAT merging is for inline/template external entities."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-089",
+   "stem": "'const int kLimit = 10;' at namespace scope in a header included by 4 TUs: how many objects?",
+   "options": [
+    "4 - one per TU (namespace-scope const has internal linkage unless extern/inline)",
+    "Link error: multiple definition",
+    "0: constants are folded away everywhere, always",
+    "1 shared program-wide"
+   ],
+   "correct": 0,
+   "explanation": "Namespace-scope const/constexpr (pre-C++17 inline rules) have internal linkage by default: each TU owns a copy. Add inline (or extern) for a single shared object.",
+   "whyWrong": [
+    "Internal linkage avoids duplicates legally - no link error.",
+    "Oversized or address-taken constants still materialize storage per TU.",
+    "External sharing requires inline/extern; plain const is TU-private."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-090",
+   "stem": "A header guard '#pragma once' vs include guards: any semantic difference?",
+   "options": [
+    "They behave identically in all edge cases, including symlinked/copied headers",
+    "#pragma once is standard C++ and guards are obsolete",
+    "Guards expand macros; #pragma once does not touch the file",
+    "Both prevent re-inclusion per TU; #pragma once relies on file identity (path/inode) - guards are pure preprocessor logic. Header guards are the portable, explicit mechanism"
+   ],
+   "correct": 3,
+   "explanation": "Guards: each #ifndef checks a macro - works everywhere, and also protects against textually different copies. #pragma once: compiler remembers the file; symlinks to the same file via different paths can double-include on some compilers.",
+   "whyWrong": [
+    "Path aliasing is exactly where the two mechanisms diverge.",
+    "#pragma once is a widespread extension, not standard C++.",
+    "Neither changes macro semantics beyond inclusion control."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-091",
+   "stem": "Library built with GCC, client with MSVC, both 'extern \"C\" int add(int,int)'. Links?",
+   "options": [
+    "Yes: extern \"C\" guarantees full ABI compatibility",
+    "Only if both use -O2",
+    "Only the mangling differs; everything else matches",
+    "No: calling conventions/ABI and runtime libraries differ across toolchains despite matching C symbols; C linkage solves naming, not ABI compatibility"
+   ],
+   "correct": 3,
+   "explanation": "Language linkage fixes symbol naming only. Stack discipline, register passing, struct layout, exception and RTTI models are ABI - cross-compiler object mixing is unsupported.",
+   "whyWrong": [
+    "extern \"C\" is necessary but nowhere near sufficient for ABI mixing.",
+    "Optimization level is irrelevant to ABI compatibility.",
+    "More than mangling differs: calling convention and type layouts too."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-092",
+   "stem": "What does 'weak symbol' buy you for inline functions that strong symbols cannot?",
+   "options": [
+    "It can be replaced at runtime by any other definition",
+    "The function may be left undefined without error",
+    "It runs before main() automatically",
+    "Multiple identical definitions can coexist during linking and be merged into one instance (COMDAT deduplication)"
+   ],
+   "correct": 3,
+   "explanation": "Weak/COMDAT symbols let every TU emit its copy; the linker keeps one. Undefined-tolerant and runtime-swappable describe other mechanisms (weak-undefined, PLT interposition).",
+   "whyWrong": [
+    "Interposition is a dynamic-linking property, not COMDAT merging.",
+    "Weak-undefined behavior is a different feature (null if absent).",
+    "Pre-main execution is .init_array behavior, unrelated to weak symbols."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-093",
+   "stem": "Function-local static initializer throws on first access. Second access?",
+   "options": [
+    "Initializer retried from scratch; no partially-built object is ever observed",
+    "Program terminates via std::terminate",
+    "A default-constructed placeholder is returned",
+    "Static left permanently poisoned; touching it is UB"
+   ],
+   "correct": 0,
+   "explanation": "Throwing means initialization never completed, so the guard stays clear and next access retries. The object becomes observable only after successful construction.",
+   "whyWrong": [
+    "Termination is for noexcept violations/destructor throws, not this.",
+    "No placeholder is substituted; construction re-runs.",
+    "No object exists to poison; retry is specified behavior."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-094",
+   "stem": "Two TUs define 'inline int counter = 0;'. &counter from each TU?",
+   "options": [
+    "Different per TU, like static",
+    "Identical address - one merged instance program-wide (that's the inline-variable guarantee)",
+    "One per shared library",
+    "Link error: multiple definition"
+   ],
+   "correct": 1,
+   "explanation": "Inline variables are a single entity: COMDAT merging yields one address everywhere - why they replaced header-global hacks.",
+   "whyWrong": [
+    "Per-TU copies describe internal linkage (static/const).",
+    "Merging is program-wide at static link time.",
+    "Inline definitions are ODR-exempt; duplication is legal."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-095",
+   "stem": "Why do ODR violations emit no diagnostic (NDR)?",
+   "options": [
+    "Compilers deliberately hide ODR errors",
+    "Linker matches symbols by name only; it cannot compare class definitions inside TUs",
+    "The standard forbids ODR diagnostics",
+    "ODR violations are well-defined behavior"
+   ],
+   "correct": 1,
+   "explanation": "Ill-formed, no diagnostic required: nothing compares definitions across TUs; names match, linking succeeds, layouts silently diverge.",
+   "whyWrong": [
+    "Separate compilation simply lacks the information.",
+    "NDR means not required, not forbidden - LTO tools catch some.",
+    "ODR violations are UB by definition, just undiagnosed."
+   ],
+   "difficulty": "hard",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-096",
+   "stem": "Header guarded by #ifndef WIDGET_H; included twice in one TU (directly + via another header). Result?",
+   "options": [
+    "Two distinct Widget classes per TU",
+    "Second inclusion is a no-op: guard macro already defined, declarations seen once",
+    "Compile error: redefinition of Widget",
+    "Link error: multiple definition of methods"
+   ],
+   "correct": 1,
+   "explanation": "Include guards make re-inclusion idempotent within a TU - declarations appear exactly once, their entire purpose.",
+   "whyWrong": [
+    "Preprocessing suppresses the second splice entirely.",
+    "Unguarded double inclusion would redefine - guards prevent it.",
+    "Out-of-line methods still have one definition per TU."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-097",
+   "stem": "Static archive placed BEFORE the objects needing it: 'g++ -lfoo main.o'. Classic result?",
+   "options": [
+    "Undefined references: single-pass archive scanning only resolves symbols undefined at the point the archive is seen - libraries go after their users",
+    "Order never matters for static libraries",
+    "Archives are rescanned to fixpoint automatically",
+    "Linker sorts archives alphabetically"
+   ],
+   "correct": 0,
+   "explanation": "Traditional linkers scan archives left-to-right once, pulling members only for currently-undefined symbols. Put libraries after dependents (or wrap in --start-group).",
+   "whyWrong": [
+    "Order matters precisely because archives are not revisited.",
+    "Fixpoint rescanning requires explicit groups.",
+    "No alphabetical reordering occurs."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-098",
+   "stem": ".so exports plain 'foo'; client expects C++ '_Z3fooi'. Outcome?",
+   "options": [
+    "Undefined symbol for the mangled name: resolution is exact-name matching across the boundary",
+    "Runtime overload dispatch picks closest match",
+    "Silently calls the wrong function",
+    "Linker strips parameter encoding automatically"
+   ],
+   "correct": 0,
+   "explanation": "Symbol resolution is exact. Different mangling means a different symbol and an undefined-reference error, however similar the source looks.",
+   "whyWrong": [
+    "Overload resolution is compile-time only.",
+    "Exact-match failure errors; no near-match fallback exists.",
+    "No stripping or fuzzy matching in symbol resolution."
+   ],
+   "difficulty": "easy",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-099",
+   "stem": "Why does -O2 'break' init-order code that worked at -O0?",
+   "options": [
+    "Optimizers deliberately reorder global constructors",
+    "Cross-TU order was always unspecified; optimization merely changes which unspecified order you happen to get",
+    "Unspecified order becomes defined at -O2",
+    "Static initialization is exempt from optimization"
+   ],
+   "correct": 1,
+   "explanation": "Unspecified is not deterministic: any valid order may change with flags or link layout. Code depending on it was always broken, just luckier before.",
+   "whyWrong": [
+    "Constructors are not reordered vs spec - no order was promised.",
+    "Higher optimization grants no new guarantees.",
+    "Order is a language property, not a codegen detail."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  },
+  {
+   "id": "t01-100",
+   "stem": "Anonymous namespace in a header: 'namespace { int calls = 0; }', included by 2 TUs. Effect?",
+   "options": [
+    "Each TU owns its own 'calls' (internal linkage); TU1's increments are invisible in TU2",
+    "One shared counter merged by linker",
+    "Link error: multiple definition",
+    "Variable discarded as unused in both TUs"
+   ],
+   "correct": 0,
+   "explanation": "Anonymous namespaces confer internal linkage - distinct entities per TU. Header counters there are a classic 'why doesn't it count?' bug.",
+   "whyWrong": [
+    "Merging requires inline/external weak symbols.",
+    "Internal linkage makes duplication legal.",
+    "Used variables are emitted; privacy is the issue."
+   ],
+   "difficulty": "medium",
+   "topic": "t01",
+   "topicName": "How a Program Comes to Life"
+  }
+ ]
+}

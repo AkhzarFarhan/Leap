@@ -1,0 +1,2007 @@
+{
+ "topic": "t18",
+ "name": "Architecture at Scale",
+ "description": "Sharding, backpressure, observability, graceful shutdown",
+ "questions": [
+  {
+   "id": "t18-001",
+   "stem": "Scaling: UE hash to shard (RNTI affinity). Mechanism is:",
+   "options": [
+    "Observability (counters/histograms)",
+    "Backpressure (bounded queues/credits)",
+    "Graceful lifecycle (drain/join/flush)",
+    "Partitioning/sharding by key"
+   ],
+   "correct": 3,
+   "explanation": "Key-affine shards keep related state local and parallel.",
+   "whyWrong": [
+    "Inline logging distorts hot paths.",
+    "Unbounded queues defer collapse.",
+    "Mid-unit abort corrupts state."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-002",
+   "stem": "Scaling: bounded ring + drop counters under overload. Mechanism is:",
+   "options": [
+    "Partitioning/sharding by key",
+    "Observability (counters/histograms)",
+    "Graceful lifecycle (drain/join/flush)",
+    "Backpressure (bounded queues/credits)"
+   ],
+   "correct": 3,
+   "explanation": "Credits/bounds shed or throttle before latency explodes.",
+   "whyWrong": [
+    "Random routing kills affinity.",
+    "Inline logging distorts hot paths.",
+    "Mid-unit abort corrupts state."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-003",
+   "stem": "Scaling: HDR histogram buckets via shm scrape. Mechanism is:",
+   "options": [
+    "Observability (counters/histograms)",
+    "Partitioning/sharding by key",
+    "Graceful lifecycle (drain/join/flush)",
+    "Backpressure (bounded queues/credits)"
+   ],
+   "correct": 0,
+   "explanation": "Preallocated counters exported off-path measure without distortion.",
+   "whyWrong": [
+    "Random routing kills affinity.",
+    "Mid-unit abort corrupts state.",
+    "Unbounded queues defer collapse."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-004",
+   "stem": "Scaling: finish current slot then join workers. Mechanism is:",
+   "options": [
+    "Graceful lifecycle (drain/join/flush)",
+    "Backpressure (bounded queues/credits)",
+    "Partitioning/sharding by key",
+    "Observability (counters/histograms)"
+   ],
+   "correct": 0,
+   "explanation": "Drain-current-unit, flush, join-all defines clean shutdown.",
+   "whyWrong": [
+    "Unbounded queues defer collapse.",
+    "Random routing kills affinity.",
+    "Inline logging distorts hot paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-005",
+   "stem": "Scaling: consistent-hash ring rebalance on node add. Mechanism is:",
+   "options": [
+    "Backpressure (bounded queues/credits)",
+    "Graceful lifecycle (drain/join/flush)",
+    "Observability (counters/histograms)",
+    "Partitioning/sharding by key"
+   ],
+   "correct": 3,
+   "explanation": "Key-affine shards keep related state local and parallel.",
+   "whyWrong": [
+    "Unbounded queues defer collapse.",
+    "Mid-unit abort corrupts state.",
+    "Inline logging distorts hot paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-006",
+   "stem": "Scaling: credit window per producer. Mechanism is:",
+   "options": [
+    "Graceful lifecycle (drain/join/flush)",
+    "Partitioning/sharding by key",
+    "Observability (counters/histograms)",
+    "Backpressure (bounded queues/credits)"
+   ],
+   "correct": 3,
+   "explanation": "Credits/bounds shed or throttle before latency explodes.",
+   "whyWrong": [
+    "Mid-unit abort corrupts state.",
+    "Random routing kills affinity.",
+    "Inline logging distorts hot paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-007",
+   "stem": "Scaling: sampled perf counters off-path. Mechanism is:",
+   "options": [
+    "Partitioning/sharding by key",
+    "Backpressure (bounded queues/credits)",
+    "Observability (counters/histograms)",
+    "Graceful lifecycle (drain/join/flush)"
+   ],
+   "correct": 2,
+   "explanation": "Preallocated counters exported off-path measure without distortion.",
+   "whyWrong": [
+    "Random routing kills affinity.",
+    "Unbounded queues defer collapse.",
+    "Mid-unit abort corrupts state."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-008",
+   "stem": "Scaling: flush trace then exit within budget. Mechanism is:",
+   "options": [
+    "Graceful lifecycle (drain/join/flush)",
+    "Backpressure (bounded queues/credits)",
+    "Partitioning/sharding by key",
+    "Observability (counters/histograms)"
+   ],
+   "correct": 0,
+   "explanation": "Drain-current-unit, flush, join-all defines clean shutdown.",
+   "whyWrong": [
+    "Unbounded queues defer collapse.",
+    "Random routing kills affinity.",
+    "Inline logging distorts hot paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-009",
+   "stem": "Scaling: cell-group partitioning to workers. Mechanism is:",
+   "options": [
+    "Partitioning/sharding by key",
+    "Backpressure (bounded queues/credits)",
+    "Observability (counters/histograms)",
+    "Graceful lifecycle (drain/join/flush)"
+   ],
+   "correct": 0,
+   "explanation": "Key-affine shards keep related state local and parallel.",
+   "whyWrong": [
+    "Unbounded queues defer collapse.",
+    "Inline logging distorts hot paths.",
+    "Mid-unit abort corrupts state."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-010",
+   "stem": "Scaling: admission control shedding excess. Mechanism is:",
+   "options": [
+    "Partitioning/sharding by key",
+    "Graceful lifecycle (drain/join/flush)",
+    "Observability (counters/histograms)",
+    "Backpressure (bounded queues/credits)"
+   ],
+   "correct": 3,
+   "explanation": "Credits/bounds shed or throttle before latency explodes.",
+   "whyWrong": [
+    "Random routing kills affinity.",
+    "Mid-unit abort corrupts state.",
+    "Inline logging distorts hot paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-011",
+   "stem": "Scaling: per-slot histogram stores O(1). Mechanism is:",
+   "options": [
+    "Partitioning/sharding by key",
+    "Backpressure (bounded queues/credits)",
+    "Graceful lifecycle (drain/join/flush)",
+    "Observability (counters/histograms)"
+   ],
+   "correct": 3,
+   "explanation": "Preallocated counters exported off-path measure without distortion.",
+   "whyWrong": [
+    "Random routing kills affinity.",
+    "Unbounded queues defer collapse.",
+    "Mid-unit abort corrupts state."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-012",
+   "stem": "Scaling: drain ingress then stop thread. Mechanism is:",
+   "options": [
+    "Graceful lifecycle (drain/join/flush)",
+    "Backpressure (bounded queues/credits)",
+    "Partitioning/sharding by key",
+    "Observability (counters/histograms)"
+   ],
+   "correct": 0,
+   "explanation": "Drain-current-unit, flush, join-all defines clean shutdown.",
+   "whyWrong": [
+    "Unbounded queues defer collapse.",
+    "Random routing kills affinity.",
+    "Inline logging distorts hot paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-013",
+   "stem": "Failure: slot budget exceeded under spike: shed. Correct response is:",
+   "options": [
+    "Retry with backoff+jitter",
+    "Fail fast (terminate corruption)",
+    "Degrade/shed load (protect deadlines)",
+    "Scale out (add capacity)"
+   ],
+   "correct": 2,
+   "explanation": "Overload sheds to protect budgets (drops counted).",
+   "whyWrong": [
+    "Blind retries herd thunderously.",
+    "Fail-fast is for corruption, not load.",
+    "Scaling needs affinity keys."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-014",
+   "stem": "Failure: internal invariant violated detected. Correct response is:",
+   "options": [
+    "Retry with backoff+jitter",
+    "Degrade/shed load (protect deadlines)",
+    "Fail fast (terminate corruption)",
+    "Scale out (add capacity)"
+   ],
+   "correct": 2,
+   "explanation": "Corruption terminates for forensics, never limps.",
+   "whyWrong": [
+    "Blind retries herd thunderously.",
+    "Shedding beats unbounded queue latency.",
+    "Scaling needs affinity keys."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-015",
+   "stem": "Failure: downstream transient 503: jittered retry. Correct response is:",
+   "options": [
+    "Fail fast (terminate corruption)",
+    "Scale out (add capacity)",
+    "Retry with backoff+jitter",
+    "Degrade/shed load (protect deadlines)"
+   ],
+   "correct": 2,
+   "explanation": "Transient faults retry with jittered backoff.",
+   "whyWrong": [
+    "Fail-fast is for corruption, not load.",
+    "Scaling needs affinity keys.",
+    "Shedding beats unbounded queue latency."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-016",
+   "stem": "Failure: sustained 3x load: add shards. Correct response is:",
+   "options": [
+    "Degrade/shed load (protect deadlines)",
+    "Retry with backoff+jitter",
+    "Scale out (add capacity)",
+    "Fail fast (terminate corruption)"
+   ],
+   "correct": 2,
+   "explanation": "Sustained growth scales shards behind stable keys.",
+   "whyWrong": [
+    "Shedding beats unbounded queue latency.",
+    "Blind retries herd thunderously.",
+    "Fail-fast is for corruption, not load."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-017",
+   "stem": "Failure: queue depth rising: admission shed. Correct response is:",
+   "options": [
+    "Degrade/shed load (protect deadlines)",
+    "Retry with backoff+jitter",
+    "Scale out (add capacity)",
+    "Fail fast (terminate corruption)"
+   ],
+   "correct": 0,
+   "explanation": "Overload sheds to protect budgets (drops counted).",
+   "whyWrong": [
+    "Blind retries herd thunderously.",
+    "Scaling needs affinity keys.",
+    "Fail-fast is for corruption, not load."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-018",
+   "stem": "Failure: memory corruption detected: abort+core. Correct response is:",
+   "options": [
+    "Fail fast (terminate corruption)",
+    "Scale out (add capacity)",
+    "Retry with backoff+jitter",
+    "Degrade/shed load (protect deadlines)"
+   ],
+   "correct": 0,
+   "explanation": "Corruption terminates for forensics, never limps.",
+   "whyWrong": [
+    "Scaling needs affinity keys.",
+    "Blind retries herd thunderously.",
+    "Shedding beats unbounded queue latency."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-019",
+   "stem": "Failure: packet loss burst: backoff resend. Correct response is:",
+   "options": [
+    "Scale out (add capacity)",
+    "Retry with backoff+jitter",
+    "Degrade/shed load (protect deadlines)",
+    "Fail fast (terminate corruption)"
+   ],
+   "correct": 1,
+   "explanation": "Transient faults retry with jittered backoff.",
+   "whyWrong": [
+    "Scaling needs affinity keys.",
+    "Shedding beats unbounded queue latency.",
+    "Fail-fast is for corruption, not load."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-020",
+   "stem": "Failure: new cell group: partition workers. Correct response is:",
+   "options": [
+    "Retry with backoff+jitter",
+    "Scale out (add capacity)",
+    "Fail fast (terminate corruption)",
+    "Degrade/shed load (protect deadlines)"
+   ],
+   "correct": 1,
+   "explanation": "Sustained growth scales shards behind stable keys.",
+   "whyWrong": [
+    "Blind retries herd thunderously.",
+    "Fail-fast is for corruption, not load.",
+    "Shedding beats unbounded queue latency."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-021",
+   "stem": "Failure: deadline misses climbing: shed low priority. Correct response is:",
+   "options": [
+    "Degrade/shed load (protect deadlines)",
+    "Fail fast (terminate corruption)",
+    "Retry with backoff+jitter",
+    "Scale out (add capacity)"
+   ],
+   "correct": 0,
+   "explanation": "Overload sheds to protect budgets (drops counted).",
+   "whyWrong": [
+    "Fail-fast is for corruption, not load.",
+    "Blind retries herd thunderously.",
+    "Scaling needs affinity keys."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-022",
+   "stem": "Failure: sanitizer abort in CI: fail fast. Correct response is:",
+   "options": [
+    "Degrade/shed load (protect deadlines)",
+    "Fail fast (terminate corruption)",
+    "Scale out (add capacity)",
+    "Retry with backoff+jitter"
+   ],
+   "correct": 1,
+   "explanation": "Corruption terminates for forensics, never limps.",
+   "whyWrong": [
+    "Shedding beats unbounded queue latency.",
+    "Scaling needs affinity keys.",
+    "Blind retries herd thunderously."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-023",
+   "stem": "Failure: reset storm: exponential backoff. Correct response is:",
+   "options": [
+    "Scale out (add capacity)",
+    "Fail fast (terminate corruption)",
+    "Degrade/shed load (protect deadlines)",
+    "Retry with backoff+jitter"
+   ],
+   "correct": 3,
+   "explanation": "Transient faults retry with jittered backoff.",
+   "whyWrong": [
+    "Scaling needs affinity keys.",
+    "Fail-fast is for corruption, not load.",
+    "Shedding beats unbounded queue latency."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-024",
+   "stem": "Failure: fleet growth: consistent-hash expansion. Correct response is:",
+   "options": [
+    "Fail fast (terminate corruption)",
+    "Scale out (add capacity)",
+    "Degrade/shed load (protect deadlines)",
+    "Retry with backoff+jitter"
+   ],
+   "correct": 1,
+   "explanation": "Sustained growth scales shards behind stable keys.",
+   "whyWrong": [
+    "Fail-fast is for corruption, not load.",
+    "Shedding beats unbounded queue latency.",
+    "Blind retries herd thunderously."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-025",
+   "stem": "Sharding key rule?",
+   "options": [
+    "One shard forever",
+    "Shard by time only",
+    "Partition by stable key (UE/RNTI hash): related state stays co-located; shard count balances rebalance vs parallelism",
+    "Random per-request"
+   ],
+   "correct": 2,
+   "explanation": "Key affinity kills cross-shard coordination; rebalance cost grows with shard count.",
+   "whyWrong": [
+    "Rebalance trade-off",
+    "No random routing",
+    "Affinity first"
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-026",
+   "stem": "Backpressure mechanism?",
+   "options": [
+    "Unbounded queues absorb all",
+    "Ignore overload",
+    "Retry harder",
+    "Bounded queues + credit windows + load shedding: producers slow/drop BEFORE queues/latency explode"
+   ],
+   "correct": 3,
+   "explanation": "Bounded buffers convert overload into drops/metrics instead of unbounded latency debt.",
+   "whyWrong": [
+    "Bounds everywhere",
+    "Credits signal producers",
+    "Shed beats queue"
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-027",
+   "stem": "Observability without hot-path distortion?",
+   "options": [
+    "Clock per event",
+    "Preallocated histogram counters + exported off-path scrape; per-event logs/clocks distort the measured path",
+    "Log everything inline",
+    "No hot-path metrics"
+   ],
+   "correct": 1,
+   "explanation": "Counters are O(1) stores; export via shm/sampler threads off-path.",
+   "whyWrong": [
+    "Export off-path",
+    "Counters cheap",
+    "Inline logs distort"
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-028",
+   "stem": "Graceful shutdown sequence?",
+   "options": [
+    "Detach + exit",
+    "Signal -> finish current slot -> flush trace/telemetry -> join all threads -> exit 0 within budget",
+    "kill -9 built-in",
+    "Exit mid-slot"
+   ],
+   "correct": 1,
+   "explanation": "Bounded drain + join + flush; detached threads are shutdown bugs.",
+   "whyWrong": [
+    "Joined threads only",
+    "Drain-then-join",
+    "No mid-slot abort"
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-029",
+   "stem": "Record/replay determinism inputs?",
+   "options": [
+    "Log outputs only",
+    "Wall-clock enough",
+    "Seed alone suffices",
+    "Log nondeterministic inputs (arrivals, control, late slots) stamped by effective slot; virtual-time replay bit-exact"
+   ],
+   "correct": 3,
+   "explanation": "Replay needs per-slot input provenance, captured not hoped.",
+   "whyWrong": [
+    "Slot-stamped inputs",
+    "Bit-exact virtual goal",
+    "Seed insufficient"
+   ],
+   "difficulty": "hard",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-030",
+   "stem": "Little's law capacity?",
+   "options": [
+    "In-flight = rate x latency (L=lambda*W): sizes queues/credits from measured rates",
+    "Bigger queues fix capacity",
+    "Latency load-independent",
+    "Throughput free"
+   ],
+   "correct": 0,
+   "explanation": "Queue growth is the earliest overload signal; size from rates.",
+   "whyWrong": [
+    "L=lambda*W",
+    "Queues signal overload",
+    "Size from rates"
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-031",
+   "stem": "Sharding by stable key keeps related state co-located.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-032",
+   "stem": "Backpressure converts overload into bounded drops, not unbounded latency.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-033",
+   "stem": "Bounded queues everywhere on hot paths.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-034",
+   "stem": "Hot-path observability uses preallocated counters/histograms.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-035",
+   "stem": "Per-event logging on hot paths is free.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-036",
+   "stem": "Graceful shutdown finishes the current slot before exiting.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-037",
+   "stem": "All threads must be joined (never detached) at shutdown.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-038",
+   "stem": "Record/replay logs nondeterministic inputs stamped by slot.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-039",
+   "stem": "Little's law: in-flight = rate x latency.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-040",
+   "stem": "Consistent hashing minimizes rebalance movement.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-041",
+   "stem": "Virtual clocks make replay deterministic.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-042",
+   "stem": "Load shedding protects deadlines under overload.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-043",
+   "stem": "Admission control caps in-flight work.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-044",
+   "stem": "Jain fairness index measures UE throughput equity.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-045",
+   "stem": "Histograms (HDR) track tails in bounded memory.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-046",
+   "stem": "Metrics export off-path (shm scrape/thread).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-047",
+   "stem": "Backpressure signals producers via credits.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-048",
+   "stem": "Token buckets rate-limit admission smoothly.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-049",
+   "stem": "Queue depth is the earliest overload signal.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-050",
+   "stem": "Scaling shards needs affinity-safe keys.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-051",
+   "stem": "Fail-fast on corruption, degrade on overload.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-052",
+   "stem": "Retries need backoff + jitter (no thundering herds).",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-053",
+   "stem": "Idempotency makes retries safe.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-054",
+   "stem": "Circuit breakers fail fast to protect downstreams.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-055",
+   "stem": "Bulkheads isolate failure domains (pools/threads).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-056",
+   "stem": "Soak tests run hours to expose leaks/drift.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-057",
+   "stem": "RSS flatness proves bounded memory practically.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-058",
+   "stem": "Capacity formulas document expected RSS from config.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-059",
+   "stem": "Determinism across thread counts needs counter-based RNG keys.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-060",
+   "stem": "Replay must reproduce traces bit-for-bit in virtual time.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-061",
+   "stem": "Sharding by random per-request routing is fine.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-062",
+   "stem": "Unbounded queues are a scaling strategy.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-063",
+   "stem": "Graceful shutdown may exit mid-slot safely.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-064",
+   "stem": "Detached threads join automatically at exit.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-065",
+   "stem": "Wall-clock timestamps suffice for replay.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-066",
+   "stem": "Means suffice for capacity (tails irrelevant).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "Specified rules govern here.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-067",
+   "stem": "Observability requires per-event clocks.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Flatly false regardless of context.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-068",
+   "stem": "Retries without backoff are safe.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-069",
+   "stem": "Consistent hashing moves O(K/N) keys on membership change.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-070",
+   "stem": "Virtual nodes smooth hash-ring load balance.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-071",
+   "stem": "Hot-key skew needs sub-sharding or replication.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-072",
+   "stem": "Replication trades write cost for read availability.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-073",
+   "stem": "Quorum reads/writes tolerate minority failures (tunable).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-074",
+   "stem": "CRDTs converge without coordination for commutative updates.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-075",
+   "stem": "Two-phase commit blocks on coordinator failure (availability cost).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-076",
+   "stem": "Saga compensations undo distributed steps eventually-consistently.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-077",
+   "stem": "Outbox ensures at-least-once publish with DB commit.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-078",
+   "stem": "Idempotent consumers dedupe at-least-once delivery.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-079",
+   "stem": "Exactly-once end-to-end needs dedupe + atomic commit tricks.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-080",
+   "stem": "Backpressure propagates upstream via credits/windows.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-081",
+   "stem": "TCP windows are credit-based flow control (analogue).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-082",
+   "stem": "Queueing delay grows hyperbolically near saturation (M/M/1).",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-083",
+   "stem": "Utilization >~80pct makes tail latency explode.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-084",
+   "stem": "Head-of-line blocking serializes independent flows (fix: partition).",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-085",
+   "stem": "Fair queueing prevents one flow starving others.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-086",
+   "stem": "Token bucket smooths bursts; leaky bucket shapes strictly.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-087",
+   "stem": "Admission by deadline drops expired work early (better than late).",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-088",
+   "stem": "Hysteresis prevents shed/restore oscillation flapping.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-089",
+   "stem": "Autoscaling reacts to queue depth/CPU with cooldowns.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-090",
+   "stem": "Warm pools avoid cold-start latency spikes.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-091",
+   "stem": "Connection pools bound downstream concurrency (bulkhead).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-092",
+   "stem": "Thread pools sized by Little's law from latency targets.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-093",
+   "stem": "Async IO raises concurrency without thread-per-request costs.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-094",
+   "stem": "Event loops centralize IO; CPU work offloads to pools.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-095",
+   "stem": "Backpressure across async boundaries needs explicit credits.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-096",
+   "stem": "Metrics cardinality must stay bounded (no per-UE labels explosion).",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-097",
+   "stem": "Sampling beats full capture at scale (statistical validity).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-098",
+   "stem": "Tracing samples tail traces preferentially (tail-based sampling).",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-099",
+   "stem": "Alerts on burn rate (SLO) beat raw threshold noise.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  },
+  {
+   "id": "t18-100",
+   "stem": "SLO error budgets govern release velocity vs reliability.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t18",
+   "topicName": "Architecture at Scale"
+  }
+ ]
+}

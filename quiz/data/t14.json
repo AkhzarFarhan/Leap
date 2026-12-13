@@ -1,0 +1,2007 @@
+{
+ "topic": "t14",
+ "name": "Low-Latency Systems",
+ "description": "Zero-allocation hot paths, jitter, percentiles, pinning",
+ "questions": [
+  {
+   "id": "t14-001",
+   "stem": "Hot path: malloc inside slot processing. Verdict is:",
+   "options": [
+    "Allowed: preallocated/bounded operation",
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Measurement perturbs (observer effect)",
+    "Cold path only (startup/config)"
+   ],
+   "correct": 1,
+   "explanation": "Hot paths must not allocate, lock unboundedly, or syscall: variance breaks deadlines.",
+   "whyWrong": [
+    "Cold costs never touch slot budgets.",
+    "Syscalls on path = jitter.",
+    "Clock calls per item are the classic observer bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-002",
+   "stem": "Hot path: ring buffer publish (preallocated slots). Verdict is:",
+   "options": [
+    "Measurement perturbs (observer effect)",
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Allowed: preallocated/bounded operation",
+    "Cold path only (startup/config)"
+   ],
+   "correct": 2,
+   "explanation": "Preallocated pools/rings with fixed bounds are hot-path primitives.",
+   "whyWrong": [
+    "Syscalls on path = jitter.",
+    "Warm-up preallocation bounds later ops.",
+    "Clock calls per item are the classic observer bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-003",
+   "stem": "Hot path: config reload parsing. Verdict is:",
+   "options": [
+    "Cold path only (startup/config)",
+    "Allowed: preallocated/bounded operation",
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Measurement perturbs (observer effect)"
+   ],
+   "correct": 0,
+   "explanation": "Config/startup may allocate freely - off the timed path.",
+   "whyWrong": [
+    "Cold costs never touch slot budgets.",
+    "Warm-up preallocation bounds later ops.",
+    "Syscalls on path = jitter."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-004",
+   "stem": "Hot path: clock call per UE item in measurement. Verdict is:",
+   "options": [
+    "Allowed: preallocated/bounded operation",
+    "Measurement perturbs (observer effect)",
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Cold path only (startup/config)"
+   ],
+   "correct": 1,
+   "explanation": "Per-item clock/log calls distort the measurement itself.",
+   "whyWrong": [
+    "Cold costs never touch slot budgets.",
+    "Warm-up preallocation bounds later ops.",
+    "Clock calls per item are the classic observer bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-005",
+   "stem": "Hot path: log formatting per packet on slot thread. Verdict is:",
+   "options": [
+    "Measurement perturbs (observer effect)",
+    "Cold path only (startup/config)",
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Allowed: preallocated/bounded operation"
+   ],
+   "correct": 2,
+   "explanation": "Hot paths must not allocate, lock unboundedly, or syscall: variance breaks deadlines.",
+   "whyWrong": [
+    "Syscalls on path = jitter.",
+    "Clock calls per item are the classic observer bug.",
+    "Cold costs never touch slot budgets."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-006",
+   "stem": "Hot path: fixed pool acquire when warm. Verdict is:",
+   "options": [
+    "Cold path only (startup/config)",
+    "Allowed: preallocated/bounded operation",
+    "Measurement perturbs (observer effect)",
+    "Forbidden on hot path (allocates/blocks/syscalls)"
+   ],
+   "correct": 1,
+   "explanation": "Preallocated pools/rings with fixed bounds are hot-path primitives.",
+   "whyWrong": [
+    "Clock calls per item are the classic observer bug.",
+    "Syscalls on path = jitter.",
+    "Warm-up preallocation bounds later ops."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-007",
+   "stem": "Hot path: plugin load at startup. Verdict is:",
+   "options": [
+    "Measurement perturbs (observer effect)",
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Cold path only (startup/config)",
+    "Allowed: preallocated/bounded operation"
+   ],
+   "correct": 2,
+   "explanation": "Config/startup may allocate freely - off the timed path.",
+   "whyWrong": [
+    "Syscalls on path = jitter.",
+    "Warm-up preallocation bounds later ops.",
+    "Cold costs never touch slot budgets."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-008",
+   "stem": "Hot path: sample counter read per item. Verdict is:",
+   "options": [
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Measurement perturbs (observer effect)",
+    "Allowed: preallocated/bounded operation",
+    "Cold path only (startup/config)"
+   ],
+   "correct": 1,
+   "explanation": "Per-item clock/log calls distort the measurement itself.",
+   "whyWrong": [
+    "Warm-up preallocation bounds later ops.",
+    "Cold costs never touch slot budgets.",
+    "Clock calls per item are the classic observer bug."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-009",
+   "stem": "Hot path: vector growth reallocation in slot. Verdict is:",
+   "options": [
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Measurement perturbs (observer effect)",
+    "Cold path only (startup/config)",
+    "Allowed: preallocated/bounded operation"
+   ],
+   "correct": 0,
+   "explanation": "Hot paths must not allocate, lock unboundedly, or syscall: variance breaks deadlines.",
+   "whyWrong": [
+    "Syscalls on path = jitter.",
+    "Clock calls per item are the classic observer bug.",
+    "Cold costs never touch slot budgets."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-010",
+   "stem": "Hot path: SPSC bounded slot write. Verdict is:",
+   "options": [
+    "Measurement perturbs (observer effect)",
+    "Cold path only (startup/config)",
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Allowed: preallocated/bounded operation"
+   ],
+   "correct": 3,
+   "explanation": "Preallocated pools/rings with fixed bounds are hot-path primitives.",
+   "whyWrong": [
+    "Syscalls on path = jitter.",
+    "Clock calls per item are the classic observer bug.",
+    "Warm-up preallocation bounds later ops."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-011",
+   "stem": "Hot path: accept loop at startup. Verdict is:",
+   "options": [
+    "Cold path only (startup/config)",
+    "Forbidden on hot path (allocates/blocks/syscalls)",
+    "Measurement perturbs (observer effect)",
+    "Allowed: preallocated/bounded operation"
+   ],
+   "correct": 0,
+   "explanation": "Config/startup may allocate freely - off the timed path.",
+   "whyWrong": [
+    "Warm-up preallocation bounds later ops.",
+    "Syscalls on path = jitter.",
+    "Cold costs never touch slot budgets."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-012",
+   "stem": "Hot path: timestamp per element in timed loop. Verdict is:",
+   "options": [
+    "Allowed: preallocated/bounded operation",
+    "Cold path only (startup/config)",
+    "Measurement perturbs (observer effect)",
+    "Forbidden on hot path (allocates/blocks/syscalls)"
+   ],
+   "correct": 2,
+   "explanation": "Per-item clock/log calls distort the measurement itself.",
+   "whyWrong": [
+    "Cold costs never touch slot budgets.",
+    "Clock calls per item are the classic observer bug.",
+    "Warm-up preallocation bounds later ops."
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-013",
+   "stem": "Latency: page fault 10x slot spike. Classification is:",
+   "options": [
+    "Observer effect (distortion)",
+    "Bounded/deterministic (budget-safe)",
+    "Mean regression (throughput drop)",
+    "Tail jitter (deadline risk)"
+   ],
+   "correct": 3,
+   "explanation": "Tail spikes are deadline misses despite fine means.",
+   "whyWrong": [
+    "Sample counters, not per-item clocks.",
+    "Worst-case bounds are the contract.",
+    "Means hide tails."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-014",
+   "stem": "Latency: 5pct slower average throughput. Classification is:",
+   "options": [
+    "Bounded/deterministic (budget-safe)",
+    "Tail jitter (deadline risk)",
+    "Observer effect (distortion)",
+    "Mean regression (throughput drop)"
+   ],
+   "correct": 3,
+   "explanation": "Throughput regressions show in means/medians.",
+   "whyWrong": [
+    "Worst-case bounds are the contract.",
+    "Tails need percentile budgets.",
+    "Sample counters, not per-item clocks."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-015",
+   "stem": "Latency: timestamp per element inside timed loop. Classification is:",
+   "options": [
+    "Mean regression (throughput drop)",
+    "Observer effect (distortion)",
+    "Tail jitter (deadline risk)",
+    "Bounded/deterministic (budget-safe)"
+   ],
+   "correct": 1,
+   "explanation": "Instrumentation changes the measured system.",
+   "whyWrong": [
+    "Means hide tails.",
+    "Tails need percentile budgets.",
+    "Worst-case bounds are the contract."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-016",
+   "stem": "Latency: fixed-size ring publish constant time. Classification is:",
+   "options": [
+    "Tail jitter (deadline risk)",
+    "Mean regression (throughput drop)",
+    "Observer effect (distortion)",
+    "Bounded/deterministic (budget-safe)"
+   ],
+   "correct": 3,
+   "explanation": "Preallocated bounded ops have analyzable worst cases.",
+   "whyWrong": [
+    "Tails need percentile budgets.",
+    "Means hide tails.",
+    "Sample counters, not per-item clocks."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-017",
+   "stem": "Latency: IRQ storm delaying slots. Classification is:",
+   "options": [
+    "Observer effect (distortion)",
+    "Mean regression (throughput drop)",
+    "Tail jitter (deadline risk)",
+    "Bounded/deterministic (budget-safe)"
+   ],
+   "correct": 2,
+   "explanation": "Tail spikes are deadline misses despite fine means.",
+   "whyWrong": [
+    "Sample counters, not per-item clocks.",
+    "Means hide tails.",
+    "Worst-case bounds are the contract."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-018",
+   "stem": "Latency: slower codec average. Classification is:",
+   "options": [
+    "Mean regression (throughput drop)",
+    "Bounded/deterministic (budget-safe)",
+    "Observer effect (distortion)",
+    "Tail jitter (deadline risk)"
+   ],
+   "correct": 0,
+   "explanation": "Throughput regressions show in means/medians.",
+   "whyWrong": [
+    "Worst-case bounds are the contract.",
+    "Sample counters, not per-item clocks.",
+    "Tails need percentile budgets."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-019",
+   "stem": "Latency: logging inside measurement loop. Classification is:",
+   "options": [
+    "Tail jitter (deadline risk)",
+    "Bounded/deterministic (budget-safe)",
+    "Mean regression (throughput drop)",
+    "Observer effect (distortion)"
+   ],
+   "correct": 3,
+   "explanation": "Instrumentation changes the measured system.",
+   "whyWrong": [
+    "Tails need percentile budgets.",
+    "Worst-case bounds are the contract.",
+    "Means hide tails."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-020",
+   "stem": "Latency: pool acquire fixed bound. Classification is:",
+   "options": [
+    "Mean regression (throughput drop)",
+    "Observer effect (distortion)",
+    "Bounded/deterministic (budget-safe)",
+    "Tail jitter (deadline risk)"
+   ],
+   "correct": 2,
+   "explanation": "Preallocated bounded ops have analyzable worst cases.",
+   "whyWrong": [
+    "Means hide tails.",
+    "Sample counters, not per-item clocks.",
+    "Tails need percentile budgets."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-021",
+   "stem": "Latency: scheduler migration pause. Classification is:",
+   "options": [
+    "Observer effect (distortion)",
+    "Bounded/deterministic (budget-safe)",
+    "Tail jitter (deadline risk)",
+    "Mean regression (throughput drop)"
+   ],
+   "correct": 2,
+   "explanation": "Tail spikes are deadline misses despite fine means.",
+   "whyWrong": [
+    "Sample counters, not per-item clocks.",
+    "Worst-case bounds are the contract.",
+    "Means hide tails."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-022",
+   "stem": "Latency: extra copy in hot loop (mean). Classification is:",
+   "options": [
+    "Mean regression (throughput drop)",
+    "Observer effect (distortion)",
+    "Bounded/deterministic (budget-safe)",
+    "Tail jitter (deadline risk)"
+   ],
+   "correct": 0,
+   "explanation": "Throughput regressions show in means/medians.",
+   "whyWrong": [
+    "Sample counters, not per-item clocks.",
+    "Worst-case bounds are the contract.",
+    "Tails need percentile budgets."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-023",
+   "stem": "Latency: profiler overhead inflating numbers. Classification is:",
+   "options": [
+    "Tail jitter (deadline risk)",
+    "Bounded/deterministic (budget-safe)",
+    "Observer effect (distortion)",
+    "Mean regression (throughput drop)"
+   ],
+   "correct": 2,
+   "explanation": "Instrumentation changes the measured system.",
+   "whyWrong": [
+    "Tails need percentile budgets.",
+    "Worst-case bounds are the contract.",
+    "Means hide tails."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-024",
+   "stem": "Latency: pre-faulted hugepages at startup. Classification is:",
+   "options": [
+    "Observer effect (distortion)",
+    "Mean regression (throughput drop)",
+    "Tail jitter (deadline risk)",
+    "Bounded/deterministic (budget-safe)"
+   ],
+   "correct": 3,
+   "explanation": "Preallocated bounded ops have analyzable worst cases.",
+   "whyWrong": [
+    "Sample counters, not per-item clocks.",
+    "Means hide tails.",
+    "Tails need percentile budgets."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-025",
+   "stem": "Zero-allocation hot path rule?",
+   "options": [
+    "Zero-alloc means zero memory",
+    "No heap allocation after warm-up: pre-sized pools/arenas, reused buffers - allocation jitter breaks deadlines",
+    "Only avoid leaks",
+    "Allocate freely (allocator fast)"
+   ],
+   "correct": 1,
+   "explanation": "Allocators block/contend/fragment variably; RT paths preallocate at startup.",
+   "whyWrong": [
+    "Preallocation is the mechanism",
+    "Jitter is the deadline killer",
+    "Determinism over averages"
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-026",
+   "stem": "Percentile latency vs mean?",
+   "options": [
+    "Median is the budget",
+    "Tails (p99.99/max) are the deadline contract; means hide deadline misses",
+    "Max never matters",
+    "Mean suffices"
+   ],
+   "correct": 1,
+   "explanation": "Late slots at p99.99 break frames despite great means.",
+   "whyWrong": [
+    "Median hides tails",
+    "Monitor tail+max",
+    "Tail contract"
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-027",
+   "stem": "Thread pinning/affinity benefit?",
+   "options": [
+    "Replaces RT priorities",
+    "Cache locality + reduced migration/scheduling jitter; avoids SMT interference with isolation",
+    "Guaranteed speedup",
+    "Eliminates interrupts"
+   ],
+   "correct": 1,
+   "explanation": "Pinning stabilizes warmth/jitter; RT class + isolation still needed for hard guarantees.",
+   "whyWrong": [
+    "Necessary not sufficient",
+    "Locality win",
+    "IRQs still arrive"
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-028",
+   "stem": "Busy-wait vs sleep?",
+   "options": [
+    "Spin briefly then park: low latency vs wakeup jitter/power - hybrid is typical",
+    "Busy-wait always best",
+    "Spin is always safe",
+    "Sleep has zero latency"
+   ],
+   "correct": 0,
+   "explanation": "Bounded spin windows then futex/CV parking balance latency/power.",
+   "whyWrong": [
+    "Spin bounded",
+    "Preemption applies",
+    "Wake latency costs"
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-029",
+   "stem": "Lock-free queue vs mutex on hot path?",
+   "options": [
+    "Mutexes never invert priority",
+    "Bounded lock-free rings avoid blocking/convoy/priority inversion; ABA/reclamation/ordering costs remain",
+    "Lock-free always faster",
+    "Lock-free needs no ordering"
+   ],
+   "correct": 1,
+   "explanation": "Preallocated SPSC/MPSC rings with acq/rel indexes give bounded handoff for fixed topologies.",
+   "whyWrong": [
+    "Inversion risk real",
+    "Bounded rings shine",
+    "Ordering required"
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-030",
+   "stem": "Jitter sources on Linux RT?",
+   "options": [
+    "IRQs, migrations, SMT, page faults, allocator locks, freq scaling, logging/syscalls on path",
+    "Only app code matters",
+    "RT kernel removes all",
+    "Pinning alone fixes all"
+   ],
+   "correct": 0,
+   "explanation": "System noise dominates tails: isolation, pre-faulting, no-alloc/no-syscall hot paths counter it.",
+   "whyWrong": [
+    "Noise analysis required",
+    "RT patch helps not eliminates",
+    "Defense in depth"
+   ],
+   "difficulty": "hard",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-031",
+   "stem": "Hot paths must not allocate after warm-up.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-032",
+   "stem": "p99.99 latency matters more than mean for deadlines.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-033",
+   "stem": "Thread pinning improves cache locality and reduces migration jitter.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-034",
+   "stem": "Busy-waiting always beats parking.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-035",
+   "stem": "Lock-free SPSC rings avoid blocking on hot paths.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-036",
+   "stem": "Page faults on hot paths cause tail spikes.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-037",
+   "stem": "Pre-faulting/pre-sizing at startup removes allocation jitter.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-038",
+   "stem": "Per-item clock calls distort measurements.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-039",
+   "stem": "Admission control sheds load instead of blowing deadlines.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-040",
+   "stem": "Backpressure beats unbounded queues for bounded latency.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-041",
+   "stem": "Priority inversion threatens RT deadlines (mutexes).",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-042",
+   "stem": "Isolated cores (nohz_full/isolcpus) reduce OS noise.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-043",
+   "stem": "Frequency scaling (governor) adds latency variance.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-044",
+   "stem": "Huge pages reduce TLB/page-fault jitter.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-045",
+   "stem": "Logging per packet on the hot path is safe.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-046",
+   "stem": "Batching amortizes syscall and lock costs.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-047",
+   "stem": "NUMA-local allocation avoids remote latency.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-048",
+   "stem": "SMT siblings sharing ports can double tail latency.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-049",
+   "stem": "Spin-then-park hybrids balance latency and power.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-050",
+   "stem": "Admission: dropping beats queueing past deadline.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-051",
+   "stem": "WCET analysis bounds worst-case execution.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-052",
+   "stem": "Deadline monitors count late slots.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-053",
+   "stem": "Jitter budgets need p99.99 + max, not just p50.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-054",
+   "stem": "Lock-free does not mean wait-free.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-055",
+   "stem": "Preallocation makes RSS predictable (bounded memory).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-056",
+   "stem": "Warm caches/TLB after pinning stabilize latency.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-057",
+   "stem": "IRQ affinity steering keeps interrupts off RT cores.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-058",
+   "stem": "Scheduler quanta preemption causes slot jitter.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-059",
+   "stem": "Zero-allocation must be PROVEN (instrumented build counts).",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-060",
+   "stem": "Memory locking (mlockall) prevents paging on RT threads.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-061",
+   "stem": "Stack pre-touching avoids guard-page faults mid-run.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-062",
+   "stem": "Batch syscalls (sendmmsg/recvmmsg) cut per-packet overhead.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-063",
+   "stem": "Deadlines are per-slot hard budgets (250us class).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-064",
+   "stem": "Soak tests expose slow leaks/jitter growth over hours.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-065",
+   "stem": "Mean latency improvements can hide tail regressions.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-066",
+   "stem": "Lock-free rings still need correct acquire/release ordering.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-067",
+   "stem": "Admission control caps in-flight work to protect deadlines.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-068",
+   "stem": "Unbounded queues convert overload into unbounded latency.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-069",
+   "stem": "Coalescing batched wakeups cuts context switches.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-070",
+   "stem": "Busy_poll (SO_BUSY_POLL) trades CPU for wakeup latency.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-071",
+   "stem": "Interrupt coalescing (NAPI/RPS) trades latency for efficiency.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-072",
+   "stem": "Hugepage pre-touch at startup removes fault jitter.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-073",
+   "stem": "THP compaction stalls can spike tails (madvise sizing helps).",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-074",
+   "stem": "CPU governor performance mode reduces freq-transition jitter.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-075",
+   "stem": "Turbo/thermal throttling creates sustained tail regressions.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-076",
+   "stem": "Lock convoys occur when waiters thunder on release.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-077",
+   "stem": "Priority inheritance protocols bound inversion (PI futexes).",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-078",
+   "stem": "Reader-writer unfairness can starve writers (latency tails).",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-079",
+   "stem": "Epoch/RCU reads avoid writer blocks on hot paths.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-080",
+   "stem": "GC pauses are incompatible with hard per-slot deadlines.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-081",
+   "stem": "Manual lifetime (pools) replaces GC determinism needs.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-082",
+   "stem": "Per-slot budgets need max+percentile histograms (HDR-style).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-083",
+   "stem": "HdrHistogram-style buckets track tails without storing samples.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-084",
+   "stem": "Sampling profilers (perf) avoid observer distortion better than timers.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-085",
+   "stem": "rdtsc is cheap but invariant/non-invariant TSC caveats apply.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-086",
+   "stem": "clock_gettime(CLOCK_MONOTONIC) is a syscall/vDSO (~20ns) - still per-item distortion at scale.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-087",
+   "stem": "Batch timestamping (one clock per batch) reduces observer effect.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-088",
+   "stem": "Warm-up slots (first 1000) are excluded from zero-alloc proofs.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-089",
+   "stem": "Instrumented allocator counts are the zero-alloc proof method.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-090",
+   "stem": "RSS flatness over soak proves bounded memory practically.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-091",
+   "stem": "Late-slot budgets are per-million-cell-slots rates.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-092",
+   "stem": "Missed deadlines must emit explicit late markers (no silent drops).",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-093",
+   "stem": "Graceful degradation (shed) beats deadline collapse.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-094",
+   "stem": "Load shedding policies need hysteresis to avoid oscillation.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-095",
+   "stem": "Queue depth caps convert overload to drops + metrics.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-096",
+   "stem": "Backpressure signals producers to slow (credit-based).",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-097",
+   "stem": "Credit windows bound in-flight bytes/work.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-098",
+   "stem": "Token buckets rate-limit admission smoothly.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-099",
+   "stem": "Leaky bucket shaping smooths burst admission.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  },
+  {
+   "id": "t14-100",
+   "stem": "Deadline-aware scheduling drops expired work early.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t14",
+   "topicName": "Low-Latency Systems"
+  }
+ ]
+}

@@ -1,0 +1,2007 @@
+{
+ "topic": "t12",
+ "name": "The Memory Model and Atomics",
+ "description": "Happens-before, memory orders, fences, ABA",
+ "questions": [
+  {
+   "id": "t12-001",
+   "stem": "Order: default seq_cst flag protocol. Guarantee is:",
+   "options": [
+    "seq_cst (strongest total order)",
+    "acquire/release pair (happens-before)",
+    "No sync: data race (UB)",
+    "relaxed (atomicity only)"
+   ],
+   "correct": 0,
+   "explanation": "seq_cst ops appear in one total order everywhere.",
+   "whyWrong": [
+    "Acq/rel needs the pair.",
+    "Races impose nothing.",
+    "Relaxed orders nothing cross-variable."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-002",
+   "stem": "Order: producer release / consumer acquire pair. Guarantee is:",
+   "options": [
+    "relaxed (atomicity only)",
+    "acquire/release pair (happens-before)",
+    "seq_cst (strongest total order)",
+    "No sync: data race (UB)"
+   ],
+   "correct": 1,
+   "explanation": "release synchronizes-with acquire: prior writes happen-before later reads.",
+   "whyWrong": [
+    "Relaxed orders nothing cross-variable.",
+    "seq_cst strongest/costliest.",
+    "Races impose nothing."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-003",
+   "stem": "Order: relaxed fetch_add counters. Guarantee is:",
+   "options": [
+    "No sync: data race (UB)",
+    "seq_cst (strongest total order)",
+    "acquire/release pair (happens-before)",
+    "relaxed (atomicity only)"
+   ],
+   "correct": 3,
+   "explanation": "Relaxed: atomicity + per-variable order only.",
+   "whyWrong": [
+    "Races impose nothing.",
+    "seq_cst strongest/costliest.",
+    "Acq/rel needs the pair."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-004",
+   "stem": "Order: plain int flag cross-thread. Guarantee is:",
+   "options": [
+    "relaxed (atomicity only)",
+    "No sync: data race (UB)",
+    "acquire/release pair (happens-before)",
+    "seq_cst (strongest total order)"
+   ],
+   "correct": 1,
+   "explanation": "Unsynchronized conflicting accesses are UB.",
+   "whyWrong": [
+    "Relaxed orders nothing cross-variable.",
+    "Acq/rel needs the pair.",
+    "seq_cst strongest/costliest."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-005",
+   "stem": "Order: seq_cst fence block. Guarantee is:",
+   "options": [
+    "relaxed (atomicity only)",
+    "No sync: data race (UB)",
+    "seq_cst (strongest total order)",
+    "acquire/release pair (happens-before)"
+   ],
+   "correct": 2,
+   "explanation": "seq_cst ops appear in one total order everywhere.",
+   "whyWrong": [
+    "Relaxed orders nothing cross-variable.",
+    "Races impose nothing.",
+    "Acq/rel needs the pair."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-006",
+   "stem": "Order: fence(release) then acquire load. Guarantee is:",
+   "options": [
+    "No sync: data race (UB)",
+    "acquire/release pair (happens-before)",
+    "relaxed (atomicity only)",
+    "seq_cst (strongest total order)"
+   ],
+   "correct": 1,
+   "explanation": "release synchronizes-with acquire: prior writes happen-before later reads.",
+   "whyWrong": [
+    "Races impose nothing.",
+    "Relaxed orders nothing cross-variable.",
+    "seq_cst strongest/costliest."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-007",
+   "stem": "Order: relaxed atomic_ref increments. Guarantee is:",
+   "options": [
+    "acquire/release pair (happens-before)",
+    "seq_cst (strongest total order)",
+    "No sync: data race (UB)",
+    "relaxed (atomicity only)"
+   ],
+   "correct": 3,
+   "explanation": "Relaxed: atomicity + per-variable order only.",
+   "whyWrong": [
+    "Acq/rel needs the pair.",
+    "seq_cst strongest/costliest.",
+    "Races impose nothing."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-008",
+   "stem": "Order: plain bool ready flag. Guarantee is:",
+   "options": [
+    "seq_cst (strongest total order)",
+    "No sync: data race (UB)",
+    "relaxed (atomicity only)",
+    "acquire/release pair (happens-before)"
+   ],
+   "correct": 1,
+   "explanation": "Unsynchronized conflicting accesses are UB.",
+   "whyWrong": [
+    "seq_cst strongest/costliest.",
+    "Relaxed orders nothing cross-variable.",
+    "Acq/rel needs the pair."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-009",
+   "stem": "Order: seq_cst load/store ops. Guarantee is:",
+   "options": [
+    "acquire/release pair (happens-before)",
+    "seq_cst (strongest total order)",
+    "No sync: data race (UB)",
+    "relaxed (atomicity only)"
+   ],
+   "correct": 1,
+   "explanation": "seq_cst ops appear in one total order everywhere.",
+   "whyWrong": [
+    "Acq/rel needs the pair.",
+    "Races impose nothing.",
+    "Relaxed orders nothing cross-variable."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-010",
+   "stem": "Order: store-release / acquire-load payload pointer. Guarantee is:",
+   "options": [
+    "No sync: data race (UB)",
+    "acquire/release pair (happens-before)",
+    "relaxed (atomicity only)",
+    "seq_cst (strongest total order)"
+   ],
+   "correct": 1,
+   "explanation": "release synchronizes-with acquire: prior writes happen-before later reads.",
+   "whyWrong": [
+    "Races impose nothing.",
+    "Relaxed orders nothing cross-variable.",
+    "seq_cst strongest/costliest."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-011",
+   "stem": "Order: relaxed statistics load. Guarantee is:",
+   "options": [
+    "No sync: data race (UB)",
+    "seq_cst (strongest total order)",
+    "relaxed (atomicity only)",
+    "acquire/release pair (happens-before)"
+   ],
+   "correct": 2,
+   "explanation": "Relaxed: atomicity + per-variable order only.",
+   "whyWrong": [
+    "Races impose nothing.",
+    "seq_cst strongest/costliest.",
+    "Acq/rel needs the pair."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-012",
+   "stem": "Order: plain struct fields shared unsync. Guarantee is:",
+   "options": [
+    "acquire/release pair (happens-before)",
+    "No sync: data race (UB)",
+    "relaxed (atomicity only)",
+    "seq_cst (strongest total order)"
+   ],
+   "correct": 1,
+   "explanation": "Unsynchronized conflicting accesses are UB.",
+   "whyWrong": [
+    "Acq/rel needs the pair.",
+    "Relaxed orders nothing cross-variable.",
+    "seq_cst strongest/costliest."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-013",
+   "stem": "Sync edge: unlock then lock other thread. Mechanism is:",
+   "options": [
+    "Relaxed atomicity only",
+    "No sync (race)",
+    "Mutex happens-before",
+    "Atomic release/acquire"
+   ],
+   "correct": 2,
+   "explanation": "Unlock synchronizes-with lock (prior writes visible).",
+   "whyWrong": [
+    "Relaxed orders nothing cross-variable.",
+    "UB.",
+    "Pairs order prior writes."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-014",
+   "stem": "Sync edge: release flag after payload. Mechanism is:",
+   "options": [
+    "No sync (race)",
+    "Relaxed atomicity only",
+    "Mutex happens-before",
+    "Atomic release/acquire"
+   ],
+   "correct": 3,
+   "explanation": "release/acquire edge lock-free.",
+   "whyWrong": [
+    "UB.",
+    "Relaxed orders nothing cross-variable.",
+    "Mutex orders all prior writes."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-015",
+   "stem": "Sync edge: relaxed counter increments. Mechanism is:",
+   "options": [
+    "Atomic release/acquire",
+    "Mutex happens-before",
+    "No sync (race)",
+    "Relaxed atomicity only"
+   ],
+   "correct": 3,
+   "explanation": "Relaxed publishes nothing.",
+   "whyWrong": [
+    "Pairs order prior writes.",
+    "Mutex orders all prior writes.",
+    "UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-016",
+   "stem": "Sync edge: plain var cross-thread. Mechanism is:",
+   "options": [
+    "Relaxed atomicity only",
+    "Atomic release/acquire",
+    "Mutex happens-before",
+    "No sync (race)"
+   ],
+   "correct": 3,
+   "explanation": "Plain sharing races.",
+   "whyWrong": [
+    "Relaxed orders nothing cross-variable.",
+    "Pairs order prior writes.",
+    "Mutex orders all prior writes."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-017",
+   "stem": "Sync edge: lock_guard exit state release. Mechanism is:",
+   "options": [
+    "Relaxed atomicity only",
+    "Mutex happens-before",
+    "Atomic release/acquire",
+    "No sync (race)"
+   ],
+   "correct": 1,
+   "explanation": "Unlock synchronizes-with lock (prior writes visible).",
+   "whyWrong": [
+    "Relaxed orders nothing cross-variable.",
+    "Pairs order prior writes.",
+    "UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-018",
+   "stem": "Sync edge: acquire observing release. Mechanism is:",
+   "options": [
+    "Mutex happens-before",
+    "Atomic release/acquire",
+    "No sync (race)",
+    "Relaxed atomicity only"
+   ],
+   "correct": 1,
+   "explanation": "release/acquire edge lock-free.",
+   "whyWrong": [
+    "Mutex orders all prior writes.",
+    "UB.",
+    "Relaxed orders nothing cross-variable."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-019",
+   "stem": "Sync edge: relaxed stats load. Mechanism is:",
+   "options": [
+    "Relaxed atomicity only",
+    "Atomic release/acquire",
+    "Mutex happens-before",
+    "No sync (race)"
+   ],
+   "correct": 0,
+   "explanation": "Relaxed publishes nothing.",
+   "whyWrong": [
+    "Pairs order prior writes.",
+    "Mutex orders all prior writes.",
+    "UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-020",
+   "stem": "Sync edge: unsync bool comms. Mechanism is:",
+   "options": [
+    "Mutex happens-before",
+    "Atomic release/acquire",
+    "No sync (race)",
+    "Relaxed atomicity only"
+   ],
+   "correct": 2,
+   "explanation": "Plain sharing races.",
+   "whyWrong": [
+    "Mutex orders all prior writes.",
+    "Pairs order prior writes.",
+    "Relaxed orders nothing cross-variable."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-021",
+   "stem": "Sync edge: CV notify under mutex. Mechanism is:",
+   "options": [
+    "No sync (race)",
+    "Mutex happens-before",
+    "Atomic release/acquire",
+    "Relaxed atomicity only"
+   ],
+   "correct": 1,
+   "explanation": "Unlock synchronizes-with lock (prior writes visible).",
+   "whyWrong": [
+    "UB.",
+    "Pairs order prior writes.",
+    "Relaxed orders nothing cross-variable."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-022",
+   "stem": "Sync edge: fence(release) publication. Mechanism is:",
+   "options": [
+    "No sync (race)",
+    "Atomic release/acquire",
+    "Mutex happens-before",
+    "Relaxed atomicity only"
+   ],
+   "correct": 1,
+   "explanation": "release/acquire edge lock-free.",
+   "whyWrong": [
+    "UB.",
+    "Mutex orders all prior writes.",
+    "Relaxed orders nothing cross-variable."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-023",
+   "stem": "Sync edge: atomic_ref relaxed RMW. Mechanism is:",
+   "options": [
+    "Mutex happens-before",
+    "Relaxed atomicity only",
+    "Atomic release/acquire",
+    "No sync (race)"
+   ],
+   "correct": 1,
+   "explanation": "Relaxed publishes nothing.",
+   "whyWrong": [
+    "Mutex orders all prior writes.",
+    "Pairs order prior writes.",
+    "UB."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-024",
+   "stem": "Sync edge: two threads plain int increment. Mechanism is:",
+   "options": [
+    "Atomic release/acquire",
+    "Relaxed atomicity only",
+    "No sync (race)",
+    "Mutex happens-before"
+   ],
+   "correct": 2,
+   "explanation": "Plain sharing races.",
+   "whyWrong": [
+    "Pairs order prior writes.",
+    "Relaxed orders nothing cross-variable.",
+    "Mutex orders all prior writes."
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-025",
+   "stem": "Data race definition?",
+   "options": [
+    "Reads-only sharing",
+    "Two threads access same location, at least one writes, no happens-before - UB",
+    "Any concurrent access",
+    "Atomic concurrent writes"
+   ],
+   "correct": 1,
+   "explanation": "A race is UB (optimizers assume it never happens), not merely racy values.",
+   "whyWrong": [
+    "Relaxed atomics still atomic",
+    "Reads-only sharing is safe",
+    "Atomics never race by definition"
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-026",
+   "stem": "SPSC publication pattern?",
+   "options": [
+    "relaxed both (works on x86)",
+    "seq_cst required",
+    "No sync needed",
+    "Producer writes data then store(flag, release); consumer load(flag, acquire) then reads data"
+   ],
+   "correct": 3,
+   "explanation": "Release/acquire pairs create happens-before; relaxed-only is formally racy (x86 hides, ARM exposes).",
+   "whyWrong": [
+    "x86 TSO hides formal races",
+    "Acq/rel suffices without seq_cst",
+    "Fences are an alternative"
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-027",
+   "stem": "relaxed atomics guarantee?",
+   "options": [
+    "Same as acquire",
+    "Atomicity + per-variable modification order only",
+    "Full synchronization",
+    "Cross-variable happens-before"
+   ],
+   "correct": 1,
+   "explanation": "Relaxed: counters yes, publication no.",
+   "whyWrong": [
+    "seq_cst stronger",
+    "Per-variable only",
+    "Cross-order needs acq/rel"
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-028",
+   "stem": "atomic_ref purpose?",
+   "options": [
+    "Drop-in replacement",
+    "New atomic type",
+    "Any alignment OK",
+    "Atomic ops on existing foreign storage (C buffers, shm); alignment precondition"
+   ],
+   "correct": 3,
+   "explanation": "Wraps existing storage; misaligned use is UB.",
+   "whyWrong": [
+    "Not drop-in",
+    "Existing storage",
+    "Alignment required"
+   ],
+   "difficulty": "medium",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-029",
+   "stem": "atomic_thread_fence?",
+   "options": [
+    "Orders surrounding accesses (acq/rel/seq_cst variants); coherence is hardware-provided",
+    "Locks threads",
+    "Replaces atomics",
+    "Flushes to RAM"
+   ],
+   "correct": 0,
+   "explanation": "Fences constrain reordering; flush-to-RAM is the wrong model.",
+   "whyWrong": [
+    "Ordering not locking",
+    "Atomics still needed",
+    "HW coherence"
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-030",
+   "stem": "ABA problem?",
+   "options": [
+    "Compiler bug",
+    "Queues only",
+    "seq_cst prevents it",
+    "A->B->A recycling fools CAS on reused nodes; needs tags/hazard/epoch reclamation"
+   ],
+   "correct": 3,
+   "explanation": "Identity by address fails under recycling; ordering does not fix identity.",
+   "whyWrong": [
+    "Algorithmic flaw",
+    "Stacks and queues both",
+    "Tags/hazards required"
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-031",
+   "stem": "A data race is undefined behavior, not merely an unpredictable value.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-032",
+   "stem": "Relaxed atomics provide cross-variable happens-before.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "Specified rules govern here.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-033",
+   "stem": "Release-store pairs with acquire-load to publish prior writes.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-034",
+   "stem": "seq_cst gives a single total order (strongest, costliest).",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-035",
+   "stem": "atomic_thread_fence orders surrounding accesses.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-036",
+   "stem": "ABA is prevented by seq_cst alone.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-037",
+   "stem": "Tagged pointers / hazard pointers address ABA reclamation.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-038",
+   "stem": "atomic_ref requires suitably aligned trivially-copyable storage.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-039",
+   "stem": "Happens-before is transitive through synchronization edges.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-040",
+   "stem": "x86 TSO makes relaxed publication formally correct.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-041",
+   "stem": "ARM weak ordering exposes missing acquire/release that x86 hides.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-042",
+   "stem": "Modification order is a per-variable total order for atomics.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-043",
+   "stem": "fetch_add with relaxed is fine for pure counters.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-044",
+   "stem": "compare_exchange_weak may spuriously fail (loop required).",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-045",
+   "stem": "compare_exchange_strong never spurious-fails.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-046",
+   "stem": "Lock-free does not mean wait-free.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-047",
+   "stem": "Wait-free guarantees bounded completion regardless of others.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-048",
+   "stem": "Obstruction-free guarantees progress only without contention.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-049",
+   "stem": "Double-checked locking needs proper atomics (or magic statics).",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-050",
+   "stem": "Magic statics remove hand-rolled double-checked locking need.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-051",
+   "stem": "Memory model correctness must not rely on x86 TSO.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-052",
+   "stem": "On x86 release/acquire compile to plain moves.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-053",
+   "stem": "On ARM, missing acquire shows real reordering bugs.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-054",
+   "stem": "Hazard pointers protect lock-free reclamation.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-055",
+   "stem": "RCU readers run lock-free; writers wait grace periods.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-056",
+   "stem": "Seqlock readers retry on sequence change (torn-read detection).",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-057",
+   "stem": "Atomic operations never tear.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-058",
+   "stem": "Plain wide reads can tear on some platforms.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-059",
+   "stem": "Execution order and happens-before are distinct concepts.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-060",
+   "stem": "Atomic accesses never data-race by definition.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-061",
+   "stem": "seq_cst fences order everything coherently.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-062",
+   "stem": "Fences replace atomics entirely.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-063",
+   "stem": "MPMC queues need hazard/epoch reclamation for safety.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-064",
+   "stem": "atomic<bool> flag protocols work with acq/rel pairing.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-065",
+   "stem": "consume ordering is widely implemented as acquire in practice.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-066",
+   "stem": "atomic_init is the modern way to initialize atomics (deprecated).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-067",
+   "stem": "Lock-free guarantees system progress; individual threads may starve.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-068",
+   "stem": "Progress guarantees: obstructed < lock-free < wait-free.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-069",
+   "stem": "std::atomic_ref requires trivially copyable types.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-070",
+   "stem": "atomic_thread_fence(seq_cst) is stronger than fence(acquire).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-071",
+   "stem": "Release semantics prevent prior stores moving after the release store.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-072",
+   "stem": "Acquire semantics prevent later loads moving before the acquire load.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-073",
+   "stem": "Relaxed RMW is still a single atomic modification.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-074",
+   "stem": "Modification order coherence: read-modify-write reads own prior modifications.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-075",
+   "stem": "Happens-before edges come from mutexes, atomics, thread spawn/join.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-076",
+   "stem": "Thread creation synchronizes-with the new thread start.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-077",
+   "stem": "Join synchronizes-with thread completion (happens-before).",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-078",
+   "stem": "Atomic operations on x86 never need fences for seq_cst stores? (x86 store buffering needs mfence/STO-STO ordering - seq_cst store uses xchg/mfence).",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-079",
+   "stem": "consume loads propagate data dependencies in theory.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-080",
+   "stem": "Data race on atomic_ref misaligned storage is UB.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-081",
+   "stem": "Lock-free stacks need hazard pointers or epochs for safe reclamation.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-082",
+   "stem": "Bounded lock-free queues avoid reclamation entirely (preallocated).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-083",
+   "stem": "SPSC with head/tail relaxed + release/acquire index publish is correct.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-084",
+   "stem": "False sharing between head/tail can be mitigated with cache-line padding.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-085",
+   "stem": "fetch_add return value is the PREVIOUS value.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-086",
+   "stem": "exchange returns the previous value atomically.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-087",
+   "stem": "wait/notify on atomic (C++20) is lock-free OS futex-backed (implementation).",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-088",
+   "stem": "atomic::wait spurious wakeups are allowed (recheck loops).",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-089",
+   "stem": "notify_all on atomic wakes all waiters.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-090",
+   "stem": "seq_cst total order is consistent with modification orders.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-091",
+   "stem": "Release sequences extend happens-before through RMW chains.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-092",
+   "stem": "Relaxed operations still respect modification order coherence.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-093",
+   "stem": "Data races on plain bool flags are benign in practice.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "No qualification rescues it.",
+    "Specified rules govern here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-094",
+   "stem": "Compiler may hoist relaxed loads out of loops (no volatile semantics).",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-095",
+   "stem": "volatile is a synchronization primitive in C++ (it is not).",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "No qualification rescues it.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-096",
+   "stem": "memory_order_consume is free on all hardware (usually lowered to acquire).",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Specified rules govern here.",
+    "Flatly false regardless of context.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-097",
+   "stem": "Lock-free progress: at least one thread completes an operation.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-098",
+   "stem": "Wait-free progress: every thread completes in bounded steps.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-099",
+   "stem": "Obstruction-free: progress only if no contention persists.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  },
+  {
+   "id": "t12-100",
+   "stem": "RCU read-side is lock-free and wait-free (no-blocking reads).",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "hard",
+   "topic": "t12",
+   "topicName": "The Memory Model and Atomics"
+  }
+ ]
+}

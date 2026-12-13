@@ -1,0 +1,2007 @@
+{
+ "topic": "t04",
+ "name": "Memory: Stack, Heap and Everything Between",
+ "description": "Storage durations, allocation, alignment, placement new",
+ "questions": [
+  {
+   "id": "t04-001",
+   "stem": "void f() { int a[100000]; } called recursively deep: risk?",
+   "options": [
+    "Stack overflow: large automatic arrays exhaust the finite per-thread stack (crash/UB)",
+    "Static initialization fiasco",
+    "Nothing: stack grows without limit",
+    "Heap fragmentation"
+   ],
+   "correct": 0,
+   "explanation": "Large frames + deep recursion overflow the stack guard page. Move big buffers to heap/static or shrink frames.",
+   "whyWrong": [
+    "Static init order is a pre-main global issue.",
+    "Stack size is fixed per thread.",
+    "No heap involved for automatic arrays."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-002",
+   "stem": "int* make() { int x = 5; return &x; }",
+   "options": [
+    "Valid heap pointer (promoted)",
+    "Dangling pointer: x dies at exit; dereferencing the result is UB",
+    "Copies x to static storage",
+    "Compile error in modern C++"
+   ],
+   "correct": 1,
+   "explanation": "Returning address of a local is the classic dangling bug; it compiles (warning) and the value is indeterminate after return.",
+   "whyWrong": [
+    "No escape promotion to heap exists.",
+    "No static copy is made.",
+    "Compiles with warning; UB at use."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-003",
+   "stem": "new int[10] paired with delete (not delete[]):",
+   "options": [
+    "Compile error",
+    "Frees only first element safely",
+    "Fine for trivial types, defined",
+    "UB: mismatched deallocation (may appear to work for trivial types)"
+   ],
+   "correct": 3,
+   "explanation": "Array new must pair with delete[]. Mismatch is UB; for class types destructor counts/metadata differ.",
+   "whyWrong": [
+    "Compiles; runtime UB.",
+    "delete frees the whole allocation.",
+    "Formally UB even for trivial types."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-004",
+   "stem": "malloc(64) memory released with delete ptr (C++ delete)?",
+   "options": [
+    "Fine: delete calls free()",
+    "UB: allocator mismatch; use free() for malloc memory",
+    "Fine if trivial type",
+    "Compile error"
+   ],
+   "correct": 1,
+   "explanation": "malloc/free and new/delete are distinct domains; cross-pairing is UB.",
+   "whyWrong": [
+    "delete expects new-obtained storage.",
+    "Triviality does not legalize mismatch.",
+    "Compiles; UB at runtime."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-005",
+   "stem": "Placement new: new (buf) Widget(args); manual duties?",
+   "options": [
+    "delete buf frees it automatically",
+    "Placement new allocates from a heap pool",
+    "Runtime frees at scope exit (RAII)",
+    "Destroy explicitly via destructor call when done; placement new allocates nothing (storage is caller's)"
+   ],
+   "correct": 3,
+   "explanation": "Placement new constructs in caller storage. Lifetime ends only via explicit destructor call; never delete placement storage.",
+   "whyWrong": [
+    "delete on placement storage is UB.",
+    "No allocation occurs.",
+    "No automatic scope cleanup for raw placement."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-006",
+   "stem": "Over-aligned alignas(64) with pre-C++17 new: risk?",
+   "options": [
+    "Insufficient alignment -> UB/misaligned access; C++17 aligned new guarantees it",
+    "Always 16-byte aligned regardless",
+    "Stack allocation instead",
+    "Compile error for alignas(64)"
+   ],
+   "correct": 0,
+   "explanation": "Pre-C++17 operator new guaranteed only max_align_t; C++17 aligned new handles over-aligned types.",
+   "whyWrong": [
+    "16 bytes insufficient for alignas(64).",
+    "Still heap, properly aligned in C++17+.",
+    "alignas types are legal."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-007",
+   "stem": "char buf[64]; strcpy(buf, 100-char string)?",
+   "options": [
+    "Buffer overflow corrupts stack - UB",
+    "Extends buf on heap",
+    "Truncates at 63 safely",
+    "Compile error (bounds known)"
+   ],
+   "correct": 0,
+   "explanation": "strcpy knows no capacity; overflow overwrites adjacent stack (return address etc.) - UB/exploit. Use bounded copies/containers.",
+   "whyWrong": [
+    "Stack arrays do not extend.",
+    "No truncation in strcpy.",
+    "Compiles; UB at runtime."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-008",
+   "stem": "p = new int; p = new int; first allocation?",
+   "options": [
+    "Both freed at program exit",
+    "Leaked: address overwritten, unreachable, never freed",
+    "Double-free later",
+    "First auto-freed by overwrite"
+   ],
+   "correct": 1,
+   "explanation": "Losing the only pointer leaks until process exit. RAII/smart pointers prevent this class entirely.",
+   "whyWrong": [
+    "No exit cleanup for raw new.",
+    "Lost address cannot be freed.",
+    "Overwrite does not free."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-009",
+   "stem": "delete p; delete p; (double free)",
+   "options": [
+    "Frees twice safely",
+    "Compile error",
+    "UB: corrupts heap metadata / crash",
+    "No-op: delete tracks freed state"
+   ],
+   "correct": 2,
+   "explanation": "Second delete returns an already-free chunk to the allocator - heap corruption, UB. Null after delete if manual.",
+   "whyWrong": [
+    "Same chunk twice corrupts heap.",
+    "Compiles; UB at runtime.",
+    "No freed-flag check exists."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-010",
+   "stem": "Read of freed memory that prints the old value correctly?",
+   "options": [
+    "Implementation-defined bytes",
+    "Still UB: lifetime ended at delete; optimizer may assume no such read",
+    "Defined while bytes unchanged",
+    "Safe until reuse (defined grace)"
+   ],
+   "correct": 1,
+   "explanation": "Access after lifetime end is UB regardless of current bytes; ASan flags it. 'Works' is luck.",
+   "whyWrong": [
+    "UB, not impl-defined.",
+    "Rule is lifetime-based, not byte-based.",
+    "No grace period exists."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-011",
+   "stem": "new (std::nothrow) int[HUGE] on failure returns?",
+   "options": [
+    "Aborts",
+    "Returns partial array",
+    "Throws bad_alloc anyway",
+    "nullptr - caller must check"
+   ],
+   "correct": 3,
+   "explanation": "nothrow new returns nullptr instead of throwing. Missing null check = null deref UB.",
+   "whyWrong": [
+    "No abort guaranteed.",
+    "All-or-null allocation.",
+    "nothrow guarantees null return."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-012",
+   "stem": "Default (throwing) new on allocation failure does what?",
+   "options": [
+    "Throws std::bad_alloc (arrays: bad_array_new_length)",
+    "Returns nullptr silently",
+    "Retries with smaller size",
+    "Aborts process immediately"
+   ],
+   "correct": 0,
+   "explanation": "Default operator new throws. Uncaught it terminates; code should catch or use nothrow + check.",
+   "whyWrong": [
+    "Throwing is the default contract.",
+    "No auto-shrink retry.",
+    "No abort unless uncaught (terminate)."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-013",
+   "stem": "Stack canary (stack protector) purpose?",
+   "options": [
+    "Zeroes stack on return",
+    "Replaces sanitizers",
+    "Prevents overflow by enlarging stack",
+    "Detects buffer overflows via guard cookie checked before return (mitigation, not a fix)"
+   ],
+   "correct": 3,
+   "explanation": "A cookie between buffers and saved return address trips on corruption. Mitigation only; overflow remains UB.",
+   "whyWrong": [
+    "No zeroing semantics.",
+    "Complementary to ASan, not a replacement.",
+    "Detection, not enlargement."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-014",
+   "stem": "Heap fragmentation effect?",
+   "options": [
+    "Free bytes exist but no contiguous block fits a large request (external fragmentation)",
+    "Memory leak by definition",
+    "Heap necessarily exhausted",
+    "Stack overflow"
+   ],
+   "correct": 0,
+   "explanation": "Scattered free chunks block large allocations despite free total. Pools/slabs/arenas mitigate on hot paths.",
+   "whyWrong": [
+    "Reachable but unusable; not leaked.",
+    "Free total != usable block.",
+    "Different failure mode."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-015",
+   "stem": "malloc(n * size) trap vs calloc?",
+   "options": [
+    "Identical semantics",
+    "n*size multiplication can overflow and under-allocate; calloc zeroes and checks totals internally",
+    "malloc zeroes like calloc",
+    "calloc never zeroes"
+   ],
+   "correct": 1,
+   "explanation": "Manual size multiplication overflow is a classic under-allocation/security bug. calloc zeroes and implementations guard overflow. Prefer vector/unique_ptr<T[]>.",
+   "whyWrong": [
+    "calloc zeroes; malloc does not.",
+    "Overflow is the trap.",
+    "Zeroing is calloc's contract."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-016",
+   "stem": "realloc(p, smaller) guarantees?",
+   "options": [
+    "Storage may move; contents copy min(old,new) bytes; returned pointer must be used",
+    "Always shrinks in place, p stable",
+    "Never moves when shrinking",
+    "Zeroes the tail (defined)"
+   ],
+   "correct": 0,
+   "explanation": "realloc may move even when shrinking. Old pointer invalid if moved; handle the return value.",
+   "whyWrong": [
+    "In-place shrink not guaranteed.",
+    "Move is permitted by the standard.",
+    "No zero guarantee."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-017",
+   "stem": "Alloca/VLA int buf[n] with runtime n: why avoid in production?",
+   "options": [
+    "Zero-initialized like new int[n]()",
+    "Portable standard C++20 (VLAs are C99/C23 + extension)",
+    "Heap allocated automatically",
+    "Stack allocation sized at runtime: large n overflows stack; lifetime tied to block; no error signal"
+   ],
+   "correct": 3,
+   "explanation": "VLA/alloca bypass heap failure reporting and can blow the stack with attacker-controlled n. Prefer vector/unique_ptr.",
+   "whyWrong": [
+    "VLA elements are uninitialized.",
+    "VLA is not standard C++.",
+    "No heap involvement."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-018",
+   "stem": "std::pmr::memory_resource purpose vs global new?",
+   "options": [
+    "Pluggable allocator backend (monotonic_buffer, pool, synchronized_pool) passed to containers - allocation policy without rewriting container code",
+    "Guarantees zero fragmentation always",
+    "Replaces the heap entirely with stack",
+    "Thread-local arena automatically"
+   ],
+   "correct": 0,
+   "explanation": "pmr abstracts WHERE memory comes from (arena/pool/upstream) while containers stay unchanged - composable control for hot paths/tests.",
+   "whyWrong": [
+    "Fragmentation depends on backend.",
+    "Arenas are one backend choice, not mandatory.",
+    "Only synchronized_pool is thread-safe; default pool is not."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-019",
+   "stem": "Monotonic buffer resource (arena) free semantics?",
+   "options": [
+    "Individual frees are no-ops; memory reclaimed only by release()/reset of the whole arena",
+    "Per-allocation free returns chunks",
+    "Auto-reclaims on scope exit of each object",
+    "Must be paired with delete per object"
+   ],
+   "correct": 0,
+   "explanation": "Arenas trade fine-grained freeing for O(1) bump allocation + wholesale reset - ideal for parse-and-discard in one phase.",
+   "whyWrong": [
+    "Free calls are ignored by design.",
+    "Reset is wholesale, not per-object.",
+    "No per-object delete needed/possible."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-020",
+   "stem": "Pool exhaustion handling in a fixed pool: acquire when empty?",
+   "options": [
+    "Reuses live slots (steals)",
+    "Throws std::bad_alloc necessarily",
+    "Automatically grows via malloc (hidden)",
+    "Returns nullptr (allocators report failure) - caller must handle; never silently grows unless designed to upstream"
+   ],
+   "correct": 3,
+   "explanation": "Fixed pools fail explicitly (null/bad_alloc depending on API) so hot paths stay allocation-free and predictable. Growth-to-upstream is an explicit design choice.",
+   "whyWrong": [
+    "Live slots are never stolen.",
+    "Depends on API; null is typical for raw pools.",
+    "Hidden growth defeats bounded-memory goals."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-021",
+   "stem": "Alignment of malloc'd memory: suitable for any type?",
+   "options": [
+    "Suitable for alignas(4096) too",
+    "malloc returns max_align_t-aligned storage, suitable for any fundamental alignment; over-aligned needs aligned_alloc/posix_memalign or C++ aligned new",
+    "Only char-aligned",
+    "Alignment varies per allocation (4 bytes)"
+   ],
+   "correct": 1,
+   "explanation": "malloc guarantees alignment for fundamental types (typically 16). Over-aligned needs dedicated APIs.",
+   "whyWrong": [
+    "alignas(large) exceeds malloc guarantee.",
+    "Fundamental types fine.",
+    "Guarantee is max_align_t, not per-alloc random."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-022",
+   "stem": "delete nullptr vs delete on uninitialized pointer?",
+   "options": [
+    "Both UB equally",
+    "Both no-ops",
+    "delete nullptr is a no-op; delete uninitialized pointer is UB (garbage address freed)",
+    "Uninitialized delete clamps to null"
+   ],
+   "correct": 2,
+   "explanation": "Null is special-cased; garbage is not. Always initialize pointers (nullptr default) - uninitialized delete is a classic crash.",
+   "whyWrong": [
+    "Null delete is defined safe.",
+    "Garbage free corrupts/crashes.",
+    "No clamping exists."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-023",
+   "stem": "new T[0] / new T[n] with n=0: result?",
+   "options": [
+    "Returns nullptr (null is the empty array)",
+    "Compile error",
+    "Throws bad_array_new_length",
+    "Valid unique pointer to zero-size allocation; delete[] still required; dereferencing is UB"
+   ],
+   "correct": 3,
+   "explanation": "Zero-size array new is legal and distinct from null. Tests must not assume null.",
+   "whyWrong": [
+    "Dereference UB; delete[] fine.",
+    "Legal allocation.",
+    "No throw for n==0."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-024",
+   "stem": "Exception safety: new Widget[] where element 3's ctor throws?",
+   "options": [
+    "Aborts process",
+    "Ctor retry loop",
+    "Leaks elements 0..2",
+    "Constructed elements 0..2 are destroyed, storage freed, exception propagates (no leak)"
+   ],
+   "correct": 3,
+   "explanation": "Array new cleans up partially constructed elements before rethrowing - strong cleanup built into the language.",
+   "whyWrong": [
+    "Exception propagates normally.",
+    "No retry semantics.",
+    "Language guarantees cleanup."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-025",
+   "stem": "Allocation kind: std::make_unique<Widget>() uses:",
+   "options": [
+    "Heap allocation (new/malloc)",
+    "Placement (in existing storage)",
+    "Stack allocation (automatic)",
+    "Static storage"
+   ],
+   "correct": 0,
+   "explanation": "Obtained from the allocator; lifetime is manual (free/delete) or RAII-managed.",
+   "whyWrong": [
+    "Placement new constructs without allocating; storage pre-exists.",
+    "Automatics live on the stack frame, managed by scope.",
+    "Globals/statics persist for the program, unmanaged by allocation calls."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-026",
+   "stem": "Allocation kind: int local_array[16]; inside a function uses:",
+   "options": [
+    "Stack allocation (automatic)",
+    "Placement (in existing storage)",
+    "Heap allocation (new/malloc)",
+    "Static storage"
+   ],
+   "correct": 0,
+   "explanation": "Block-scope storage on the call stack; dies at scope exit, subject to overflow.",
+   "whyWrong": [
+    "Placement new constructs without allocating; storage pre-exists.",
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement.",
+    "Globals/statics persist for the program, unmanaged by allocation calls."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-027",
+   "stem": "Allocation kind: static int call_count; inside a function uses:",
+   "options": [
+    "Heap allocation (new/malloc)",
+    "Static storage",
+    "Stack allocation (automatic)",
+    "Placement (in existing storage)"
+   ],
+   "correct": 1,
+   "explanation": "Program-lifetime storage (global/static); zero-initialized, never freed.",
+   "whyWrong": [
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement.",
+    "Automatics live on the stack frame, managed by scope.",
+    "Placement new constructs without allocating; storage pre-exists."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-028",
+   "stem": "Allocation kind: new (buf) Widget{} where buf is a byte array uses:",
+   "options": [
+    "Placement (in existing storage)",
+    "Static storage",
+    "Stack allocation (automatic)",
+    "Heap allocation (new/malloc)"
+   ],
+   "correct": 0,
+   "explanation": "Construction inside caller-provided raw storage; allocation and lifetime are the caller's problem.",
+   "whyWrong": [
+    "Globals/statics persist for the program, unmanaged by allocation calls.",
+    "Automatics live on the stack frame, managed by scope.",
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-029",
+   "stem": "Allocation kind: std::vector<int> heap-backed elements (vector's buffer) uses:",
+   "options": [
+    "Static storage",
+    "Stack allocation (automatic)",
+    "Placement (in existing storage)",
+    "Heap allocation (new/malloc)"
+   ],
+   "correct": 3,
+   "explanation": "Obtained from the allocator; lifetime is manual (free/delete) or RAII-managed.",
+   "whyWrong": [
+    "Globals/statics persist for the program, unmanaged by allocation calls.",
+    "Automatics live on the stack frame, managed by scope.",
+    "Placement new constructs without allocating; storage pre-exists."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-030",
+   "stem": "Allocation kind: function parameter int level uses:",
+   "options": [
+    "Heap allocation (new/malloc)",
+    "Stack allocation (automatic)",
+    "Placement (in existing storage)",
+    "Static storage"
+   ],
+   "correct": 1,
+   "explanation": "Block-scope storage on the call stack; dies at scope exit, subject to overflow.",
+   "whyWrong": [
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement.",
+    "Placement new constructs without allocating; storage pre-exists.",
+    "Globals/statics persist for the program, unmanaged by allocation calls."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-031",
+   "stem": "Allocation kind: namespace-scope double g_gain; uses:",
+   "options": [
+    "Stack allocation (automatic)",
+    "Placement (in existing storage)",
+    "Heap allocation (new/malloc)",
+    "Static storage"
+   ],
+   "correct": 3,
+   "explanation": "Program-lifetime storage (global/static); zero-initialized, never freed.",
+   "whyWrong": [
+    "Automatics live on the stack frame, managed by scope.",
+    "Placement new constructs without allocating; storage pre-exists.",
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-032",
+   "stem": "Allocation kind: placement construction into a std::aligned_storage/member buffer uses:",
+   "options": [
+    "Stack allocation (automatic)",
+    "Static storage",
+    "Heap allocation (new/malloc)",
+    "Placement (in existing storage)"
+   ],
+   "correct": 3,
+   "explanation": "Construction inside caller-provided raw storage; allocation and lifetime are the caller's problem.",
+   "whyWrong": [
+    "Automatics live on the stack frame, managed by scope.",
+    "Globals/statics persist for the program, unmanaged by allocation calls.",
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-033",
+   "stem": "Allocation kind: range-for loop variable uses:",
+   "options": [
+    "Static storage",
+    "Heap allocation (new/malloc)",
+    "Placement (in existing storage)",
+    "Stack allocation (automatic)"
+   ],
+   "correct": 1,
+   "explanation": "Obtained from the allocator; lifetime is manual (free/delete) or RAII-managed.",
+   "whyWrong": [
+    "Globals/statics persist for the program, unmanaged by allocation calls.",
+    "Placement new constructs without allocating; storage pre-exists.",
+    "Automatics live on the stack frame, managed by scope."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-034",
+   "stem": "Allocation kind: new int[128] array buffer uses:",
+   "options": [
+    "Stack allocation (automatic)",
+    "Placement (in existing storage)",
+    "Heap allocation (new/malloc)",
+    "Static storage"
+   ],
+   "correct": 0,
+   "explanation": "Block-scope storage on the call stack; dies at scope exit, subject to overflow.",
+   "whyWrong": [
+    "Placement new constructs without allocating; storage pre-exists.",
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement.",
+    "Globals/statics persist for the program, unmanaged by allocation calls."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-035",
+   "stem": "Allocation kind: thread_local int scratch (per-thread static storage) uses:",
+   "options": [
+    "Placement (in existing storage)",
+    "Stack allocation (automatic)",
+    "Static storage",
+    "Heap allocation (new/malloc)"
+   ],
+   "correct": 2,
+   "explanation": "Program-lifetime storage (global/static); zero-initialized, never freed.",
+   "whyWrong": [
+    "Placement new constructs without allocating; storage pre-exists.",
+    "Automatics live on the stack frame, managed by scope.",
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-036",
+   "stem": "Allocation kind: char* p = (char*)malloc(1024); uses:",
+   "options": [
+    "Placement (in existing storage)",
+    "Stack allocation (automatic)",
+    "Static storage",
+    "Heap allocation (new/malloc)"
+   ],
+   "correct": 0,
+   "explanation": "Construction inside caller-provided raw storage; allocation and lifetime are the caller's problem.",
+   "whyWrong": [
+    "Automatics live on the stack frame, managed by scope.",
+    "Globals/statics persist for the program, unmanaged by allocation calls.",
+    "Allocator-obtained storage is heap/dynamic, not stack/static/placement."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-037",
+   "stem": "Bug class: p = new int; p = new int; (first lost) is a:",
+   "options": [
+    "Buffer overflow",
+    "Double-free",
+    "Leak",
+    "Use-after-free / dangling"
+   ],
+   "correct": 2,
+   "explanation": "Allocation becomes unreachable while still allocated (lost pointer) - memory never returned.",
+   "whyWrong": [
+    "Overflow crosses bounds; it need not involve freeing at all.",
+    "Double-free is a repeated release, distinct from lost handles or bad accesses.",
+    "UAF is access after free; leaks keep storage (valid but lost)."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-038",
+   "stem": "Bug class: delete p; delete p; is a:",
+   "options": [
+    "Leak",
+    "Buffer overflow",
+    "Double-free",
+    "Use-after-free / dangling"
+   ],
+   "correct": 2,
+   "explanation": "Same storage freed twice; allocator metadata corrupted - UB/crash.",
+   "whyWrong": [
+    "Leaks are about lost reachability, not invalid access or double release.",
+    "Overflow crosses bounds; it need not involve freeing at all.",
+    "UAF is access after free; leaks keep storage (valid but lost)."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-039",
+   "stem": "Bug class: int* p = new int; delete p; *p reads is a:",
+   "options": [
+    "Buffer overflow",
+    "Leak",
+    "Double-free",
+    "Use-after-free / dangling"
+   ],
+   "correct": 3,
+   "explanation": "Access after lifetime end (delete/scope exit/reallocation) - UB, ASan-detectable.",
+   "whyWrong": [
+    "Overflow crosses bounds; it need not involve freeing at all.",
+    "Leaks are about lost reachability, not invalid access or double release.",
+    "Double-free is a repeated release, distinct from lost handles or bad accesses."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-040",
+   "stem": "Bug class: char buf[8]; strcpy(buf, \"0123456789ABCDEF\"); is a:",
+   "options": [
+    "Leak",
+    "Use-after-free / dangling",
+    "Buffer overflow",
+    "Double-free"
+   ],
+   "correct": 2,
+   "explanation": "Write/read past the allocation's bounds into adjacent storage - UB/corruption.",
+   "whyWrong": [
+    "Leaks are about lost reachability, not invalid access or double release.",
+    "UAF is access after free; leaks keep storage (valid but lost).",
+    "Double-free is a repeated release, distinct from lost handles or bad accesses."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-041",
+   "stem": "Bug class: return address of local (int* f() { int x; return &x; }) is a:",
+   "options": [
+    "Double-free",
+    "Use-after-free / dangling",
+    "Leak",
+    "Buffer overflow"
+   ],
+   "correct": 1,
+   "explanation": "Access after lifetime end (delete/scope exit/reallocation) - UB, ASan-detectable.",
+   "whyWrong": [
+    "Double-free is a repeated release, distinct from lost handles or bad accesses.",
+    "Leaks are about lost reachability, not invalid access or double release.",
+    "Overflow crosses bounds; it need not involve freeing at all."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-042",
+   "stem": "Bug class: free(p); free(p); is a:",
+   "options": [
+    "Double-free",
+    "Buffer overflow",
+    "Use-after-free / dangling",
+    "Leak"
+   ],
+   "correct": 0,
+   "explanation": "Same storage freed twice; allocator metadata corrupted - UB/crash.",
+   "whyWrong": [
+    "Overflow crosses bounds; it need not involve freeing at all.",
+    "UAF is access after free; leaks keep storage (valid but lost).",
+    "Leaks are about lost reachability, not invalid access or double release."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-043",
+   "stem": "Bug class: p reassigned inside helper without freeing old (owner reseat) is a:",
+   "options": [
+    "Buffer overflow",
+    "Double-free",
+    "Leak",
+    "Use-after-free / dangling"
+   ],
+   "correct": 2,
+   "explanation": "Allocation becomes unreachable while still allocated (lost pointer) - memory never returned.",
+   "whyWrong": [
+    "Overflow crosses bounds; it need not involve freeing at all.",
+    "Double-free is a repeated release, distinct from lost handles or bad accesses.",
+    "UAF is access after free; leaks keep storage (valid but lost)."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-044",
+   "stem": "Bug class: int a[3]; a[3] = 99; is a:",
+   "options": [
+    "Double-free",
+    "Leak",
+    "Buffer overflow",
+    "Use-after-free / dangling"
+   ],
+   "correct": 2,
+   "explanation": "Write/read past the allocation's bounds into adjacent storage - UB/corruption.",
+   "whyWrong": [
+    "Double-free is a repeated release, distinct from lost handles or bad accesses.",
+    "Leaks are about lost reachability, not invalid access or double release.",
+    "UAF is access after free; leaks keep storage (valid but lost)."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-045",
+   "stem": "Bug class: vector push_back invalidating saved .data() pointer then deref is a:",
+   "options": [
+    "Buffer overflow",
+    "Leak",
+    "Double-free",
+    "Use-after-free / dangling"
+   ],
+   "correct": 3,
+   "explanation": "Access after lifetime end (delete/scope exit/reallocation) - UB, ASan-detectable.",
+   "whyWrong": [
+    "Overflow crosses bounds; it need not involve freeing at all.",
+    "Leaks are about lost reachability, not invalid access or double release.",
+    "Double-free is a repeated release, distinct from lost handles or bad accesses."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-046",
+   "stem": "Bug class: pool slot released twice to free-list is a:",
+   "options": [
+    "Use-after-free / dangling",
+    "Leak",
+    "Buffer overflow",
+    "Double-free"
+   ],
+   "correct": 3,
+   "explanation": "Same storage freed twice; allocator metadata corrupted - UB/crash.",
+   "whyWrong": [
+    "UAF is access after free; leaks keep storage (valid but lost).",
+    "Leaks are about lost reachability, not invalid access or double release.",
+    "Overflow crosses bounds; it need not involve freeing at all."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-047",
+   "stem": "Bug class: close() without freeing a malloc'd buffer on error path is a:",
+   "options": [
+    "Double-free",
+    "Leak",
+    "Buffer overflow",
+    "Use-after-free / dangling"
+   ],
+   "correct": 1,
+   "explanation": "Allocation becomes unreachable while still allocated (lost pointer) - memory never returned.",
+   "whyWrong": [
+    "Double-free is a repeated release, distinct from lost handles or bad accesses.",
+    "Overflow crosses bounds; it need not involve freeing at all.",
+    "UAF is access after free; leaks keep storage (valid but lost)."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-048",
+   "stem": "Bug class: strcpy into heap buffer sized for 16 with 64-char source is a:",
+   "options": [
+    "Buffer overflow",
+    "Leak",
+    "Use-after-free / dangling",
+    "Double-free"
+   ],
+   "correct": 0,
+   "explanation": "Write/read past the allocation's bounds into adjacent storage - UB/corruption.",
+   "whyWrong": [
+    "Leaks are about lost reachability, not invalid access or double release.",
+    "UAF is access after free; leaks keep storage (valid but lost).",
+    "Double-free is a repeated release, distinct from lost handles or bad accesses."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-049",
+   "stem": "int* p = (int*)malloc(sizeof(int) * count); count from untrusted input 0: result?",
+   "options": [
+    "Throws on zero",
+    "malloc(0) may return null or a unique pointer; dereferencing either as int[count] elements is UB - validate counts",
+    "Crash guaranteed",
+    "Returns 1 element guaranteed"
+   ],
+   "correct": 1,
+   "explanation": "malloc(0) semantics are implementation-defined (null or minimal chunk). Treating it as a 0/1-element buffer is a classic hazard.",
+   "whyWrong": [
+    "malloc never throws.",
+    "May succeed; use is still unsafe.",
+    "No element guaranteed."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-050",
+   "stem": "Alignment requirement violated: reinterpret_cast<Widget*>(char_buf) without alignas storage?",
+   "options": [
+    "UB if buf's address is not aligned for Widget (misaligned access); ensure storage alignment via alignas/std::aligned_storage",
+    "Compiler inserts padding automatically",
+    "Fine: casts fix alignment",
+    "Works on x86 always (defined)"
+   ],
+   "correct": 0,
+   "explanation": "Alignment is a precondition of lifetime/ access: misaligned typed access is UB even where hardware tolerates it.",
+   "whyWrong": [
+    "Padding applies to members, not raw buffers.",
+    "Casts do not align storage.",
+    "x86 tolerance does not make it defined."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-051",
+   "stem": "Slot map / generational handle advantage over raw pointers for pools?",
+   "options": [
+    "Eliminates bounds checks",
+    "No index arithmetic needed",
+    "Faster than pointers always",
+    "Handle carries generation counter: stale handles detect reuse (ABA) instead of silently aliasing a new occupant"
+   ],
+   "correct": 3,
+   "explanation": "Generational indices turn use-after-free into a detectable mismatch - the core safety win of slot maps beyond allocation speed.",
+   "whyWrong": [
+    "Checks are the point.",
+    "Indices are arithmetic but checked.",
+    "Safety, not just speed."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-052",
+   "stem": "Free-list node reuse: freeing writes next-pointer into freed slot - hazard?",
+   "options": [
+    "Freed memory is overwritten (poisoning): reading old data after free is meaningless/UB; debuggers show list links",
+    "Free slots retain values",
+    "Safe to read freed pool memory",
+    "Data preserved intact for forensics"
+   ],
+   "correct": 0,
+   "explanation": "Free-list threading scribbles freed storage; use-after-free reads logic values - never rely on freed contents.",
+   "whyWrong": [
+    "Contents are overwritten.",
+    "Access after free is UB.",
+    "Free-list reuses bytes as links."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-053",
+   "stem": "new-expression evaluation order: allocation vs constructor args?",
+   "options": [
+    "Ctor runs before allocation (placement semantics)",
+    "Argument evaluation order unspecified and leak-prone",
+    "Args evaluated first; failure leaks storage",
+    "Storage is obtained first, then initializer evaluated; ctor throw still frees storage"
+   ],
+   "correct": 3,
+   "explanation": "new T(args): allocate, then construct; if construction throws, storage is released automatically (no leak).",
+   "whyWrong": [
+    "Placement is a different spelling.",
+    "No leak: language cleans up.",
+    "Allocation precedes construction."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-054",
+   "stem": "Widget* w = new Widget; w = nullptr; (leak?) in long-running server?",
+   "options": [
+    "Garbage collector frees",
+    "Leaks one Widget per occurrence: RSS grows unboundedly until restart/OOM",
+    "Valgrind-invisible (still leaks legally?)",
+    "OS reclaims at scope exit"
+   ],
+   "correct": 1,
+   "explanation": "Raw new has no GC or scope reclamation; losing the address leaks permanently. Unique_ptr/RAII is the structural fix.",
+   "whyWrong": [
+    "No GC in C++.",
+    "Visible to leak checkers at exit.",
+    "No scope reclamation for heap."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-055",
+   "stem": "Transparent huge pages / mmap for large buffers: benefit class?",
+   "options": [
+    "Zero-initializes automatically (mmap does zero-fill anonymous pages - defined)",
+    "Removes need for delete",
+    "Fewer TLB misses/page faults for large contiguous regions vs many small mallocs (performance, not correctness)",
+    "Eliminates bounds checking"
+   ],
+   "correct": 2,
+   "explanation": "mmap-backed storage reduces TLB pressure and gives page-granular control; anonymous mappings are zero-filled (defined), but lifetime management remains manual.",
+   "whyWrong": [
+    "Zero-fill is true for anonymous mmap.",
+    "Freeing still explicit (munmap).",
+    "Bounds are still your code's problem."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-056",
+   "stem": "Why does heap allocation on a hot path violate zero-allocation designs?",
+   "options": [
+    "malloc/new can block, contend on locks, fragment, and vary in latency (syscalls) - breaking per-slot deadlines",
+    "Only correctness matters on hot paths",
+    "Heap memory is always faster",
+    "Allocation is free if cached"
+   ],
+   "correct": 0,
+   "explanation": "Allocators take locks/syscalls and have variable latency; RT designs preallocate pools/arenas and never allocate after warm-up.",
+   "whyWrong": [
+    "Deadlines + jitter are the point.",
+    "Latency variance is the enemy, not average speed.",
+    "Cached or not, lock/syscall risk remains."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-057",
+   "stem": "int* p = new int(5); int* q = p; delete p; delete q;?",
+   "options": [
+    "Second delete is no-op due to alias tracking",
+    "Double-free UB: two aliases, one allocation",
+    "Each alias frees its own copy",
+    "Compile error (multiple owners)"
+   ],
+   "correct": 1,
+   "explanation": "Raw pointers have no ownership tracking; aliases double-free. Unique ownership (unique_ptr) makes this unrepresentable.",
+   "whyWrong": [
+    "No alias tracking exists.",
+    "Aliases share one allocation.",
+    "Compiles; UB at runtime."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-058",
+   "stem": "Stack vs heap lifetime for 'return std::string(...)' by value?",
+   "options": [
+    "Stack buffer dangles on return",
+    "Static storage used",
+    "Heap buffer (if large) owned by the returned string object; move elision transfers it safely - no dangling",
+    "Copy on return makes it safe only"
+   ],
+   "correct": 2,
+   "explanation": "Returning owning containers by value is safe: ownership moves (heap buffer + SSO handled internally). Dangling applies to views/pointers/references into locals, not owning values.",
+   "whyWrong": [
+    "Owning values transfer safely.",
+    "No static involvement.",
+    "Move/elision is the mechanism, not copy necessity."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-059",
+   "stem": "Guard page / ASan redzone purpose for heap overflows?",
+   "options": [
+    "Zero-cost always",
+    "Poisoned redzones around allocations detect overflow/UAF under sanitizers (debug/CI), at performance cost",
+    "Replaces bounds-checked containers",
+    "Prevents overflow in production"
+   ],
+   "correct": 1,
+   "explanation": "Sanitizer redzones catch errors in tests; production relies on discipline/containers, not poisoning.",
+   "whyWrong": [
+    "Significant slowdown/memory overhead.",
+    "Containers help but are not the redzone.",
+    "Detection, not prevention."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-060",
+   "stem": "std::aligned_storage<T>::type storage; Widget* w = new (&storage) Widget; alignment guaranteed?",
+   "options": [
+    "Storage is suitably aligned for T (that's aligned_storage's contract); w valid until explicit dtor",
+    "Heap-allocated by aligned_storage",
+    "Compile error: aligned_storage deprecated trap",
+    "Byte storage, alignment luck"
+   ],
+   "correct": 0,
+   "explanation": "aligned_storage (C++11, deprecated in C++23 in favor of alignas buffers) guarantees alignment. (Modern: alignas(T) std::byte buf[sizeof(T)]).",
+   "whyWrong": [
+    "No allocation occurs.",
+    "Deprecated-not-removed; still functional.",
+    "Alignment is aligned_storage's guarantee."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-061",
+   "stem": "Pairing: p = new int; delete p; is:",
+   "options": [
+    "Leak (never freed)",
+    "Matched pair (correct)",
+    "delete nullptr (no-op, correct)",
+    "Mismatch: UB"
+   ],
+   "correct": 1,
+   "explanation": "Allocation and release forms correspond; lifetime is properly ended - the only fully correct pattern.",
+   "whyWrong": [
+    "Leaks are about non-release, not about form mismatches.",
+    "Null release is specified as a no-op, unlike mismatched forms.",
+    "UB cannot be relied on, however often it 'works'."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-062",
+   "stem": "Pairing: p = new int[10]; delete p; is:",
+   "options": [
+    "Matched pair (correct)",
+    "Mismatch: UB",
+    "Leak (never freed)",
+    "delete nullptr (no-op, correct)"
+   ],
+   "correct": 1,
+   "explanation": "Mixed forms (new/delete[], malloc/delete, placement/delete) are undefined behavior.",
+   "whyWrong": [
+    "Matched pairs are the definition of correct manual lifetime management.",
+    "Leaks are about non-release, not about form mismatches.",
+    "Null release is specified as a no-op, unlike mismatched forms."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-063",
+   "stem": "Pairing: p = nullptr; delete p; is:",
+   "options": [
+    "Matched pair (correct)",
+    "Mismatch: UB",
+    "delete nullptr (no-op, correct)",
+    "Leak (never freed)"
+   ],
+   "correct": 2,
+   "explanation": "Deleting/resetting a null pointer is defined and safe - idiomatic after manual nulling.",
+   "whyWrong": [
+    "Matched pairs are the definition of correct manual lifetime management.",
+    "UB cannot be relied on, however often it 'works'.",
+    "Leaks are about non-release, not about form mismatches."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-064",
+   "stem": "Pairing: p = new int; (no delete anywhere) is:",
+   "options": [
+    "Matched pair (correct)",
+    "Mismatch: UB",
+    "Leak (never freed)",
+    "delete nullptr (no-op, correct)"
+   ],
+   "correct": 2,
+   "explanation": "Storage is never released; reachable or not, it is not returned to the allocator.",
+   "whyWrong": [
+    "Matched pairs are the definition of correct manual lifetime management.",
+    "UB cannot be relied on, however often it 'works'.",
+    "Null release is specified as a no-op, unlike mismatched forms."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-065",
+   "stem": "Pairing: p = (int*)malloc(40); free(p); is:",
+   "options": [
+    "delete nullptr (no-op, correct)",
+    "Mismatch: UB",
+    "Matched pair (correct)",
+    "Leak (never freed)"
+   ],
+   "correct": 2,
+   "explanation": "Allocation and release forms correspond; lifetime is properly ended - the only fully correct pattern.",
+   "whyWrong": [
+    "Null release is specified as a no-op, unlike mismatched forms.",
+    "UB cannot be relied on, however often it 'works'.",
+    "Leaks are about non-release, not about form mismatches."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-066",
+   "stem": "Pairing: p = (int*)malloc(40); delete p; is:",
+   "options": [
+    "Leak (never freed)",
+    "Matched pair (correct)",
+    "delete nullptr (no-op, correct)",
+    "Mismatch: UB"
+   ],
+   "correct": 3,
+   "explanation": "Mixed forms (new/delete[], malloc/delete, placement/delete) are undefined behavior.",
+   "whyWrong": [
+    "Leaks are about non-release, not about form mismatches.",
+    "Matched pairs are the definition of correct manual lifetime management.",
+    "Null release is specified as a no-op, unlike mismatched forms."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-067",
+   "stem": "Pairing: auto up = make_unique<int>(); (RAII scope exit) is:",
+   "options": [
+    "delete nullptr (no-op, correct)",
+    "Mismatch: UB",
+    "Leak (never freed)",
+    "Matched pair (correct)"
+   ],
+   "correct": 3,
+   "explanation": "Allocation and release forms correspond; lifetime is properly ended - the only fully correct pattern.",
+   "whyWrong": [
+    "Null release is specified as a no-op, unlike mismatched forms.",
+    "UB cannot be relied on, however often it 'works'.",
+    "Leaks are about non-release, not about form mismatches."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-068",
+   "stem": "Pairing: placement objects never destructed (raw buf, no dtor call) is:",
+   "options": [
+    "Matched pair (correct)",
+    "Mismatch: UB",
+    "delete nullptr (no-op, correct)",
+    "Leak (never freed)"
+   ],
+   "correct": 3,
+   "explanation": "Storage is never released; reachable or not, it is not returned to the allocator.",
+   "whyWrong": [
+    "Matched pairs are the definition of correct manual lifetime management.",
+    "UB cannot be relied on, however often it 'works'.",
+    "Null release is specified as a no-op, unlike mismatched forms."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-069",
+   "stem": "Pairing: p = new int[10]; delete[] p; is:",
+   "options": [
+    "Matched pair (correct)",
+    "Mismatch: UB",
+    "delete nullptr (no-op, correct)",
+    "Leak (never freed)"
+   ],
+   "correct": 0,
+   "explanation": "Allocation and release forms correspond; lifetime is properly ended - the only fully correct pattern.",
+   "whyWrong": [
+    "UB cannot be relied on, however often it 'works'.",
+    "Null release is specified as a no-op, unlike mismatched forms.",
+    "Leaks are about non-release, not about form mismatches."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-070",
+   "stem": "Pairing: void* buf = malloc(64); delete (char*)buf; is:",
+   "options": [
+    "Leak (never freed)",
+    "delete nullptr (no-op, correct)",
+    "Matched pair (correct)",
+    "Mismatch: UB"
+   ],
+   "correct": 3,
+   "explanation": "Mixed forms (new/delete[], malloc/delete, placement/delete) are undefined behavior.",
+   "whyWrong": [
+    "Leaks are about non-release, not about form mismatches.",
+    "Null release is specified as a no-op, unlike mismatched forms.",
+    "Matched pairs are the definition of correct manual lifetime management."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-071",
+   "stem": "Pairing: unique_ptr reset on already-null pointer is:",
+   "options": [
+    "Matched pair (correct)",
+    "delete nullptr (no-op, correct)",
+    "Leak (never freed)",
+    "Mismatch: UB"
+   ],
+   "correct": 1,
+   "explanation": "Deleting/resetting a null pointer is defined and safe - idiomatic after manual nulling.",
+   "whyWrong": [
+    "Matched pairs are the definition of correct manual lifetime management.",
+    "Leaks are about non-release, not about form mismatches.",
+    "UB cannot be relied on, however often it 'works'."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-072",
+   "stem": "Pairing: arena allocations, arena never reset/released is:",
+   "options": [
+    "Leak (never freed)",
+    "Matched pair (correct)",
+    "delete nullptr (no-op, correct)",
+    "Mismatch: UB"
+   ],
+   "correct": 0,
+   "explanation": "Storage is never released; reachable or not, it is not returned to the allocator.",
+   "whyWrong": [
+    "Matched pairs are the definition of correct manual lifetime management.",
+    "Null release is specified as a no-op, unlike mismatched forms.",
+    "UB cannot be relied on, however often it 'works'."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-073",
+   "stem": "Why prefer std::vector<T> over new T[n] for owning arrays?",
+   "options": [
+    "new[] is faster always",
+    "RAII lifetime, bounds-aware size, moves, and exception safety come free; raw new[] is manual and leak-prone",
+    "Vector elements are stack-allocated",
+    "Vector never allocates heap"
+   ],
+   "correct": 1,
+   "explanation": "Containers manage storage + lifetime via RAII; new[] requires matching delete[] and manual exception cleanup.",
+   "whyWrong": [
+    "Speed is workload-dependent; safety is structural.",
+    "Buffers are heap/dynamic.",
+    "Vectors heap-allocate their buffers (SSO aside)."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-074",
+   "stem": "std::unique_ptr<T[]> vs T* + delete[] for arrays?",
+   "options": [
+    "Raw pointers are bounds-checked",
+    "unique_ptr<T[]> owns and delete[]s automatically, exception-safe; raw pair is manual",
+    "Identical",
+    "unique_ptr<T[]> cannot hold arrays"
+   ],
+   "correct": 1,
+   "explanation": "unique_ptr<T[]> is the RAII array owner (subscript, .get(), automatic delete[]). T[] in unique_ptr<T> is the classic mismatch trap.",
+   "whyWrong": [
+    "No bounds checking either way.",
+    "Forms differ: T[] vs T.",
+    "unique_ptr<T[]> accepts new T[N] by design."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-075",
+   "stem": "Out-of-memory in a noexcept function using throwing new?",
+   "options": [
+    "Returns nullptr gracefully",
+    "Retrys smaller",
+    "Process continues with null",
+    "Allocation failure throws bad_alloc; escaping noexcept -> std::terminate (abort)"
+   ],
+   "correct": 3,
+   "explanation": "noexcept + throw = terminate. Hot/noexcept code must use nothrow allocation + explicit failure handling.",
+   "whyWrong": [
+    "Throwing through noexcept terminates.",
+    "No silent null.",
+    "No shrink retry."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-076",
+   "stem": "Why do hot paths pre-size pools at startup (NFR-style bounded memory)?",
+   "options": [
+    "Pre-sizing prevents all fragmentation",
+    "Allocation latency/locking/syscalls vanish from the timed path; RSS is predictable (formula from config)",
+    "Startup cost is free",
+    "Pools are always faster than malloc"
+   ],
+   "correct": 1,
+   "explanation": "Preallocation trades startup time/memory for deterministic per-slot behavior - the core RT design move.",
+   "whyWrong": [
+    "Fragmentation is bounded by fixed slots instead.",
+    "Startup cost is the explicit trade.",
+    "Predictability, not raw speed, is the goal."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-077",
+   "stem": "Reading beyond a heap allocation into the next chunk's metadata bytes?",
+   "options": [
+    "Safe slack bytes",
+    "Defined padding read",
+    "Implementation-defined padding is readable",
+    "UB and information corruption risk - heap over-read; ASan redzones catch in tests"
+   ],
+   "correct": 3,
+   "explanation": "Bytes past the requested size are not part of the object; reads are UB and may hit poisoned redzones.",
+   "whyWrong": [
+    "Slack is allocator metadata, not yours.",
+    "No defined slack ownership.",
+    "UB, not defined padding."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-078",
+   "stem": "std::malloc(0) / new char[0] distinctions beginners miss?",
+   "options": [
+    "Both hold 1 byte",
+    "Both return nullptr always",
+    "malloc(0): null or unique; new char[0]: valid distinct pointer - neither is dereferenceable",
+    "Both throw"
+   ],
+   "correct": 2,
+   "explanation": "Zero-size semantics differ by allocator and never license dereference. Guard with size checks.",
+   "whyWrong": [
+    "Zero elements in both.",
+    "malloc(0) is implementation-defined.",
+    "new char[0] does not throw."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-079",
+   "stem": "Judge: 'delete nullptr is a no-op'.",
+   "options": [
+    "True only if consistently applied in every TU",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "Holds unconditionally.",
+   "whyWrong": [
+    "Only ODR definitions need cross-TU consistency.",
+    "Vendor latitude, not semantic freedom.",
+    "False regardless of vendor/TU."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-080",
+   "stem": "Judge: 'delete on malloc memory is fine'.",
+   "options": [
+    "True only if consistently applied in every TU",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 3,
+   "explanation": "Wrong - opposite/no rule applies.",
+   "whyWrong": [
+    "Only ODR definitions need cross-TU consistency.",
+    "Vendor latitude, not semantic freedom.",
+    "Unconditional truth, no caveat."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-081",
+   "stem": "Judge: 'class layout from a macro must match in all TUs'.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only if consistently applied in every TU"
+   ],
+   "correct": 3,
+   "explanation": "ODR-visible consistency is the programmer's burden.",
+   "whyWrong": [
+    "Vendor latitude, not semantic freedom.",
+    "False regardless of vendor/TU.",
+    "Unconditional truth, no caveat."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-082",
+   "stem": "Judge: 'malloc(0) return value (null vs unique)'.",
+   "options": [
+    "False",
+    "True only if consistently applied in every TU",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "Vendor-documented latitude.",
+   "whyWrong": [
+    "False regardless of vendor/TU.",
+    "Only ODR definitions need cross-TU consistency.",
+    "Unconditional truth, no caveat."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-083",
+   "stem": "Judge: 'Array new must pair with delete[]'.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only if consistently applied in every TU"
+   ],
+   "correct": 2,
+   "explanation": "Holds unconditionally.",
+   "whyWrong": [
+    "Vendor latitude, not semantic freedom.",
+    "False regardless of vendor/TU.",
+    "Only ODR definitions need cross-TU consistency."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-084",
+   "stem": "Judge: 'Stack overflow is a defined exception'.",
+   "options": [
+    "True",
+    "True only if consistently applied in every TU",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "Wrong - opposite/no rule applies.",
+   "whyWrong": [
+    "Unconditional truth, no caveat.",
+    "Only ODR definitions need cross-TU consistency.",
+    "Vendor latitude, not semantic freedom."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-085",
+   "stem": "Judge: 'Over-aligned new works in C++17+'.",
+   "options": [
+    "True",
+    "True only if consistently applied in every TU",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "Holds unconditionally.",
+   "whyWrong": [
+    "Only ODR definitions need cross-TU consistency.",
+    "False regardless of vendor/TU.",
+    "Vendor latitude, not semantic freedom."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-086",
+   "stem": "Judge: 'void* alignment covers alignas(4096)'.",
+   "options": [
+    "Implementation-defined",
+    "True only if consistently applied in every TU",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "Wrong - opposite/no rule applies.",
+   "whyWrong": [
+    "Vendor latitude, not semantic freedom.",
+    "Only ODR definitions need cross-TU consistency.",
+    "Unconditional truth, no caveat."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-087",
+   "stem": "int* p = new int{10}; int* q = p; delete p; *q?",
+   "options": [
+    "Reads 10 guaranteed (no reuse yet)",
+    "Compile error (double owner)",
+    "UB: alias use-after-free (both names dangle)",
+    "Reads 10 (alias keeps alive)"
+   ],
+   "correct": 2,
+   "explanation": "Aliases do not extend lifetime; q dangles exactly like p. Unique ownership prevents this representation.",
+   "whyWrong": [
+    "Reuse timing irrelevant - still UB.",
+    "Compiles; UB at runtime.",
+    "No lifetime tracking for raw pointers."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-088",
+   "stem": "Why 'delete p; p = nullptr;' manual idiom?",
+   "options": [
+    "delete nullptr is a safe no-op, so repeat deletes stay defined instead of double-free UB",
+    "delete nulls p automatically anyway",
+    "nullptr assignment frees again",
+    "Performance optimization"
+   ],
+   "correct": 0,
+   "explanation": "Manual nulling converts double-delete UB into defined no-ops. (unique_ptr makes it structural.)",
+   "whyWrong": [
+    "delete never nulls the variable.",
+    "Assigning nullptr frees nothing.",
+    "Safety idiom, not speed."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-089",
+   "stem": "vector<int> v(1000000) local: where do elements live?",
+   "options": [
+    "Placement storage",
+    "Static storage",
+    "All stack (would overflow)",
+    "Heap buffer (dynamic); the vector object itself is automatic (stack)"
+   ],
+   "correct": 3,
+   "explanation": "Containers split: control object automatic, buffer dynamic. Large element counts do not overflow the stack by themselves.",
+   "whyWrong": [
+    "Not placement.",
+    "Not static.",
+    "Element buffer is heap."
+   ],
+   "difficulty": "easy",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-090",
+   "stem": "new T[n] (non-trivial ctor) then delete[] destruction order?",
+   "options": [
+    "No destruction (resource leak)",
+    "Forward order 0..n-1",
+    "Only first element destructed",
+    "Elements destructed in reverse construction order (n-1..0), then storage freed"
+   ],
+   "correct": 3,
+   "explanation": "Array destruction mirrors construction in reverse - symmetric RAII at element level.",
+   "whyWrong": [
+    "Per-element release occurs.",
+    "Reverse order is specified.",
+    "All elements are destroyed."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-091",
+   "stem": "Free-list corruption via double-release to a raw pool?",
+   "options": [
+    "Allocator detects always",
+    "Raw pointers carry generations",
+    "Same slot enters free-list twice -> double-issuance/corruption; checked pools add generations/poison",
+    "OS page-protects slots"
+   ],
+   "correct": 2,
+   "explanation": "Raw pools trust callers; double-release is UB/bug. Generational handles detect stale reuse instead of silent aliasing.",
+   "whyWrong": [
+    "No universal detection.",
+    "Generations belong to handles/slot maps.",
+    "Slots are not page-protected."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-092",
+   "stem": "new Incomplete[n] with incomplete type?",
+   "options": [
+    "Ill-formed: size/destruction needs a complete type at the point of new/delete[]",
+    "Size guessed as pointer size",
+    "Runtime size query",
+    "Allocates opaque bytes fine"
+   ],
+   "correct": 0,
+   "explanation": "Completeness is required where ctors/dtors run and storage is sized.",
+   "whyWrong": [
+    "No guessing.",
+    "Completeness is compile-time.",
+    "Size must be known at compile time."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-093",
+   "stem": "'char* p = new char[size]; p[size] = 0;' sentinel write?",
+   "options": [
+    "Safe: new adds a sentinel byte",
+    "Defined null-termination idiom",
+    "UB: index size is one-past-the-end - overflow",
+    "Writes into reserved byte"
+   ],
+   "correct": 2,
+   "explanation": "Arrays have exactly size elements; [size] is outside. Use size+1 allocation for a terminator.",
+   "whyWrong": [
+    "Overflow is UB (ASan catches).",
+    "No sentinel byte exists.",
+    "No reserved tail byte."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-094",
+   "stem": "Arena + placement new lifecycle?",
+   "options": [
+    "Objects auto-move on growth",
+    "Bump-allocate, placement-construct; dtors explicit if resources held; reset arena wholesale to reclaim",
+    "Arena frees per dtor",
+    "Per-object delete returns slots"
+   ],
+   "correct": 1,
+   "explanation": "Arenas skip per-object freeing; reset reclaims everything at once (dtors must run first if they hold resources).",
+   "whyWrong": [
+    "Arenas do not move objects.",
+    "Wholesale reset only.",
+    "No per-object return."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-095",
+   "stem": "Leak report 'still reachable' at exit vs growing RSS?",
+   "options": [
+    "All exit leaks equally bugs",
+    "Flat RSS proves no leak",
+    "Still-reachable static owners are benign by design; growing RSS is the production leak signal",
+    "Sanitizers always false-positive"
+   ],
+   "correct": 2,
+   "explanation": "Distinguish definitely-lost from still-reachable at exit; production growth is the actionable signal.",
+   "whyWrong": [
+    "Reachability class matters.",
+    "Flat RSS is evidence, not proof.",
+    "Reports are accurate; read them precisely."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-096",
+   "stem": "'new int[f()]' where f() throws?",
+   "options": [
+    "Allocates garbage size",
+    "Leaks storage",
+    "No leak: allocation precedes/follows per sequencing and partial failure cleans up; exception propagates",
+    "Aborts"
+   ],
+   "correct": 2,
+   "explanation": "If size evaluation throws, nothing was allocated. Partial-construction failure frees storage automatically.",
+   "whyWrong": [
+    "Size never computed.",
+    "No storage obtained yet.",
+    "Exception propagates normally."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-097",
+   "stem": "alignas(32) float buf[8] purpose?",
+   "options": [
+    "Cosmetic",
+    "Increases cache size always",
+    "Guarantees heap placement",
+    "Address alignment for SIMD loads/stores (faults/slowdowns otherwise)"
+   ],
+   "correct": 3,
+   "explanation": "alignas controls address modulo; SIMD alignment is correctness+performance precondition.",
+   "whyWrong": [
+    "Functional, not cosmetics.",
+    "May waste padding instead.",
+    "Storage kind unchanged."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-098",
+   "stem": "unique_ptr<T, PoolDeleter> for pool objects?",
+   "options": [
+    "Custom deleter returns slot to pool: RAII ownership without new/delete pairing",
+    "Deleter must call delete",
+    "Deleter ignored for pools",
+    "Requires shared_ptr"
+   ],
+   "correct": 0,
+   "explanation": "Custom deleters adapt unique_ptr to any release protocol (pool release, fclose, munmap).",
+   "whyWrong": [
+    "Deleter defines the release call.",
+    "Deleters define release.",
+    "unique_ptr suffices."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-099",
+   "stem": "Releasing a foreign (non-pool) pointer to a pool?",
+   "options": [
+    "Compile error always",
+    "Allocator sorts it out",
+    "No-op safely",
+    "UB/corruption: free-list metadata assumes pool-owned slots; validate ownership in debug"
+   ],
+   "correct": 3,
+   "explanation": "Foreign frees loop/corrupt the free list, causing double-issuance. Ownership checks are debug discipline.",
+   "whyWrong": [
+    "Compiles; UB at runtime.",
+    "Metadata corruption follows.",
+    "No automatic validation."
+   ],
+   "difficulty": "hard",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  },
+  {
+   "id": "t04-100",
+   "stem": "alloca(0) / zero-size VLA reliance?",
+   "options": [
+    "Unspecified: never rely on usable storage from zero-size stack allocation",
+    "Guaranteed nullptr",
+    "Returns 1 byte",
+    "Throws bad_alloc"
+   ],
+   "correct": 0,
+   "explanation": "alloca(0) behavior is implementation territory; zero sizes are bugs to validate, not features.",
+   "whyWrong": [
+    "Null not guaranteed.",
+    "No usable byte guaranteed.",
+    "No throw semantics."
+   ],
+   "difficulty": "medium",
+   "topic": "t04",
+   "topicName": "Memory: Stack, Heap and Everything Between"
+  }
+ ]
+}

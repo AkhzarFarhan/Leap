@@ -1,0 +1,2007 @@
+{
+ "topic": "t13",
+ "name": "Caches and the Cost of Memory",
+ "description": "Cache lines, false sharing, SoA/AoS, vectorization",
+ "questions": [
+  {
+   "id": "t13-001",
+   "stem": "Sharing: two counters in one struct written by two threads. Classification is:",
+   "options": [
+    "False sharing (same line, different vars)",
+    "No sharing (disjoint lines)",
+    "True sharing (same variable)",
+    "Streaming (no reuse)"
+   ],
+   "correct": 0,
+   "explanation": "Different variables, one line: ownership ping-pongs though logically disjoint.",
+   "whyWrong": [
+    "Disjoint lines communicate nothing.",
+    "True sharing is semantic.",
+    "Streaming concern is bandwidth."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-002",
+   "stem": "Sharing: one atomic counter hammered by all threads. Classification is:",
+   "options": [
+    "No sharing (disjoint lines)",
+    "Streaming (no reuse)",
+    "True sharing (same variable)",
+    "False sharing (same line, different vars)"
+   ],
+   "correct": 2,
+   "explanation": "Same address written by many threads: coherence traffic inherent.",
+   "whyWrong": [
+    "Disjoint lines communicate nothing.",
+    "Streaming concern is bandwidth.",
+    "False sharing is layout, not logic."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-003",
+   "stem": "Sharing: per-thread counters in separate allocations. Classification is:",
+   "options": [
+    "False sharing (same line, different vars)",
+    "No sharing (disjoint lines)",
+    "True sharing (same variable)",
+    "Streaming (no reuse)"
+   ],
+   "correct": 1,
+   "explanation": "Separate lines/cores: no coherence interplay.",
+   "whyWrong": [
+    "False sharing is layout, not logic.",
+    "True sharing is semantic.",
+    "Streaming concern is bandwidth."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-004",
+   "stem": "Sharing: memset streaming large buffer. Classification is:",
+   "options": [
+    "True sharing (same variable)",
+    "No sharing (disjoint lines)",
+    "False sharing (same line, different vars)",
+    "Streaming (no reuse)"
+   ],
+   "correct": 3,
+   "explanation": "Write-once streams (NT stores) bypass cache pollution.",
+   "whyWrong": [
+    "True sharing is semantic.",
+    "Disjoint lines communicate nothing.",
+    "False sharing is layout, not logic."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-005",
+   "stem": "Sharing: adjacent fields false-sharing pair. Classification is:",
+   "options": [
+    "Streaming (no reuse)",
+    "No sharing (disjoint lines)",
+    "True sharing (same variable)",
+    "False sharing (same line, different vars)"
+   ],
+   "correct": 3,
+   "explanation": "Different variables, one line: ownership ping-pongs though logically disjoint.",
+   "whyWrong": [
+    "Streaming concern is bandwidth.",
+    "Disjoint lines communicate nothing.",
+    "True sharing is semantic."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-006",
+   "stem": "Sharing: shared queue head cache line. Classification is:",
+   "options": [
+    "False sharing (same line, different vars)",
+    "No sharing (disjoint lines)",
+    "True sharing (same variable)",
+    "Streaming (no reuse)"
+   ],
+   "correct": 2,
+   "explanation": "Same address written by many threads: coherence traffic inherent.",
+   "whyWrong": [
+    "False sharing is layout, not logic.",
+    "Disjoint lines communicate nothing.",
+    "Streaming concern is bandwidth."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-007",
+   "stem": "Sharing: thread-local scratch buffers. Classification is:",
+   "options": [
+    "Streaming (no reuse)",
+    "True sharing (same variable)",
+    "False sharing (same line, different vars)",
+    "No sharing (disjoint lines)"
+   ],
+   "correct": 3,
+   "explanation": "Separate lines/cores: no coherence interplay.",
+   "whyWrong": [
+    "Streaming concern is bandwidth.",
+    "True sharing is semantic.",
+    "False sharing is layout, not logic."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-008",
+   "stem": "Sharing: non-temporal memcpy large copy. Classification is:",
+   "options": [
+    "Streaming (no reuse)",
+    "No sharing (disjoint lines)",
+    "False sharing (same line, different vars)",
+    "True sharing (same variable)"
+   ],
+   "correct": 0,
+   "explanation": "Write-once streams (NT stores) bypass cache pollution.",
+   "whyWrong": [
+    "Disjoint lines communicate nothing.",
+    "False sharing is layout, not logic.",
+    "True sharing is semantic."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-009",
+   "stem": "Sharing: two queues head/tail on one line. Classification is:",
+   "options": [
+    "True sharing (same variable)",
+    "False sharing (same line, different vars)",
+    "No sharing (disjoint lines)",
+    "Streaming (no reuse)"
+   ],
+   "correct": 1,
+   "explanation": "Different variables, one line: ownership ping-pongs though logically disjoint.",
+   "whyWrong": [
+    "True sharing is semantic.",
+    "Disjoint lines communicate nothing.",
+    "Streaming concern is bandwidth."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-010",
+   "stem": "Sharing: global tick counter all threads increment. Classification is:",
+   "options": [
+    "True sharing (same variable)",
+    "No sharing (disjoint lines)",
+    "False sharing (same line, different vars)",
+    "Streaming (no reuse)"
+   ],
+   "correct": 0,
+   "explanation": "Same address written by many threads: coherence traffic inherent.",
+   "whyWrong": [
+    "Disjoint lines communicate nothing.",
+    "False sharing is layout, not logic.",
+    "Streaming concern is bandwidth."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-011",
+   "stem": "Sharing: each core own padded slot array. Classification is:",
+   "options": [
+    "False sharing (same line, different vars)",
+    "True sharing (same variable)",
+    "No sharing (disjoint lines)",
+    "Streaming (no reuse)"
+   ],
+   "correct": 2,
+   "explanation": "Separate lines/cores: no coherence interplay.",
+   "whyWrong": [
+    "False sharing is layout, not logic.",
+    "True sharing is semantic.",
+    "Streaming concern is bandwidth."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-012",
+   "stem": "Sharing: ring buffer producer-only tail writes. Classification is:",
+   "options": [
+    "No sharing (disjoint lines)",
+    "False sharing (same line, different vars)",
+    "Streaming (no reuse)",
+    "True sharing (same variable)"
+   ],
+   "correct": 2,
+   "explanation": "Write-once streams (NT stores) bypass cache pollution.",
+   "whyWrong": [
+    "Disjoint lines communicate nothing.",
+    "False sharing is layout, not logic.",
+    "True sharing is semantic."
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-013",
+   "stem": "Layout: vectorized SAXPY over x/y/z arrays. Best fit is:",
+   "options": [
+    "Compressed/quantized storage",
+    "Padded/aligned hot fields",
+    "SoA (field-major, SIMD streams)",
+    "AoS (object-major, per-object ops)"
+   ],
+   "correct": 2,
+   "explanation": "Bulk transforms over one field vectorize best in SoA.",
+   "whyWrong": [
+    "Compression costs decode cycles.",
+    "Padding costs memory for coherence wins.",
+    "SoA gathers scattered objects badly."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-014",
+   "stem": "Layout: entity updates touching full structs. Best fit is:",
+   "options": [
+    "AoS (object-major, per-object ops)",
+    "Padded/aligned hot fields",
+    "SoA (field-major, SIMD streams)",
+    "Compressed/quantized storage"
+   ],
+   "correct": 0,
+   "explanation": "Whole-object ops keep AoS locality.",
+   "whyWrong": [
+    "Padding costs memory for coherence wins.",
+    "AoS wastes bandwidth on field passes.",
+    "Compression costs decode cycles."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-015",
+   "stem": "Layout: per-thread counters adjacent in array. Best fit is:",
+   "options": [
+    "Padded/aligned hot fields",
+    "AoS (object-major, per-object ops)",
+    "SoA (field-major, SIMD streams)",
+    "Compressed/quantized storage"
+   ],
+   "correct": 0,
+   "explanation": "Separating hot fields by full lines kills false sharing.",
+   "whyWrong": [
+    "SoA gathers scattered objects badly.",
+    "AoS wastes bandwidth on field passes.",
+    "Compression costs decode cycles."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-016",
+   "stem": "Layout: fp16 inference weights streaming. Best fit is:",
+   "options": [
+    "AoS (object-major, per-object ops)",
+    "Padded/aligned hot fields",
+    "Compressed/quantized storage",
+    "SoA (field-major, SIMD streams)"
+   ],
+   "correct": 2,
+   "explanation": "Quantization trades precision for bandwidth/cache fit.",
+   "whyWrong": [
+    "SoA gathers scattered objects badly.",
+    "Padding costs memory for coherence wins.",
+    "AoS wastes bandwidth on field passes."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-017",
+   "stem": "Layout: column-store analytics scan. Best fit is:",
+   "options": [
+    "SoA (field-major, SIMD streams)",
+    "Compressed/quantized storage",
+    "AoS (object-major, per-object ops)",
+    "Padded/aligned hot fields"
+   ],
+   "correct": 0,
+   "explanation": "Bulk transforms over one field vectorize best in SoA.",
+   "whyWrong": [
+    "Compression costs decode cycles.",
+    "SoA gathers scattered objects badly.",
+    "Padding costs memory for coherence wins."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-018",
+   "stem": "Layout: game object tick (all fields). Best fit is:",
+   "options": [
+    "SoA (field-major, SIMD streams)",
+    "Padded/aligned hot fields",
+    "AoS (object-major, per-object ops)",
+    "Compressed/quantized storage"
+   ],
+   "correct": 2,
+   "explanation": "Whole-object ops keep AoS locality.",
+   "whyWrong": [
+    "AoS wastes bandwidth on field passes.",
+    "Padding costs memory for coherence wins.",
+    "Compression costs decode cycles."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-019",
+   "stem": "Layout: producer/consumer flags on one line. Best fit is:",
+   "options": [
+    "AoS (object-major, per-object ops)",
+    "Padded/aligned hot fields",
+    "Compressed/quantized storage",
+    "SoA (field-major, SIMD streams)"
+   ],
+   "correct": 1,
+   "explanation": "Separating hot fields by full lines kills false sharing.",
+   "whyWrong": [
+    "SoA gathers scattered objects badly.",
+    "Compression costs decode cycles.",
+    "AoS wastes bandwidth on field passes."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-020",
+   "stem": "Layout: int8 quantized weights. Best fit is:",
+   "options": [
+    "SoA (field-major, SIMD streams)",
+    "Padded/aligned hot fields",
+    "AoS (object-major, per-object ops)",
+    "Compressed/quantized storage"
+   ],
+   "correct": 3,
+   "explanation": "Quantization trades precision for bandwidth/cache fit.",
+   "whyWrong": [
+    "AoS wastes bandwidth on field passes.",
+    "Padding costs memory for coherence wins.",
+    "SoA gathers scattered objects badly."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-021",
+   "stem": "Layout: SoA particle integrators. Best fit is:",
+   "options": [
+    "Padded/aligned hot fields",
+    "AoS (object-major, per-object ops)",
+    "SoA (field-major, SIMD streams)",
+    "Compressed/quantized storage"
+   ],
+   "correct": 2,
+   "explanation": "Bulk transforms over one field vectorize best in SoA.",
+   "whyWrong": [
+    "Padding costs memory for coherence wins.",
+    "SoA gathers scattered objects badly.",
+    "Compression costs decode cycles."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-022",
+   "stem": "Layout: AoS scene graph traversal. Best fit is:",
+   "options": [
+    "SoA (field-major, SIMD streams)",
+    "Padded/aligned hot fields",
+    "Compressed/quantized storage",
+    "AoS (object-major, per-object ops)"
+   ],
+   "correct": 3,
+   "explanation": "Whole-object ops keep AoS locality.",
+   "whyWrong": [
+    "AoS wastes bandwidth on field passes.",
+    "Padding costs memory for coherence wins.",
+    "Compression costs decode cycles."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-023",
+   "stem": "Layout: cross-core flag + counter line split. Best fit is:",
+   "options": [
+    "AoS (object-major, per-object ops)",
+    "SoA (field-major, SIMD streams)",
+    "Padded/aligned hot fields",
+    "Compressed/quantized storage"
+   ],
+   "correct": 2,
+   "explanation": "Separating hot fields by full lines kills false sharing.",
+   "whyWrong": [
+    "SoA gathers scattered objects badly.",
+    "AoS wastes bandwidth on field passes.",
+    "Compression costs decode cycles."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-024",
+   "stem": "Layout: mixed-precision training tensors. Best fit is:",
+   "options": [
+    "Compressed/quantized storage",
+    "SoA (field-major, SIMD streams)",
+    "AoS (object-major, per-object ops)",
+    "Padded/aligned hot fields"
+   ],
+   "correct": 0,
+   "explanation": "Quantization trades precision for bandwidth/cache fit.",
+   "whyWrong": [
+    "AoS wastes bandwidth on field passes.",
+    "SoA gathers scattered objects badly.",
+    "Padding costs memory for coherence wins."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-025",
+   "stem": "False sharing (cache line)?",
+   "options": [
+    "True sharing only",
+    "Two threads writing DIFFERENT variables on the SAME line ping-pong ownership though logically independent",
+    "No effect on x86",
+    "Prefetch fixes it"
+   ],
+   "correct": 1,
+   "explanation": "False sharing serializes independent counters via line traffic - pad/align hot fields.",
+   "whyWrong": [
+    "Layout, not logic",
+    "x86 coherence still moves lines",
+    "Prefetch does not remove ownership"
+   ],
+   "difficulty": "hard",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-026",
+   "stem": "AoS vs SoA?",
+   "options": [
+    "SoA always wins",
+    "AoS favors per-object ops; SoA favors bulk field streams + SIMD",
+    "AoS always wins",
+    "Identical"
+   ],
+   "correct": 1,
+   "explanation": "Choose by access pattern: object ops AoS, field streams SoA+SIMD.",
+   "whyWrong": [
+    "Neither always wins",
+    "Layouts differ",
+    "Streaming vs random"
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-027",
+   "stem": "TLB miss cost driver?",
+   "options": [
+    "Branch mispredicts",
+    "Page walks; huge pages cut TLB reach exhaustion",
+    "RAM bandwidth",
+    "TLB is free"
+   ],
+   "correct": 1,
+   "explanation": "Working sets beyond TLB reach pay walks; huge pages/mmap THP mitigate.",
+   "whyWrong": [
+    "Reach matters",
+    "Page-walk overhead",
+    "Huge pages help"
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-028",
+   "stem": "Branch misprediction cost?",
+   "options": [
+    "~15-20 cycles flushed pipeline vs ~1 predictable; branchless often wins in kernels",
+    "Cosmetic only",
+    "Free on modern CPUs",
+    "Predictors perfect"
+   ],
+   "correct": 0,
+   "explanation": "Data-dependent branches dominate; branchless select removes mispredicts.",
+   "whyWrong": [
+    "Branchless kernels exist",
+    "Costs substantial",
+    "Data branches mispredict"
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-029",
+   "stem": "Hardware prefetchers help when?",
+   "options": [
+    "Useless now",
+    "Replace HW prefetchers",
+    "Sequential streams: HW hides latency; dependent/random loads get little (manual prefetch/layout changes needed)",
+    "Always harmful"
+   ],
+   "correct": 2,
+   "explanation": "Stream prefetchers are automatic; pointer chasing stalls on dependent loads.",
+   "whyWrong": [
+    "Layout beats hints",
+    "Dependent loads stall",
+    "Sequential = prefetched"
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-030",
+   "stem": "Why -O2 exposes hidden bugs?",
+   "options": [
+    "Optimizer bugs",
+    "-O2 non-conforming",
+    "UB only at -O2",
+    "Optimizer assumes no UB: dead checks vanish, reorderings expose races/overflows -O0 masked"
+   ],
+   "correct": 3,
+   "explanation": "UB is in the source; -O2 exploits latitude (null checks, overflow).",
+   "whyWrong": [
+    "UB source-level",
+    "Flags change visibility",
+    "Conformant optimizers"
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-031",
+   "stem": "False sharing occurs when different variables share a cache line.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-032",
+   "stem": "Padding hot per-thread fields to cache lines mitigates false sharing.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-033",
+   "stem": "SoA enables SIMD vectorization of field-wise ops.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-034",
+   "stem": "AoS is best for strided single-field access.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "Flatly false regardless of context.",
+    "Specified rules govern here.",
+    "No qualification rescues it."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-035",
+   "stem": "Huge pages reduce TLB misses.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-036",
+   "stem": "Branch mispredictions cost ~15-20 cycles.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-037",
+   "stem": "Hardware prefetchers handle all access patterns.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 2,
+   "explanation": "False: the opposite (or no such rule) applies.",
+   "whyWrong": [
+    "No qualification rescues it.",
+    "Specified rules govern here.",
+    "Flatly false regardless of context."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-038",
+   "stem": "-O2 only exposes UB already present in the source.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-039",
+   "stem": "Cache hierarchy: L1 ~4 cycles, RAM ~200+ cycles.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-040",
+   "stem": "Write-allocate fetches lines on writes.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-041",
+   "stem": "Non-temporal stores bypass cache for streaming writes.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-042",
+   "stem": "Prefetch hints can help pointer chasing.",
+   "options": [
+    "True only in this context",
+    "True",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-043",
+   "stem": "Data layout beats micro-optimizing instructions.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-044",
+   "stem": "Vectorization requires contiguous-ish access.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-045",
+   "stem": "Gather/scatter are slower than contiguous SIMD.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-046",
+   "stem": "Memory bandwidth saturates before ALU on streaming kernels.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-047",
+   "stem": "Working set fitting L2/L3 changes achievable bandwidth.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-048",
+   "stem": "False sharing shows as remote cache-hit traffic in perf.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-049",
+   "stem": "alignas(64) on hot structs prevents line splits.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-050",
+   "stem": "Structure splitting (SoA) can increase TLB pressure.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-051",
+   "stem": "NUMA first-touch determines node placement.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-052",
+   "stem": "Branchless code trades mispredicts for ALU ops.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-053",
+   "stem": "Unrolling exposes ILP but bloats I-cache.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-054",
+   "stem": "Loop interchange improves spatial locality.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-055",
+   "stem": "Blocking (tiling) improves cache reuse for matmul.",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-056",
+   "stem": "Pointer chasing is latency-bound (dependent loads).",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-057",
+   "stem": "Memory-level parallelism hides latency via outstanding loads.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-058",
+   "stem": "Sequential access is auto-prefetched by hardware.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-059",
+   "stem": "Random access defeats hardware prefetchers.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-060",
+   "stem": "Cache-oblivious algorithms optimize for all levels at once.",
+   "options": [
+    "True",
+    "True only in this context",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-061",
+   "stem": "L3 cache is shared across cores (usually).",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-062",
+   "stem": "L1/L2 are typically per-core/private.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-063",
+   "stem": "SMT siblings share execution ports and L1/L2 caches.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-064",
+   "stem": "Prefetcher training needs repeated patterns to engage.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-065",
+   "stem": "Stride prefetchers detect regular strides.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-066",
+   "stem": "Spatial prefetchers fetch neighboring lines.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-067",
+   "stem": "Software prefetch distance must cover memory latency (~200+ cycles ahead).",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-068",
+   "stem": "Matmul blocking reuses tiles in L1/L2.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-069",
+   "stem": "Loop tiling changes reuse distances.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-070",
+   "stem": "Out-of-order execution hides some latency via ILP.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-071",
+   "stem": "Memory-level parallelism needs independent loads in flight.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-072",
+   "stem": "Dependent load chains serialize at RAM latency each.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-073",
+   "stem": "Page faults (minor) cost microseconds (zero page + PTE install).",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-074",
+   "stem": "THP (transparent huge pages) can reduce fault/TLB costs.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "True only in this context",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-075",
+   "stem": "NUMA remote access costs roughly double local latency.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-076",
+   "stem": "First-touch policy places pages on allocating node.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-077",
+   "stem": "Interleaving spreads pages round-robin across nodes.",
+   "options": [
+    "True only in this context",
+    "False",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-078",
+   "stem": "Cache coloring/partitioning (CAT) reduces interference.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-079",
+   "stem": "False sharing is visible as HITM/store-buffer stalls in perf.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-080",
+   "stem": "True sharing on one atomic is inherently serializing.",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "False",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-081",
+   "stem": "Sharded counters reduce contention/false sharing.",
+   "options": [
+    "True",
+    "True only in this context",
+    "Implementation-defined",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-082",
+   "stem": "Batching atomic updates amortizes coherence traffic.",
+   "options": [
+    "True",
+    "False",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-083",
+   "stem": "Read-mostly data replicates well in shared cache state.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-084",
+   "stem": "Invalidation storms come from frequently written shared lines.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-085",
+   "stem": "Write-back caches defer RAM writes (dirty lines).",
+   "options": [
+    "True only in this context",
+    "Implementation-defined",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-086",
+   "stem": "Write-through caches update RAM on every write (slower).",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-087",
+   "stem": "Inclusive vs non-inclusive L3 affects effective capacity.",
+   "options": [
+    "False",
+    "True",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-088",
+   "stem": "Victim caches capture conflict evictions.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-089",
+   "stem": "Set-associative caches trade conflict misses for size.",
+   "options": [
+    "False",
+    "True",
+    "True only in this context",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-090",
+   "stem": "Direct-mapped caches suffer power-of-two stride conflicts.",
+   "options": [
+    "True only in this context",
+    "True",
+    "False",
+    "Implementation-defined"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-091",
+   "stem": "Huge pages can hurt via granularity/internal fragmentation.",
+   "options": [
+    "Implementation-defined",
+    "True",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 1,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-092",
+   "stem": "Streaming stores (MOVNT) avoid read-for-ownership.",
+   "options": [
+    "True",
+    "Implementation-defined",
+    "False",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-093",
+   "stem": "Read-for-ownership (RFO) fetches line on first write.",
+   "options": [
+    "False",
+    "Implementation-defined",
+    "True only in this context",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-094",
+   "stem": "Prefetch-for-write (prefetchw) grabs ownership early.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-095",
+   "stem": "Data-dependent branches defeat prefetch distance tuning.",
+   "options": [
+    "False",
+    "True only in this context",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-096",
+   "stem": "Pointer-interval prefetching helps linked structures.",
+   "options": [
+    "Implementation-defined",
+    "True only in this context",
+    "True",
+    "False"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "No qualification applies here.",
+    "The statement holds unconditionally."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-097",
+   "stem": "Graph traversal is latency-bound gather/scatter (no streams).",
+   "options": [
+    "True",
+    "False",
+    "Implementation-defined",
+    "True only in this context"
+   ],
+   "correct": 0,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-098",
+   "stem": "Columnar (SoA) scans stream at memory bandwidth.",
+   "options": [
+    "Implementation-defined",
+    "False",
+    "True",
+    "True only in this context"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "Specified, not vendor latitude.",
+    "The statement holds unconditionally.",
+    "No qualification applies here."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-099",
+   "stem": "Row (AoS) scans waste bandwidth on unused fields.",
+   "options": [
+    "False",
+    "True only in this context",
+    "True",
+    "Implementation-defined"
+   ],
+   "correct": 2,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "The statement holds unconditionally.",
+    "No qualification applies here.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  },
+  {
+   "id": "t13-100",
+   "stem": "Compression codecs trade CPU for bandwidth savings.",
+   "options": [
+    "True only in this context",
+    "False",
+    "Implementation-defined",
+    "True"
+   ],
+   "correct": 3,
+   "explanation": "True by the standard rule for this topic.",
+   "whyWrong": [
+    "No qualification applies here.",
+    "The statement holds unconditionally.",
+    "Specified, not vendor latitude."
+   ],
+   "difficulty": "medium",
+   "topic": "t13",
+   "topicName": "Caches and the Cost of Memory"
+  }
+ ]
+}

@@ -1,0 +1,2007 @@
+{
+ "topic": "t07",
+ "name": "Exceptions and Error Handling",
+ "description": "Guarantees, noexcept, expected, slicing, unwinding",
+ "questions": [
+  {
+   "id": "t07-001",
+   "stem": "Guarantee: vector::push_back (standard container). Classification is:",
+   "options": [
+    "Nothrow guarantee (no exception escapes)",
+    "Basic guarantee (invariants hold, state unspecified)",
+    "Strong guarantee (unchanged on failure)",
+    "No guarantee (terminate/leak/corrupt possible)"
+   ],
+   "correct": 2,
+   "explanation": "Strong: on failure the object is exactly as before (copy-and-swap / staged commit).",
+   "whyWrong": [
+    "Nothrow governs escaping throws, not untouched state.",
+    "Strong implies basic, not vice versa.",
+    "Well-designed APIs document one of the three real guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-002",
+   "stem": "Guarantee: container erase leaving valid-but-unspecified contents on comparator throw. Classification is:",
+   "options": [
+    "Nothrow guarantee (no exception escapes)",
+    "Strong guarantee (unchanged on failure)",
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Basic guarantee (invariants hold, state unspecified)"
+   ],
+   "correct": 3,
+   "explanation": "Basic: invariants preserved, object usable, contents unspecified.",
+   "whyWrong": [
+    "Nothrow governs escaping throws, not untouched state.",
+    "Basic does NOT restore prior state (that is strong).",
+    "Well-designed APIs document one of the three real guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-003",
+   "stem": "Guarantee: destructors (implicit noexcept). Classification is:",
+   "options": [
+    "Strong guarantee (unchanged on failure)",
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Basic guarantee (invariants hold, state unspecified)",
+    "Nothrow guarantee (no exception escapes)"
+   ],
+   "correct": 3,
+   "explanation": "Nothrow: no exception escapes (handled internally or impossible).",
+   "whyWrong": [
+    "Basic does NOT restore prior state (that is strong).",
+    "Well-designed APIs document one of the three real guarantees.",
+    "Strong implies basic, not vice versa."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-004",
+   "stem": "Guarantee: raw new/delete[] manual sequence with no cleanup paths. Classification is:",
+   "options": [
+    "Nothrow guarantee (no exception escapes)",
+    "Strong guarantee (unchanged on failure)",
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Basic guarantee (invariants hold, state unspecified)"
+   ],
+   "correct": 2,
+   "explanation": "No guarantee: invariants, leaks, or termination are on the table.",
+   "whyWrong": [
+    "Nothrow governs escaping throws, not untouched state.",
+    "Basic does NOT restore prior state (that is strong).",
+    "Strong implies basic, not vice versa."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-005",
+   "stem": "Guarantee: copy-and-swap assignment. Classification is:",
+   "options": [
+    "Basic guarantee (invariants hold, state unspecified)",
+    "Nothrow guarantee (no exception escapes)",
+    "Strong guarantee (unchanged on failure)",
+    "No guarantee (terminate/leak/corrupt possible)"
+   ],
+   "correct": 2,
+   "explanation": "Strong: on failure the object is exactly as before (copy-and-swap / staged commit).",
+   "whyWrong": [
+    "Strong implies basic, not vice versa.",
+    "Nothrow governs escaping throws, not untouched state.",
+    "Well-designed APIs document one of the three real guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-006",
+   "stem": "Guarantee: basic-guarantee custom container resize leaving contents unspecified. Classification is:",
+   "options": [
+    "Nothrow guarantee (no exception escapes)",
+    "Strong guarantee (unchanged on failure)",
+    "Basic guarantee (invariants hold, state unspecified)",
+    "No guarantee (terminate/leak/corrupt possible)"
+   ],
+   "correct": 2,
+   "explanation": "Basic: invariants preserved, object usable, contents unspecified.",
+   "whyWrong": [
+    "Nothrow governs escaping throws, not untouched state.",
+    "Basic does NOT restore prior state (that is strong).",
+    "Well-designed APIs document one of the three real guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-007",
+   "stem": "Guarantee: noexcept move assignment. Classification is:",
+   "options": [
+    "Basic guarantee (invariants hold, state unspecified)",
+    "Nothrow guarantee (no exception escapes)",
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Strong guarantee (unchanged on failure)"
+   ],
+   "correct": 1,
+   "explanation": "Nothrow: no exception escapes (handled internally or impossible).",
+   "whyWrong": [
+    "Strong implies basic, not vice versa.",
+    "Well-designed APIs document one of the three real guarantees.",
+    "Basic does NOT restore prior state (that is strong)."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-008",
+   "stem": "Guarantee: undocumented public mutator with raw new/delete inside. Classification is:",
+   "options": [
+    "Nothrow guarantee (no exception escapes)",
+    "Basic guarantee (invariants hold, state unspecified)",
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Strong guarantee (unchanged on failure)"
+   ],
+   "correct": 2,
+   "explanation": "No guarantee: invariants, leaks, or termination are on the table.",
+   "whyWrong": [
+    "Nothrow governs escaping throws, not untouched state.",
+    "Strong implies basic, not vice versa.",
+    "Basic does NOT restore prior state (that is strong)."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-009",
+   "stem": "Guarantee: strong emplace via pre-sized staging buffer. Classification is:",
+   "options": [
+    "Strong guarantee (unchanged on failure)",
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Nothrow guarantee (no exception escapes)",
+    "Basic guarantee (invariants hold, state unspecified)"
+   ],
+   "correct": 0,
+   "explanation": "Strong: on failure the object is exactly as before (copy-and-swap / staged commit).",
+   "whyWrong": [
+    "Well-designed APIs document one of the three real guarantees.",
+    "Nothrow governs escaping throws, not untouched state.",
+    "Strong implies basic, not vice versa."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-010",
+   "stem": "Guarantee: hand-rolled insert with documented rollback (strong). Classification is:",
+   "options": [
+    "Strong guarantee (unchanged on failure)",
+    "Nothrow guarantee (no exception escapes)",
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Basic guarantee (invariants hold, state unspecified)"
+   ],
+   "correct": 3,
+   "explanation": "Basic: invariants preserved, object usable, contents unspecified.",
+   "whyWrong": [
+    "Basic does NOT restore prior state (that is strong).",
+    "Nothrow governs escaping throws, not untouched state.",
+    "Well-designed APIs document one of the three real guarantees."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-011",
+   "stem": "Guarantee: noexcept swap of pointers. Classification is:",
+   "options": [
+    "Strong guarantee (unchanged on failure)",
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Nothrow guarantee (no exception escapes)",
+    "Basic guarantee (invariants hold, state unspecified)"
+   ],
+   "correct": 2,
+   "explanation": "Nothrow: no exception escapes (handled internally or impossible).",
+   "whyWrong": [
+    "Basic does NOT restore prior state (that is strong).",
+    "Well-designed APIs document one of the three real guarantees.",
+    "Strong implies basic, not vice versa."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-012",
+   "stem": "Guarantee: catch-swallow mutating partial state without invariants. Classification is:",
+   "options": [
+    "No guarantee (terminate/leak/corrupt possible)",
+    "Strong guarantee (unchanged on failure)",
+    "Nothrow guarantee (no exception escapes)",
+    "Basic guarantee (invariants hold, state unspecified)"
+   ],
+   "correct": 0,
+   "explanation": "No guarantee: invariants, leaks, or termination are on the table.",
+   "whyWrong": [
+    "Basic does NOT restore prior state (that is strong).",
+    "Nothrow governs escaping throws, not untouched state.",
+    "Strong implies basic, not vice versa."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-013",
+   "stem": "Channel: config file load failure (rich diagnostics). Right error channel is:",
+   "options": [
+    "std::optional (absent vs present)",
+    "std::expected return value",
+    "Exceptions (cold/control-plane)",
+    "error_code out-parameter (C/ABI)"
+   ],
+   "correct": 2,
+   "explanation": "Exceptions suit infrequent contextual failures on cold paths.",
+   "whyWrong": [
+    "optional cannot carry WHY absent.",
+    "expected needs no out-params (cleaner internally).",
+    "C ABIs cannot return expected or throw across."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-014",
+   "stem": "Channel: packet header parse on per-slot hot path. Right error channel is:",
+   "options": [
+    "Exceptions (cold/control-plane)",
+    "std::optional (absent vs present)",
+    "std::expected return value",
+    "error_code out-parameter (C/ABI)"
+   ],
+   "correct": 2,
+   "explanation": "expected carries value-or-typed-error on hot paths with zero unwinding.",
+   "whyWrong": [
+    "Exceptions terminate across noexcept boundaries (wrong hot paths).",
+    "optional cannot carry WHY absent.",
+    "C ABIs cannot return expected or throw across."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-015",
+   "stem": "Channel: C callback errno-style failure. Right error channel is:",
+   "options": [
+    "std::expected return value",
+    "error_code out-parameter (C/ABI)",
+    "Exceptions (cold/control-plane)",
+    "std::optional (absent vs present)"
+   ],
+   "correct": 1,
+   "explanation": "error_code fits ABI/C boundaries and multi-category reporting.",
+   "whyWrong": [
+    "expected needs no out-params (cleaner internally).",
+    "Exceptions terminate across noexcept boundaries (wrong hot paths).",
+    "optional cannot carry WHY absent."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-016",
+   "stem": "Channel: map lookup: key absent. Right error channel is:",
+   "options": [
+    "error_code out-parameter (C/ABI)",
+    "Exceptions (cold/control-plane)",
+    "std::expected return value",
+    "std::optional (absent vs present)"
+   ],
+   "correct": 3,
+   "explanation": "optional expresses pure absence without an error payload.",
+   "whyWrong": [
+    "C ABIs cannot return expected or throw across.",
+    "Exceptions terminate across noexcept boundaries (wrong hot paths).",
+    "expected needs no out-params (cleaner internally)."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-017",
+   "stem": "Channel: control-plane validation (rare/contextual). Right error channel is:",
+   "options": [
+    "error_code out-parameter (C/ABI)",
+    "Exceptions (cold/control-plane)",
+    "std::optional (absent vs present)",
+    "std::expected return value"
+   ],
+   "correct": 1,
+   "explanation": "Exceptions suit infrequent contextual failures on cold paths.",
+   "whyWrong": [
+    "C ABIs cannot return expected or throw across.",
+    "optional cannot carry WHY absent.",
+    "expected needs no out-params (cleaner internally)."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-018",
+   "stem": "Channel: codec decode typed error per datagram. Right error channel is:",
+   "options": [
+    "std::expected return value",
+    "Exceptions (cold/control-plane)",
+    "std::optional (absent vs present)",
+    "error_code out-parameter (C/ABI)"
+   ],
+   "correct": 0,
+   "explanation": "expected carries value-or-typed-error on hot paths with zero unwinding.",
+   "whyWrong": [
+    "Exceptions terminate across noexcept boundaries (wrong hot paths).",
+    "optional cannot carry WHY absent.",
+    "C ABIs cannot return expected or throw across."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-019",
+   "stem": "Channel: plugin ABI status return. Right error channel is:",
+   "options": [
+    "error_code out-parameter (C/ABI)",
+    "Exceptions (cold/control-plane)",
+    "std::expected return value",
+    "std::optional (absent vs present)"
+   ],
+   "correct": 0,
+   "explanation": "error_code fits ABI/C boundaries and multi-category reporting.",
+   "whyWrong": [
+    "Exceptions terminate across noexcept boundaries (wrong hot paths).",
+    "expected needs no out-params (cleaner internally).",
+    "optional cannot carry WHY absent."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-020",
+   "stem": "Channel: cache get: miss is normal. Right error channel is:",
+   "options": [
+    "std::expected return value",
+    "error_code out-parameter (C/ABI)",
+    "Exceptions (cold/control-plane)",
+    "std::optional (absent vs present)"
+   ],
+   "correct": 3,
+   "explanation": "optional expresses pure absence without an error payload.",
+   "whyWrong": [
+    "expected needs no out-params (cleaner internally).",
+    "C ABIs cannot return expected or throw across.",
+    "Exceptions terminate across noexcept boundaries (wrong hot paths)."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-021",
+   "stem": "Channel: startup init failure. Right error channel is:",
+   "options": [
+    "error_code out-parameter (C/ABI)",
+    "std::optional (absent vs present)",
+    "std::expected return value",
+    "Exceptions (cold/control-plane)"
+   ],
+   "correct": 3,
+   "explanation": "Exceptions suit infrequent contextual failures on cold paths.",
+   "whyWrong": [
+    "C ABIs cannot return expected or throw across.",
+    "optional cannot carry WHY absent.",
+    "expected needs no out-params (cleaner internally)."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-022",
+   "stem": "Channel: ingress validation per packet. Right error channel is:",
+   "options": [
+    "std::expected return value",
+    "std::optional (absent vs present)",
+    "error_code out-parameter (C/ABI)",
+    "Exceptions (cold/control-plane)"
+   ],
+   "correct": 0,
+   "explanation": "expected carries value-or-typed-error on hot paths with zero unwinding.",
+   "whyWrong": [
+    "optional cannot carry WHY absent.",
+    "C ABIs cannot return expected or throw across.",
+    "Exceptions terminate across noexcept boundaries (wrong hot paths)."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-023",
+   "stem": "Channel: syscall wrapper at library boundary. Right error channel is:",
+   "options": [
+    "Exceptions (cold/control-plane)",
+    "error_code out-parameter (C/ABI)",
+    "std::expected return value",
+    "std::optional (absent vs present)"
+   ],
+   "correct": 1,
+   "explanation": "error_code fits ABI/C boundaries and multi-category reporting.",
+   "whyWrong": [
+    "Exceptions terminate across noexcept boundaries (wrong hot paths).",
+    "expected needs no out-params (cleaner internally).",
+    "optional cannot carry WHY absent."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-024",
+   "stem": "Channel: ring pop: empty is normal. Right error channel is:",
+   "options": [
+    "error_code out-parameter (C/ABI)",
+    "std::expected return value",
+    "std::optional (absent vs present)",
+    "Exceptions (cold/control-plane)"
+   ],
+   "correct": 2,
+   "explanation": "optional expresses pure absence without an error payload.",
+   "whyWrong": [
+    "C ABIs cannot return expected or throw across.",
+    "expected needs no out-params (cleaner internally).",
+    "Exceptions terminate across noexcept boundaries (wrong hot paths)."
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-025",
+   "stem": "Handler: catch(const DerivedError&) for DerivedError. Outcome is:",
+   "options": [
+    "Catches with dynamic type preserved",
+    "Handler skipped (type mismatch, search continues)",
+    "Terminates (escapes noexcept / no handler)",
+    "Slices to handler parameter type"
+   ],
+   "correct": 0,
+   "explanation": "catch(const Derived&)/catch(const Base&) binds the thrown object: no copy, no slice.",
+   "whyWrong": [
+    "Mismatch != terminate when outer handlers match.",
+    "Termination needs no-matching-handler or noexcept crossing.",
+    "Slicing only for by-value base parameters."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-026",
+   "stem": "Handler: catch(std::exception) by value for DerivedError. Outcome is:",
+   "options": [
+    "Handler skipped (type mismatch, search continues)",
+    "Slices to handler parameter type",
+    "Terminates (escapes noexcept / no handler)",
+    "Catches with dynamic type preserved"
+   ],
+   "correct": 1,
+   "explanation": "catch(Base) by value copy-constructs a sliced base - derived payload lost.",
+   "whyWrong": [
+    "Mismatch != terminate when outer handlers match.",
+    "Termination needs no-matching-handler or noexcept crossing.",
+    "Reference handlers preserve dynamic type."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-027",
+   "stem": "Handler: noexcept fn letting bad_alloc escape. Outcome is:",
+   "options": [
+    "Handler skipped (type mismatch, search continues)",
+    "Slices to handler parameter type",
+    "Catches with dynamic type preserved",
+    "Terminates (escapes noexcept / no handler)"
+   ],
+   "correct": 3,
+   "explanation": "Throws crossing noexcept, or finding no handler anywhere, reach std::terminate.",
+   "whyWrong": [
+    "Mismatch != terminate when outer handlers match.",
+    "Slicing only for by-value base parameters.",
+    "Reference handlers preserve dynamic type."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-028",
+   "stem": "Handler: catch(int) for thrown string. Outcome is:",
+   "options": [
+    "Terminates (escapes noexcept / no handler)",
+    "Catches with dynamic type preserved",
+    "Handler skipped (type mismatch, search continues)",
+    "Slices to handler parameter type"
+   ],
+   "correct": 2,
+   "explanation": "Non-matching handlers are skipped and the search continues up-stack.",
+   "whyWrong": [
+    "Termination needs no-matching-handler or noexcept crossing.",
+    "Reference handlers preserve dynamic type.",
+    "Slicing only for by-value base parameters."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-029",
+   "stem": "Handler: catch(const std::exception&) for DerivedError. Outcome is:",
+   "options": [
+    "Handler skipped (type mismatch, search continues)",
+    "Terminates (escapes noexcept / no handler)",
+    "Catches with dynamic type preserved",
+    "Slices to handler parameter type"
+   ],
+   "correct": 2,
+   "explanation": "catch(const Derived&)/catch(const Base&) binds the thrown object: no copy, no slice.",
+   "whyWrong": [
+    "Mismatch != terminate when outer handlers match.",
+    "Termination needs no-matching-handler or noexcept crossing.",
+    "Slicing only for by-value base parameters."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-030",
+   "stem": "Handler: catch(BaseError) by value for DerivedError. Outcome is:",
+   "options": [
+    "Slices to handler parameter type",
+    "Handler skipped (type mismatch, search continues)",
+    "Terminates (escapes noexcept / no handler)",
+    "Catches with dynamic type preserved"
+   ],
+   "correct": 0,
+   "explanation": "catch(Base) by value copy-constructs a sliced base - derived payload lost.",
+   "whyWrong": [
+    "Mismatch != terminate when outer handlers match.",
+    "Termination needs no-matching-handler or noexcept crossing.",
+    "Reference handlers preserve dynamic type."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-031",
+   "stem": "Handler: throwing destructor during unwinding. Outcome is:",
+   "options": [
+    "Handler skipped (type mismatch, search continues)",
+    "Slices to handler parameter type",
+    "Catches with dynamic type preserved",
+    "Terminates (escapes noexcept / no handler)"
+   ],
+   "correct": 3,
+   "explanation": "Throws crossing noexcept, or finding no handler anywhere, reach std::terminate.",
+   "whyWrong": [
+    "Mismatch != terminate when outer handlers match.",
+    "Slicing only for by-value base parameters.",
+    "Reference handlers preserve dynamic type."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-032",
+   "stem": "Handler: catch(const OtherError&) for unrelated thrown type. Outcome is:",
+   "options": [
+    "Slices to handler parameter type",
+    "Terminates (escapes noexcept / no handler)",
+    "Handler skipped (type mismatch, search continues)",
+    "Catches with dynamic type preserved"
+   ],
+   "correct": 2,
+   "explanation": "Non-matching handlers are skipped and the search continues up-stack.",
+   "whyWrong": [
+    "Slicing only for by-value base parameters.",
+    "Termination needs no-matching-handler or noexcept crossing.",
+    "Reference handlers preserve dynamic type."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-033",
+   "stem": "Handler: throw; inside catch(const Derived&) handler. Outcome is:",
+   "options": [
+    "Catches with dynamic type preserved",
+    "Terminates (escapes noexcept / no handler)",
+    "Handler skipped (type mismatch, search continues)",
+    "Slices to handler parameter type"
+   ],
+   "correct": 0,
+   "explanation": "catch(const Derived&)/catch(const Base&) binds the thrown object: no copy, no slice.",
+   "whyWrong": [
+    "Termination needs no-matching-handler or noexcept crossing.",
+    "Mismatch != terminate when outer handlers match.",
+    "Slicing only for by-value base parameters."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-034",
+   "stem": "Handler: catch(DerivedError) by value exact-type copy. Outcome is:",
+   "options": [
+    "Slices to handler parameter type",
+    "Terminates (escapes noexcept / no handler)",
+    "Handler skipped (type mismatch, search continues)",
+    "Catches with dynamic type preserved"
+   ],
+   "correct": 0,
+   "explanation": "catch(Base) by value copy-constructs a sliced base - derived payload lost.",
+   "whyWrong": [
+    "Termination needs no-matching-handler or noexcept crossing.",
+    "Mismatch != terminate when outer handlers match.",
+    "Reference handlers preserve dynamic type."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-035",
+   "stem": "Handler: throw crossing noexcept to matching outer handler. Outcome is:",
+   "options": [
+    "Handler skipped (type mismatch, search continues)",
+    "Terminates (escapes noexcept / no handler)",
+    "Slices to handler parameter type",
+    "Catches with dynamic type preserved"
+   ],
+   "correct": 1,
+   "explanation": "Throws crossing noexcept, or finding no handler anywhere, reach std::terminate.",
+   "whyWrong": [
+    "Mismatch != terminate when outer handlers match.",
+    "Slicing only for by-value base parameters.",
+    "Reference handlers preserve dynamic type."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-036",
+   "stem": "Handler: catch(...) for arbitrary throw. Outcome is:",
+   "options": [
+    "Handler skipped (type mismatch, search continues)",
+    "Slices to handler parameter type",
+    "Catches with dynamic type preserved",
+    "Terminates (escapes noexcept / no handler)"
+   ],
+   "correct": 0,
+   "explanation": "Non-matching handlers are skipped and the search continues up-stack.",
+   "whyWrong": [
+    "Slicing only for by-value base parameters.",
+    "Reference handlers preserve dynamic type.",
+    "Termination needs no-matching-handler or noexcept crossing."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-037",
+   "stem": "Accessor: exp.value() on error-state expected. Result is:",
+   "options": [
+    "Checked throw (value() / bad_optional_access)",
+    "Compile error (ill-formed spelling)",
+    "Clean value/error (correct state or safe combinator)",
+    "Unchecked UB (operator* / error() on wrong state)"
+   ],
+   "correct": 0,
+   "explanation": "value() throws bad_expected_access on wrong state - defined, diagnosable.",
+   "whyWrong": [
+    "Runtime state is not compile-time knowable.",
+    "Safe combinators exist precisely for these paths.",
+    "operator* never throws on state."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-038",
+   "stem": "Accessor: *exp where exp holds error. Result is:",
+   "options": [
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Clean value/error (correct state or safe combinator)",
+    "Compile error (ill-formed spelling)",
+    "Checked throw (value() / bad_optional_access)"
+   ],
+   "correct": 0,
+   "explanation": "operator*/error() assume the variant: wrong state is UB.",
+   "whyWrong": [
+    "Safe combinators exist precisely for these paths.",
+    "Runtime state is not compile-time knowable.",
+    "value() never UBs on state."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-039",
+   "stem": "Accessor: exp.value() on success-state expected. Result is:",
+   "options": [
+    "Checked throw (value() / bad_optional_access)",
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Compile error (ill-formed spelling)",
+    "Clean value/error (correct state or safe combinator)"
+   ],
+   "correct": 3,
+   "explanation": "Correct-state access and safe combinators (value_or, has_value-guarded *) return normally.",
+   "whyWrong": [
+    "value() never UBs on state.",
+    "operator* never throws on state.",
+    "Runtime state is not compile-time knowable."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-040",
+   "stem": "Accessor: exp.valuee() misspelled member. Result is:",
+   "options": [
+    "Clean value/error (correct state or safe combinator)",
+    "Checked throw (value() / bad_optional_access)",
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Compile error (ill-formed spelling)"
+   ],
+   "correct": 3,
+   "explanation": "Nonexistent members / ill-formed spellings: compile-time rejection.",
+   "whyWrong": [
+    "Safe combinators exist precisely for these paths.",
+    "value() never UBs on state.",
+    "operator* never throws on state."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-041",
+   "stem": "Accessor: opt.value() on nullopt. Result is:",
+   "options": [
+    "Checked throw (value() / bad_optional_access)",
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Compile error (ill-formed spelling)",
+    "Clean value/error (correct state or safe combinator)"
+   ],
+   "correct": 0,
+   "explanation": "value() throws bad_expected_access on wrong state - defined, diagnosable.",
+   "whyWrong": [
+    "operator* never throws on state.",
+    "Runtime state is not compile-time knowable.",
+    "Safe combinators exist precisely for these paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-042",
+   "stem": "Accessor: exp.error() on success-state. Result is:",
+   "options": [
+    "Compile error (ill-formed spelling)",
+    "Checked throw (value() / bad_optional_access)",
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Clean value/error (correct state or safe combinator)"
+   ],
+   "correct": 2,
+   "explanation": "operator*/error() assume the variant: wrong state is UB.",
+   "whyWrong": [
+    "Runtime state is not compile-time knowable.",
+    "value() never UBs on state.",
+    "Safe combinators exist precisely for these paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-043",
+   "stem": "Accessor: exp.error() on error-state. Result is:",
+   "options": [
+    "Compile error (ill-formed spelling)",
+    "Checked throw (value() / bad_optional_access)",
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Clean value/error (correct state or safe combinator)"
+   ],
+   "correct": 3,
+   "explanation": "Correct-state access and safe combinators (value_or, has_value-guarded *) return normally.",
+   "whyWrong": [
+    "Runtime state is not compile-time knowable.",
+    "value() never UBs on state.",
+    "operator* never throws on state."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-044",
+   "stem": "Accessor: *opt on disengaged optional. Result is:",
+   "options": [
+    "Clean value/error (correct state or safe combinator)",
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Checked throw (value() / bad_optional_access)",
+    "Compile error (ill-formed spelling)"
+   ],
+   "correct": 3,
+   "explanation": "Nonexistent members / ill-formed spellings: compile-time rejection.",
+   "whyWrong": [
+    "Safe combinators exist precisely for these paths.",
+    "operator* never throws on state.",
+    "value() never UBs on state."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-045",
+   "stem": "Accessor: guarded *exp after has_value() check. Result is:",
+   "options": [
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Compile error (ill-formed spelling)",
+    "Checked throw (value() / bad_optional_access)",
+    "Clean value/error (correct state or safe combinator)"
+   ],
+   "correct": 2,
+   "explanation": "value() throws bad_expected_access on wrong state - defined, diagnosable.",
+   "whyWrong": [
+    "operator* never throws on state.",
+    "Runtime state is not compile-time knowable.",
+    "Safe combinators exist precisely for these paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-046",
+   "stem": "Accessor: exp.value_or(dflt) on error-state. Result is:",
+   "options": [
+    "Clean value/error (correct state or safe combinator)",
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Compile error (ill-formed spelling)",
+    "Checked throw (value() / bad_optional_access)"
+   ],
+   "correct": 1,
+   "explanation": "operator*/error() assume the variant: wrong state is UB.",
+   "whyWrong": [
+    "Safe combinators exist precisely for these paths.",
+    "Runtime state is not compile-time knowable.",
+    "value() never UBs on state."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-047",
+   "stem": "Accessor: exp.no_such() invented member. Result is:",
+   "options": [
+    "Clean value/error (correct state or safe combinator)",
+    "Checked throw (value() / bad_optional_access)",
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Compile error (ill-formed spelling)"
+   ],
+   "correct": 0,
+   "explanation": "Correct-state access and safe combinators (value_or, has_value-guarded *) return normally.",
+   "whyWrong": [
+    "value() never UBs on state.",
+    "operator* never throws on state.",
+    "Runtime state is not compile-time knowable."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-048",
+   "stem": "Accessor: opt.value() on engaged optional. Result is:",
+   "options": [
+    "Unchecked UB (operator* / error() on wrong state)",
+    "Checked throw (value() / bad_optional_access)",
+    "Clean value/error (correct state or safe combinator)",
+    "Compile error (ill-formed spelling)"
+   ],
+   "correct": 3,
+   "explanation": "Nonexistent members / ill-formed spellings: compile-time rejection.",
+   "whyWrong": [
+    "operator* never throws on state.",
+    "value() never UBs on state.",
+    "Safe combinators exist precisely for these paths."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-049",
+   "stem": "Boundary: plugin entry point called from C host. Correct policy is:",
+   "options": [
+    "Cleanup then rethrow (throw;) preserving the original",
+    "Terminate deliberately (invariant corrupted)",
+    "Let exceptions propagate (same-ABI internal path)",
+    "Catch-all, translate to error code (escape nothing)"
+   ],
+   "correct": 3,
+   "explanation": "ABI/plugin/thread boundaries catch-all and return codes: frame layouts make escaping UB.",
+   "whyWrong": [
+    "Swallowing after cleanup loses the error.",
+    "Terminate is for corruption, not routine errors.",
+    "Propagation is safe only within one ABI/trust domain."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-050",
+   "stem": "Boundary: internal config loader (same binary). Correct policy is:",
+   "options": [
+    "Terminate deliberately (invariant corrupted)",
+    "Catch-all, translate to error code (escape nothing)",
+    "Let exceptions propagate (same-ABI internal path)",
+    "Cleanup then rethrow (throw;) preserving the original"
+   ],
+   "correct": 2,
+   "explanation": "Same-binary C++ cold paths may propagate normally to handlers.",
+   "whyWrong": [
+    "Terminate is for corruption, not routine errors.",
+    "Nothing may escape a C ABI boundary.",
+    "Swallowing after cleanup loses the error."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-051",
+   "stem": "Boundary: corrupted internal invariant detected. Correct policy is:",
+   "options": [
+    "Terminate deliberately (invariant corrupted)",
+    "Let exceptions propagate (same-ABI internal path)",
+    "Cleanup then rethrow (throw;) preserving the original",
+    "Catch-all, translate to error code (escape nothing)"
+   ],
+   "correct": 0,
+   "explanation": "Corrupted invariants fail fast via terminate (core dump), never limp on.",
+   "whyWrong": [
+    "Propagation is safe only within one ABI/trust domain.",
+    "Swallowing after cleanup loses the error.",
+    "Nothing may escape a C ABI boundary."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-052",
+   "stem": "Boundary: logging wrapper: catch, log, rethrow. Correct policy is:",
+   "options": [
+    "Let exceptions propagate (same-ABI internal path)",
+    "Cleanup then rethrow (throw;) preserving the original",
+    "Terminate deliberately (invariant corrupted)",
+    "Catch-all, translate to error code (escape nothing)"
+   ],
+   "correct": 1,
+   "explanation": "Catch blocks doing RAII/logging must bare-rethrow to preserve type/context.",
+   "whyWrong": [
+    "Propagation is safe only within one ABI/trust domain.",
+    "Terminate is for corruption, not routine errors.",
+    "Nothing may escape a C ABI boundary."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-053",
+   "stem": "Boundary: thread-pool task boundary (capture via promise). Correct policy is:",
+   "options": [
+    "Cleanup then rethrow (throw;) preserving the original",
+    "Catch-all, translate to error code (escape nothing)",
+    "Let exceptions propagate (same-ABI internal path)",
+    "Terminate deliberately (invariant corrupted)"
+   ],
+   "correct": 1,
+   "explanation": "ABI/plugin/thread boundaries catch-all and return codes: frame layouts make escaping UB.",
+   "whyWrong": [
+    "Swallowing after cleanup loses the error.",
+    "Propagation is safe only within one ABI/trust domain.",
+    "Terminate is for corruption, not routine errors."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-054",
+   "stem": "Boundary: control-plane handler (same process). Correct policy is:",
+   "options": [
+    "Let exceptions propagate (same-ABI internal path)",
+    "Catch-all, translate to error code (escape nothing)",
+    "Terminate deliberately (invariant corrupted)",
+    "Cleanup then rethrow (throw;) preserving the original"
+   ],
+   "correct": 0,
+   "explanation": "Same-binary C++ cold paths may propagate normally to handlers.",
+   "whyWrong": [
+    "Nothing may escape a C ABI boundary.",
+    "Terminate is for corruption, not routine errors.",
+    "Swallowing after cleanup loses the error."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-055",
+   "stem": "Boundary: unrecoverable heap corruption detected. Correct policy is:",
+   "options": [
+    "Catch-all, translate to error code (escape nothing)",
+    "Cleanup then rethrow (throw;) preserving the original",
+    "Let exceptions propagate (same-ABI internal path)",
+    "Terminate deliberately (invariant corrupted)"
+   ],
+   "correct": 3,
+   "explanation": "Corrupted invariants fail fast via terminate (core dump), never limp on.",
+   "whyWrong": [
+    "Nothing may escape a C ABI boundary.",
+    "Swallowing after cleanup loses the error.",
+    "Propagation is safe only within one ABI/trust domain."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-056",
+   "stem": "Boundary: scope-guard cleanup in catch block. Correct policy is:",
+   "options": [
+    "Let exceptions propagate (same-ABI internal path)",
+    "Catch-all, translate to error code (escape nothing)",
+    "Terminate deliberately (invariant corrupted)",
+    "Cleanup then rethrow (throw;) preserving the original"
+   ],
+   "correct": 3,
+   "explanation": "Catch blocks doing RAII/logging must bare-rethrow to preserve type/context.",
+   "whyWrong": [
+    "Propagation is safe only within one ABI/trust domain.",
+    "Nothing may escape a C ABI boundary.",
+    "Terminate is for corruption, not routine errors."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-057",
+   "stem": "Boundary: noexcept callback from C library (must internally handle all). Correct policy is:",
+   "options": [
+    "Terminate deliberately (invariant corrupted)",
+    "Cleanup then rethrow (throw;) preserving the original",
+    "Let exceptions propagate (same-ABI internal path)",
+    "Catch-all, translate to error code (escape nothing)"
+   ],
+   "correct": 3,
+   "explanation": "ABI/plugin/thread boundaries catch-all and return codes: frame layouts make escaping UB.",
+   "whyWrong": [
+    "Terminate is for corruption, not routine errors.",
+    "Swallowing after cleanup loses the error.",
+    "Propagation is safe only within one ABI/trust domain."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-058",
+   "stem": "Boundary: noexcept helper letting bad_alloc escape (terminate by design). Correct policy is:",
+   "options": [
+    "Terminate deliberately (invariant corrupted)",
+    "Let exceptions propagate (same-ABI internal path)",
+    "Catch-all, translate to error code (escape nothing)",
+    "Cleanup then rethrow (throw;) preserving the original"
+   ],
+   "correct": 1,
+   "explanation": "Same-binary C++ cold paths may propagate normally to handlers.",
+   "whyWrong": [
+    "Terminate is for corruption, not routine errors.",
+    "Nothing may escape a C ABI boundary.",
+    "Swallowing after cleanup loses the error."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-059",
+   "stem": "Boundary: C ABI vtable thunk. Correct policy is:",
+   "options": [
+    "Cleanup then rethrow (throw;) preserving the original",
+    "Let exceptions propagate (same-ABI internal path)",
+    "Catch-all, translate to error code (escape nothing)",
+    "Terminate deliberately (invariant corrupted)"
+   ],
+   "correct": 3,
+   "explanation": "Corrupted invariants fail fast via terminate (core dump), never limp on.",
+   "whyWrong": [
+    "Swallowing after cleanup loses the error.",
+    "Propagation is safe only within one ABI/trust domain.",
+    "Nothing may escape a C ABI boundary."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-060",
+   "stem": "Boundary: catch-and-rethrow logging shim (in-library). Correct policy is:",
+   "options": [
+    "Let exceptions propagate (same-ABI internal path)",
+    "Cleanup then rethrow (throw;) preserving the original",
+    "Catch-all, translate to error code (escape nothing)",
+    "Terminate deliberately (invariant corrupted)"
+   ],
+   "correct": 1,
+   "explanation": "Catch blocks doing RAII/logging must bare-rethrow to preserve type/context.",
+   "whyWrong": [
+    "Propagation is safe only within one ABI/trust domain.",
+    "Nothing may escape a C ABI boundary.",
+    "Terminate is for corruption, not routine errors."
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-061",
+   "stem": "Basic vs strong vs nothrow guarantees in one line each?",
+   "options": [
+    "Nothrow = never fails (impossible promise)",
+    "Strong = no invariants needed",
+    "Basic = unchanged guarantee",
+    "Basic: invariants hold, object usable unspecified state. Strong: commit-or-rollback (unchanged on failure). Nothrow: never throws (noexcept)."
+   ],
+   "correct": 3,
+   "explanation": "Basic leaves a valid object in unspecified state; strong leaves it exactly as before (copy-and-swap); nothrow promises no exception escapes (failure impossible/terminates).",
+   "whyWrong": [
+    "noexcept promises no THROW, failures still handled via codes/nullptrs",
+    "Basic still preserves invariants",
+    "Strong is the unchanged one"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-062",
+   "stem": "Destruction during stack unwinding: throwing destructor consequence?",
+   "options": [
+    "std::terminate (dtors implicitly noexcept since C++11)",
+    "Undefined only in C++98",
+    "Exception chains to outer catch",
+    "Swallowed silently"
+   ],
+   "correct": 0,
+   "explanation": "A throw escaping a destructor - especially during unwinding - calls std::terminate. Destructors must never throw.",
+   "whyWrong": [
+    "Behavior is defined-terminate",
+    "Termination is specified",
+    "Always runs, never propagates (noexcept)"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-063",
+   "stem": "catch by value vs catch(const E&) : slicing?",
+   "options": [
+    "Catch by value rethrows original type",
+    "Catch by ref always slices",
+    "Catch by value slices derived to base (copies a BASE subobject); catch by reference preserves dynamic type",
+    "Identical semantics"
+   ],
+   "correct": 2,
+   "explanation": "Catching by value copy-constructs a base-typed handler object - derived state lost. Always catch by const reference (rethrow preserves type).",
+   "whyWrong": [
+    "Reference preserves dynamic type",
+    "rethrow rethrows the caught object (sliced if by value)",
+    "Slicing by value"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-064",
+   "stem": "std::expected<T,E> vs exceptions for hot-path errors?",
+   "options": [
+    "expected throws on error",
+    "expected is always faster everywhere",
+    "expected returns Result-by-value (no unwinding cost, explicit handling); exceptions for truly exceptional/control-plane failures where unwinding cost/nonlocal flow is acceptable",
+    "Exceptions are free when unused"
+   ],
+   "correct": 2,
+   "explanation": "Data-path code favors expected/optional/error codes (deterministic cost, no hidden unwinding); exceptions suit cold/config paths. Unused-exception overhead is mainly binary size + eh frames.",
+   "whyWrong": [
+    "expected never throws on the error path itself",
+    "Context-dependent",
+    "Zero-cost claim is mostly true at runtime but not binary"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-065",
+   "stem": "noexcept function throws internally (e.g. bad_alloc from new inside)?",
+   "options": [
+    "Released exception hits noexcept boundary -> std::terminate",
+    "Caught by caller anyway",
+    "Propagates normally",
+    "Returns nullptr silently"
+   ],
+   "correct": 0,
+   "explanation": "Crossing a noexcept boundary with an escaping throw terminates. Hot noexcept code uses nothrow allocation + expected returns.",
+   "whyWrong": [
+    "No propagation across noexcept",
+    "Terminate is specified",
+    "No silent null"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-066",
+   "stem": "Rethrow (throw;) outside a catch handler?",
+   "options": [
+    "Throws runtime_error generic",
+    "No-op",
+    "Compile error / UB: rethrow requires an active exception context",
+    "Rethrows last exception globally"
+   ],
+   "correct": 2,
+   "explanation": "bare throw; is only valid inside catch handlers (or in functions called from them while handling). Elsewhere it is ill-formed.",
+   "whyWrong": [
+    "No global last-exception",
+    "Not a generic throw",
+    "Requires catch context"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-067",
+   "stem": "Exception safety of vector::push_back with throwing T copy during growth?",
+   "options": [
+    "Basic: size may corrupt",
+    "Strong guarantee: if reallocation copy throws, vector unchanged (move-if-noexcept / copy staging ensures it)",
+    "Terminates",
+    "No guarantee (may leak)"
+   ],
+   "correct": 1,
+   "explanation": "Standard containers give push_back the strong guarantee via move-if-noexcept-or-copy staging - original elements preserved on failure.",
+   "whyWrong": [
+    "Strong in the standard containers",
+    "No leak (RAII cleanup)",
+    "No corruption permitted"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-068",
+   "stem": "When should destructors/swap never throw - and what if swap throws mid-swap?",
+   "options": [
+    "Swap never throws by language rule",
+    "terminate guaranteed on any swap throw",
+    "swap must be nothrow for strong-guarantee idioms (copy-and-swap); throwing swap degrades guarantees to basic",
+    "Swap throwing is fine always"
+   ],
+   "correct": 2,
+   "explanation": "std::swap is declared with conditional noexcept per type traits; user swaps should be noexcept to power copy-and-swap strong guarantees.",
+   "whyWrong": [
+    "User responsibility",
+    "Conditional noexcept is specified",
+    "Guarantee degrades, not crash"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-069",
+   "stem": "finally-like cleanup without try/catch: RAII guard idiom?",
+   "options": [
+    "atexit handlers",
+    "try/finally keyword (C++ has none)",
+    "Scope guard object whose destructor runs the cleanup - executes on normal AND exception exits automatically",
+    "catch(...) as cleaner (only on throw)"
+   ],
+   "correct": 2,
+   "explanation": "C++ has no finally: RAII scope-exit guards (unique_ptr custom deleters, std::scope_exit in libraries) run on every path - superior to catch-based cleanup.",
+   "whyWrong": [
+    "atexit is process-exit, not scope",
+    "No finally keyword exists",
+    "catch runs only on failure"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-070",
+   "stem": "Throwing from a destructor during normal (non-unwind) exit?",
+   "options": [
+    "UB only during unwind",
+    "std::terminate (implicitly noexcept) even without active unwinding",
+    "Swallowed",
+    "Propagates to caller normally"
+   ],
+   "correct": 1,
+   "explanation": "Destructors are noexcept by default in all contexts; any escape terminates - unwind or not.",
+   "whyWrong": [
+    "Defined terminate",
+    "No propagation",
+    "noexcept(dtor) is default"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-071",
+   "stem": "expected::value() on an error-state expected: behavior?",
+   "options": [
+    "Compile error",
+    "Throws bad_expected_access (not UB) - checked accessors throw, operator* is unchecked (UB if error)",
+    "UB like operator*",
+    "Returns default T"
+   ],
+   "correct": 1,
+   "explanation": "value() is the checked accessor (throws bad_expected_access carrying the error); operator* is unchecked - misuse is UB. Know which you call.",
+   "whyWrong": [
+    "Returns only on success",
+    "value() throws by design",
+    "operator* UB is the trap"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-072",
+   "stem": "Error-code enum vs expected<T,error_code_enum>: guidance?",
+   "options": [
+    "expected<T,E> composes value-or-error in the type; plain error_code out-params fit C boundaries/legacy; both beat exceptions on hot/noexcept paths",
+    "error codes are obsolete",
+    "expected always replaces error codes",
+    "Exceptions dominate both"
+   ],
+   "correct": 0,
+   "explanation": "Choose by channel: expected for modern internal APIs, error_code for ABI/C interop and multi-error reporting (error_condition categories).",
+   "whyWrong": [
+    "Neither is obsolete",
+    "Both are value-based",
+    "Exceptions suit cold paths only"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-073",
+   "stem": "Catching std::exception by value and slicing a DerivedError with what/message?",
+   "options": [
+    "Rethrow still throws Derived",
+    "try { might_throw(); } catch (std::exception e) - e is sliced base copy; e.what() may still dispatch virtually? No: sliced object's what() is base's",
+    "Full derived state preserved",
+    "No slicing for std::exception"
+   ],
+   "correct": 1,
+   "explanation": "Handler parameter type governs: catch(std::exception) copy-constructs a base std::exception (sliced, losing DerivedError payload), though what() may still be virtual on the slice (base impl). Catch const std::exception& or const DerivedError&.",
+   "whyWrong": [
+    "rethrow throws the SLICED object",
+    "Sliced to base parameter type",
+    "std::exception slicing is real"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-074",
+   "stem": "noexcept(false) annotations: when legitimate?",
+   "options": [
+    "Rarely: interfaces that truly propagate (e.g. user callbacks invoked by library code that handles throws) - default should be noexcept with internal handling",
+    "Required for virtuals",
+    "Default for all functions",
+    "Faster always"
+   ],
+   "correct": 0,
+   "explanation": "Most should be noexcept (with expected/termination policies inside); noexcept(false) is for documented propagating boundaries (some callbacks, comparators in sort with documented behavior).",
+   "whyWrong": [
+    "Virtuals inherit spec",
+    "Default noexcept preferred",
+    "No speed requirement"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-075",
+   "stem": "std::terminate handler customizations (set_terminate)?",
+   "options": [
+    "Equivalent to catch(...)",
+    "Recovery mechanism (resume)",
+    "Guaranteed cleanup of all objects",
+    "Installable last-resort hook (log/abort dump) - cooperative only; must not return (returning -> abort anyway)"
+   ],
+   "correct": 3,
+   "explanation": "set_terminate installs a diagnostic handler; returning from it aborts the process - it cannot resume or unwind. Useful for core-dump forensics only.",
+   "whyWrong": [
+    "Destructors do not run for stack objects on terminate",
+    "No resume semantics",
+    "No catch equivalence"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-076",
+   "stem": "Bad_alloc handling strategy in a long-running server?",
+   "options": [
+    "Catch at boundary, degrade/reject load (503 + shed), never terminate the process for one allocation failure; pre-size hot paths to make it unreachable",
+    "Ignore and continue with null",
+    "Let terminate kill process",
+    "Retry forever blindly"
+   ],
+   "correct": 0,
+   "explanation": "Allocation failure is a load signal: boundary catch + graceful degradation (with metrics) beats terminate; hot paths avoid allocation entirely via pools.",
+   "whyWrong": [
+    "Ignoring nulls UBs",
+    "Terminate is last resort",
+    "Blind retry livelocks"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-077",
+   "stem": "EH overhead when no exception is thrown (zero-cost claim)?",
+   "options": [
+    "Literally zero cost everywhere",
+    "Unwinding is instant",
+    "Near-zero runtime cost (table-driven), but binary size grows and codegen is constrained",
+    "Per-statement runtime checks"
+   ],
+   "correct": 2,
+   "explanation": "Table-driven EH costs ~nothing when unused at runtime, paid in eh-frame size + optimization constraints - still reason to keep exceptions off hot paths.",
+   "whyWrong": [
+    "Runtime ~free; size/codegen not",
+    "Unwinding is the expensive taken path",
+    "No per-statement checks"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-078",
+   "stem": "optional vs expected for maybe-missing never-erroneous lookups?",
+   "options": [
+    "error_code out-params",
+    "exceptions for misses",
+    "expected always",
+    "optional: present/absent only; expected only when an error payload exists"
+   ],
+   "correct": 3,
+   "explanation": "Absence-only channels (map find) are optional; errors-with-reasons are expected - never encode not-found as exception.",
+   "whyWrong": [
+    "Exceptional misses kill perf/logic",
+    "expected needs a payload",
+    "optional fits absence-only"
+   ],
+   "difficulty": "easy",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-079",
+   "stem": "noexcept + throwing new (bad_alloc) inside",
+   "options": [
+    "nullptr silently returned",
+    "Caught by caller anyway",
+    "terminate at the noexcept boundary - use nothrow new + expected on data paths",
+    "Propagates to caller"
+   ],
+   "correct": 2,
+   "explanation": "Throwing allocation inside noexcept scope terminates; nothrow allocation + explicit checks are the hot-path discipline.",
+   "whyWrong": [
+    "Termination specified",
+    "Must handle internally",
+    "No propagation across noexcept"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-080",
+   "stem": "lock_guard held across a throw: released when?",
+   "options": [
+    "During unwinding (destructor), before the handler runs - retry in catch cannot deadlock",
+    "Leaked on throw",
+    "Deadlock on retry guaranteed",
+    "Held until catch completes"
+   ],
+   "correct": 0,
+   "explanation": "Scope guards destroy in reverse order during unwinding: locks release, buffers free, invariants hold at handlers.",
+   "whyWrong": [
+    "Released before handler",
+    "RAII cleanup prevents leaks",
+    "Destructors run on unwind by design"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-081",
+   "stem": "Exception thrown in worker thread, join in main: transport?",
+   "options": [
+    "Auto-rethrown at join",
+    "Does NOT propagate: uncaught-in-thread terminates; ferry via promise/future/expected capture",
+    "main catch catches it",
+    "thread stores it for join to throw"
+   ],
+   "correct": 1,
+   "explanation": "Independent stacks: ferry errors explicitly (promise, packaged_task, captured expected).",
+   "whyWrong": [
+    "No auto-propagation",
+    "Explicit ferry required",
+    "join only synchronizes"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-082",
+   "stem": "expected monadic chains (and_then/transform) on failure?",
+   "options": [
+    "All errors auto-accumulated",
+    "Later steps always run",
+    "Short-circuit: first error propagates, later steps skipped (validation pipelines)",
+    "Throw on first error"
+   ],
+   "correct": 2,
+   "explanation": "Monadic combinators model sequential validation: first failure wins. Accumulating all errors needs a different design.",
+   "whyWrong": [
+    "No accumulation",
+    "Short-circuit specified",
+    "Value channel, no throw"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-083",
+   "stem": "catch(...) etiquette at boundaries?",
+   "options": [
+    "Always swallow at boundary",
+    "Catches only std::exception",
+    "Illegal in C++",
+    "Catch-all + log/cleanup + mandatory rethrow (or code translation at ABI edges); never swallow silently"
+   ],
+   "correct": 3,
+   "explanation": "Catch-all catches non-std throwables too; swallowing loses diagnostics/context and can mask corruption.",
+   "whyWrong": [
+    "Rethrow preserves context",
+    "Catches everything",
+    "Swallowing hides bugs"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-084",
+   "stem": "bad_expected_access<E>: error() vs what()?",
+   "options": [
+    "what() returns the stored error",
+    "value() recovers the error",
+    "error() returns the stored E payload; what() is the human-readable access-failure message",
+    "error() throws again"
+   ],
+   "correct": 2,
+   "explanation": "catch (bad_expected_access<Err>& e) { e.error() } is the payload path; what() explains the access.",
+   "whyWrong": [
+    "error() is payload",
+    "value() is for success state",
+    "what() is text"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-085",
+   "stem": "Slicing by assignment: Base b = derived_obj; ?",
+   "options": [
+    "Derived fully preserved",
+    "Base subobject copied only - derived members lost (slicing wherever Derived copies into a Base VALUE)",
+    "UB",
+    "Compile error always"
+   ],
+   "correct": 1,
+   "explanation": "Value-copy slicing hits assignments, by-value params, by-value catch alike. Polymorphism requires references/pointers.",
+   "whyWrong": [
+    "Slice on any Base value copy",
+    "Legal-but-lossy code",
+    "No virtual preservation in values"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-086",
+   "stem": "Why exceptions banned across C ABI/plugin boundaries?",
+   "options": [
+    "Pure style",
+    "EH frames/layouts are ABI-specific (Itanium vs MSVC): crossing is UB; translate to codes at the edge (house rule)",
+    "Free across ABIs",
+    "Shared unwind tables assumed everywhere"
+   ],
+   "correct": 1,
+   "explanation": "Unwinding across foreign frames is undefined - catch-all inside, return status codes out.",
+   "whyWrong": [
+    "ABI mismatch = UB",
+    "Substantive requirement",
+    "No shared tables assumed"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-087",
+   "stem": "User exception type design essentials?",
+   "options": [
+    "Value-semantic, self-contained payload by value, noexcept what(), copyable - caught by const ref",
+    "Store refs to temporaries",
+    "Non-copyable payloads",
+    "Derive from int"
+   ],
+   "correct": 0,
+   "explanation": "Exception objects are copied into handler storage: they must own their payload and never dangle.",
+   "whyWrong": [
+    "Class types idiomatic",
+    "Payload must outlive the throw",
+    "Value semantics required"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-088",
+   "stem": "std::expected<void,E> purpose?",
+   "options": [
+    "Invalid (void forbidden)",
+    "Exception-only type",
+    "Alias of optional<void>",
+    "Fallible side-effect ops (send/commit): success with no payload vs typed error"
+   ],
+   "correct": 3,
+   "explanation": "expected<void,E> is the value-channel 'throws-or-not' for void operations - common in parsers/senders returning only an error.",
+   "whyWrong": [
+    "void supported",
+    "optional<void> absent-state differs",
+    "No exceptions involved"
+   ],
+   "difficulty": "easy",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-089",
+   "stem": "Unwinding destruction order of locals?",
+   "options": [
+    "None on throw",
+    "Only catch-block locals",
+    "Reverse completion order, scope by scope, as the stack unwinds to the handler",
+    "Declaration order"
+   ],
+   "correct": 2,
+   "explanation": "RAII correctness depends on reverse-completion destruction during unwinding.",
+   "whyWrong": [
+    "Partial objects excluded correctly",
+    "All scopes unwind",
+    "Reverse order specified"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-090",
+   "stem": "throw 42; caught by catch(int)?",
+   "options": [
+    "UB",
+    "Compile error",
+    "Only std::exception catches",
+    "Yes - throws are type-agnostic (catch(int)/catch(...)); legal but unidiomatic"
+   ],
+   "correct": 3,
+   "explanation": "Any type can be thrown/caught by matching rules; prefer exception types for context.",
+   "whyWrong": [
+    "catch matching applies",
+    "Type-agnostic",
+    "Legal style-poor code"
+   ],
+   "difficulty": "easy",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-091",
+   "stem": "Throwing a NEW exception inside a catch handler: original?",
+   "options": [
+    "Both propagate",
+    "Frozen by handler scope",
+    "Auto-chained",
+    "Replaced (lost) unless you throw_with_nested or bare-rethrow after cleanup"
+   ],
+   "correct": 3,
+   "explanation": "New throw replaces the handling context: chain explicitly (throw_with_nested) or rethrow (throw;) to preserve the original.",
+   "whyWrong": [
+    "Replacement default",
+    "throw; preserves identity",
+    "No auto-chaining"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-092",
+   "stem": "Function-try-block unique value?",
+   "options": [
+    "Ordinary try equivalent",
+    "Wraps ctor initializer-list/member construction where ordinary try cannot - handler MUST rethrow (object never fully exists)",
+    "Destructors only",
+    "Suppresses ctor failures"
+   ],
+   "correct": 1,
+   "explanation": "Member-init failures are only catchable via function-try-block; recovery is impossible (no *this yet) so rethrow is mandatory.",
+   "whyWrong": [
+    "Exclusive ctor-init coverage",
+    "Dtors use ordinary try",
+    "No swallow permitted"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-093",
+   "stem": "exp.error() on success-state expected?",
+   "options": [
+    "Returns default E",
+    "Compile error",
+    "Throws bad_expected_access",
+    "UB (unchecked counterpart of checked value())"
+   ],
+   "correct": 3,
+   "explanation": "value() checked-throws; error()/operator* unchecked-UB on wrong state. Symmetric discipline.",
+   "whyWrong": [
+    "error() misuse UBs",
+    "State is runtime, not compile-time",
+    "value() is the thrower"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-094",
+   "stem": "expected bad_alloc translation at noexcept data-path boundaries?",
+   "options": [
+    "Ignore nullptrs",
+    "Retry allocating blindly",
+    "Let it terminate",
+    "Use nothrow allocations + expected returns internally; catch bad_alloc at cold boundaries and degrade (shed load), never noexcept-escape"
+   ],
+   "correct": 3,
+   "explanation": "Allocation failure is a load signal: boundary catch + degradation beats terminate; hot paths pre-size to make it unreachable.",
+   "whyWrong": [
+    "Ignoring nulls UBs",
+    "Blind retry livelocks",
+    "Terminate is last resort"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-095",
+   "stem": "std::optional<T> engaged-check idiom vs exceptions for find()?",
+   "options": [
+    "value() without check",
+    "error_code out-param needed",
+    "throw on miss",
+    "if (auto hit = map.find(k); hit != map.end()) return hit->second; - absence is control flow, not failure"
+   ],
+   "correct": 3,
+   "explanation": "optional/iterator absence is a normal outcome channel; exceptions reserve for genuinely erroneous conditions.",
+   "whyWrong": [
+    "Checked access via has_value/iterator",
+    "No error payload needed",
+    "Absence as value"
+   ],
+   "difficulty": "easy",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-096",
+   "stem": "What does 'noexcept' on std::swap specializations guarantee callers?",
+   "options": [
+    "Never noexcept",
+    "Runtime-checked only",
+    "Conditional: swap is noexcept iff element moves are - containers exploit it for strong-guarantee operations",
+    "Always noexcept"
+   ],
+   "correct": 2,
+   "explanation": "swap's conditional noexcept drives container guarantee selection (move-if-noexcept family). Custom swaps should match trait reality.",
+   "whyWrong": [
+    "Not unconditional",
+    "Compile-time trait",
+    "Conditional by design"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-097",
+   "stem": "Catching by const-ref vs by-ref (non-const) handler param?",
+   "options": [
+    "Non-const ref required for rethrow",
+    "By-value safest",
+    "const-ref is idiomatic (handler may modify only deliberately; by-ref invites accidental mutation of the in-flight exception and slicing confusion)",
+    "Identical"
+   ],
+   "correct": 2,
+   "explanation": "const E& handlers don't copy/slice and discourage mutation; rethrow (throw;) preserves the original object regardless.",
+   "whyWrong": [
+    "const-ref is the standard idiom",
+    "By-value slices/copies",
+    "throw; works either way"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-098",
+   "stem": "Exception specifications (dynamic throw(...)) status in modern C++?",
+   "options": [
+    "Still current for lists",
+    "Removed in C++17 (static noexcept kept); legacy throw() means noexcept(true)",
+    "Dynamic specs aid optimization",
+    "throw(...) means noexcept"
+   ],
+   "correct": 1,
+   "explanation": "Dynamic exception specs were deprecated/removed: use noexcept evaluation + typesafe contracts instead.",
+   "whyWrong": [
+    "Removed in C++17",
+    "No dynamic list semantics",
+    "noexcept is the survivor"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-099",
+   "stem": "std::current_exception capture/restore across threads?",
+   "options": [
+    "exception_ptr is copyable/transportable: capture in worker, set/rethrow in main (with rethrow_exception) - the standard ferry mechanism",
+    "Exceptions auto-thread-safe",
+    "Only within one stack",
+    "exception_ptr resumable mid-unwind"
+   ],
+   "correct": 0,
+   "explanation": "exception_ptr + rethrow_exception is how futures/package tasks ferry exceptions across threads deterministically.",
+   "whyWrong": [
+    "Transportable by design",
+    "Full unwind replays at rethrow",
+    "No auto-propagation otherwise"
+   ],
+   "difficulty": "hard",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  },
+  {
+   "id": "t07-100",
+   "stem": "Error-as-value vs exceptions for per-item batch validation (collect ALL errors)?",
+   "options": [
+    "expected short-circuits (first error); batch APIs accumulate vectors of errors explicitly - exceptions inherently single-shot",
+    "expected accumulates automatically",
+    "optional accumulates",
+    "exceptions accumulate all"
+   ],
+   "correct": 0,
+   "explanation": "Choose channel by cardinality: expected = fail-fast pipeline; accumulated-error vectors = report-everything validation; exceptions = fail-fast nonlocal.",
+   "whyWrong": [
+    "Single-throw semantics",
+    "No silent accumulation",
+    "Short-circuit vs accumulate by design"
+   ],
+   "difficulty": "medium",
+   "topic": "t07",
+   "topicName": "Exceptions and Error Handling"
+  }
+ ]
+}
