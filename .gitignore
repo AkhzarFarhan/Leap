@@ -22,3 +22,5 @@ core.*
 .vscode/
 .idea/
 *.swp
+__pycache__/
+
